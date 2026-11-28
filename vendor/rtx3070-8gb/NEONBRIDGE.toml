@@ -1,0 +1,84 @@
+# Neonbridge launcher spec for vendor/rtx3070-8gb: giangero1's VIctory-RTX3070-8GB (v2), a trustno1-coder/VIctory-NVIDIA (foxhound) fork with VRAM limits for 8 GB RTX 3070s.
+# Build is README.md:93; env is its recommended Play-SeriesS-3070.cmd (README.md:108): scripts/rtx3070-8gb.ps1 -SeriesS -> play-foxhound.ps1 -SeriesS -Dlss quality -More <its 8 GB overrides> (rtx3070-8gb.ps1:139-165).
+# DLSS Quality, its default, needs NVIDIA Streamline (play-foxhound.ps1:109-113): preset_dlss with the setup step below. Not done: its F1 menu's VICTORY_MENU_* settings.
+name = "rtx3070-8gb"
+fork = "VIctory"
+gpu = "NVIDIA RTX 3070 8 GB"   # the card it is tuned for (README.md:3; the picker's filter)
+rank = 31   # i95 rank: score 60.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VIctory-RTX3070-8GB 0c676d6 (GPL-3.0): a VIctory-NVIDIA/foxhound fork with VRAM caps for 8 GB RTX 3070s, Series S + DLSS Quality: 22.8 fps in the prison cell, 26.5 at the gate, 21.6 on the open-water boat, 18-22 settled (author; was about 11 before); not yet run here"
+upstream = "https://github.com/giangero1/victory-rtx3070-8gb"
+updated = "2026-11-28 12:06"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 0   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:93
+exe = "target/release/victory.exe"   # rtx3070-8gb.ps1:56
+diag_build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # play-foxhound.ps1:167
+diag_exe = "target/diag/victory.exe"
+cwd = "."   # play-foxhound.ps1: run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--console", "series-s", "--execute"]   # play-foxhound.ps1:198 (-SeriesS)
+prewarm = ["preload", "{game}", "--jobs", "{jobs}"]   # Warm-Shaders-3070.cmd -> rtx3070-8gb.ps1 -Preload (:90-114; README.md:101-103)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"   # rtx3070-8gb.ps1:30
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614 (README.md:75: D3D12\D3D12Core.dll beside victory.exe on Windows 10)
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# Its other launchers (README.md:108-111)
+preset_dlss = ["VICTORY_DLSS=1", "VICTORY_DLSS_MODE=quality", "VICTORY_STREAMLINE_DIR=%LOCALAPPDATA%\\6ixpack\\streamline"]   # its default -Dlss quality once Streamline is there (play-foxhound.ps1:109-113)
+preset_fsr3_fg = ["VICTORY_DLSS=1", "VICTORY_DLSS_MODE=quality", "VICTORY_STREAMLINE_DIR=%LOCALAPPDATA%\\6ixpack\\streamline", "VICTORY_FSR_FRAMEGEN=1", "VICTORY_FRAMEGEN_X=2", "VICTORY_TEXTURE_ROOM_PERCENT=80"]   # Play-SeriesS-3070-FSR3-FG.cmd (play-foxhound.ps1:127-139; needs AMD FidelityFX DLLs, Get-AMD-FSR.cmd)
+preset_series_x = ["--console=series-x", "VICTORY_RENDER_1080P=1", "VICTORY_DLSS=1", "VICTORY_DLSS_MODE=quality", "VICTORY_STREAMLINE_DIR=%LOCALAPPDATA%\\6ixpack\\streamline"]   # Play-SeriesX-3070.cmd (rtx3070-8gb.ps1:10, 148-149: -Res 1080to1440)
+preset_30fps = ["VICTORY_FRAME_INTERVAL_US=33333"]   # -Fps 30 (play-foxhound.ps1:41-43)
+
+[env]   # play-foxhound.ps1:75-103, 141, then rtx3070-8gb.ps1:81-88 over it
+VICTORY_THIN = "1"   # scripts/play-foxhound.ps1:75-99
+VICTORY_JOIN_PARTS = "8"
+VICTORY_RELAY = "2"
+VICTORY_RELAY_COPY = "1"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_CARD_BUFFERS_MIN_KB = "64"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_MAP_THREADS = "1"
+VICTORY_WC_NO_BACK = "1"
+VICTORY_WC_NO_BACK_MIN_KB = "1024"
+VICTORY_SOFT_VIEWS = "copies"
+VICTORY_TEXTURE_POOL = "1"
+VICTORY_RIPE_BLOCKS = "0"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_TEXTURE_CATCHUP = "0"
+VICTORY_TEXTURE_STAGE_MS = "16"
+VICTORY_LEVELS_ON_DEMAND = "0"
+VICTORY_PRELUDE_UPLOADS = "1"
+VICTORY_SHOW_NEW_LATER = "1"
+VICTORY_POOL_SMALL = "1"   # scripts/rtx3070-8gb.ps1:81-88 (-More over play-foxhound.ps1's, :139-146)
+VICTORY_TABLED_REREAD = "1"
+VICTORY_QUEUE_HOST_TEXTURES = "0"
+VICTORY_HEAP_SYNC_FIRST = "1"
+VICTORY_SYNC_IN_PLACE = "1"
+VICTORY_SPANS_QUICK = "1"
+VICTORY_SYNC_FINE = "1"
+VICTORY_HEAP_SYNC_AT_SUBMIT = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_AMBIENT_AIR = "1.5"
+VICTORY_AMBIENT_SPECULAR = "1"
+VICTORY_EARLY_DEPTH = "1"
+VICTORY_LEAVE_OUT = "02384a60fda6f2d0,731a39171b568298"
+VICTORY_PIPELINE_BOOK = "1"
+VICTORY_SLOT_EVICT = "1"   # play-foxhound.ps1:101-103
+VICTORY_ALLOCATOR_TRIM = "1"
+VICTORY_BUDGET_PACK = "1"
+VICTORY_FRAME_INTERVAL_US = "1000"   # play-foxhound.ps1:141 (-Fps 1000, its default: no cap)
+VICTORY_CARD_WINDOWS_MB = "256"
+VICTORY_CARD_ROOM_FOR_TARGETS_MB = "1024"
+VICTORY_TEXTURE_ROOM_PERCENT = "75"
+VICTORY_SLOT_EVICT_PERCENT = "75"
+VICTORY_HOST_WAVE = "32"

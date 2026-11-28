@@ -4,7 +4,7 @@
 name = "victyx"
 fork = "VIctory"
 gpu = "AMD RX 7900 XTX"   # the card it is tuned for (README.md:1-5; the picker's filter)
-rank = 17   # i95 rank: score 63.1 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 18   # i95 rank: score 63.1 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctyx a40b696 (GPL-3.0): a VIctory fork for the Series X profile on an RX 7900 XTX: first mission's boat 27-32 fps, open world just over 30 with the 30 fps cap lifted (author; no longer maintained); not yet run here"
 upstream = "https://github.com/advantyx/victyx"
 updated = "2026-11-28 03:48"   # the pinned upstream commit's date (scripts/runtime-info.py)

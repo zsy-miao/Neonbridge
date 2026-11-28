@@ -1,0 +1,63 @@
+# Neonbridge launcher spec for vendor/rtx3060: Maykzera's victory-rtx3060 (a trustno1-coder/VIctory-NVIDIA fork tuned on an RTX 3060).
+# Build and env are its scripts/play-nvidia.ps1 with no switches (README.md:241-242), on a CPU of more than 12 threads.
+# Not done: its Smooth Motion copy (victory_sm.exe, play-nvidia.ps1:144-156); the launcher runs victory.exe itself, like -NoSmoothMotion.
+name = "rtx3060"
+fork = "VIctory"
+gpu = "NVIDIA RTX 3060"   # the card it is tuned for (README.md:1-2; the picker's filter)
+rank = 52   # i95 rank: score 58.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "victory-rtx3060 44fed2c (GPL-3.0): a VIctory-NVIDIA fork tuned on an RTX 3060 12 GB + Ryzen 5 5600X at Series S: 14-17 fps in the open world once warm, peaks of 23 (author); not yet run here"
+upstream = "https://github.com/Maykzera/victory-rtx3060"
+updated = "2026-11-27 14:23"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 3   # GitHub stars when last checked
+build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # README.md:241 (play-nvidia.ps1:38 -Build diag, its default)
+exe = "target/diag/victory.exe"   # play-nvidia.ps1:141
+cwd = "."   # play-nvidia.ps1:181: run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--execute", "--console", "series-s"]   # play-nvidia.ps1:169-170
+prewarm = ["shaders", "{game}/shaders.rpf", "{game_exe}", "--jobs", "{jobs}"]   # README.md:338 (then `warm --used`, README.md:339)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml:3 members
+game_env = "VICTORY_GAME_DIR"   # play-nvidia.ps1:158
+cache_env = "VICTORY_CACHE_DIR"
+agility = false   # apps/victory/src has no D3D12SDKVersion export: the system's D3D12 is used
+
+# scripts/play-nvidia.ps1's switches and the other play scripts (play-nvidia.ps1:3-23)
+preset_best = ["VICTORY_INPLACE_CONSTANTS=1", "VICTORY_PORT_CONSTANTS=1"]   # scripts/play-best.ps1:15 (its fastest: 17.2 fps on the 3060, play-best.ps1:6)
+preset_quality = ["VICTORY_RELAY=1", "VICTORY_CARD_STEPS=0", "VICTORY_TEXTURE_NO_WAIT=0"]   # -Quality (play-nvidia.ps1:86-91)
+preset_six_cores = ["VICTORY_THIN_THREADS=4", "VICTORY_UNDER_THREADS=3", "VICTORY_VIEW_THREADS=3", "VICTORY_PIPELINE_WORKERS=4"]   # -SixCores, its default on CPUs of 12 threads or fewer (play-nvidia.ps1:113-122)
+preset_res432 = ["VICTORY_RENDER_SCALE=0.4"]   # -Resolution 432 (play-nvidia.ps1:9, 106)
+preset_series_x = ["--console=series-x"]   # -SeriesX (play-nvidia.ps1:5, 170)
+
+[env]   # scripts/play-nvidia.ps1:41-76 (settings), 123-136 (not -Classic)
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_RELAY = "2"
+VICTORY_CARD_STEPS = "2"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_RELAY_COPY = "1"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_MAP_THREADS = "1"
+VICTORY_TITLE_PRIORITIES = "0"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_D3D12_DRED = "light"
+VICTORY_SKIP_PIPELINES = "none"   # its launcher fills this from scripts/rt_off_hashes.txt (play-nvidia.ps1:82-85); not inlined here
+VICTORY_THIN = "1"
+VICTORY_JOIN_PARTS = "16"   # play-nvidia.ps1:126 (not -Classic)
+VICTORY_JOIN_LISTS = "96"
+VICTORY_SUBMIT_FRAMES = "2"   # play-nvidia.ps1:130
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_AMBIENT_AIR = "1.5"   # play-nvidia.ps1:52
+VICTORY_AMBIENT_MOST = "2"
+VICTORY_NAN_SCRUB = "1"
+VICTORY_PIPELINE_WAIT_MS = "10000"
+VICTORY_DYNAMIC_SLOTS = "524288"
+VICTORY_RENDER_SCALE = "0.5"   # play-nvidia.ps1:63
+VICTORY_OWN_UPSCALER = "1"
+VICTORY_BVH_MISS = "1"
+VICTORY_CARD_BUFFERS_MIN_MB = "1"
+VICTORY_CARD_BUFFERS_MB = "1536"
+VICTORY_CARD_BUFFERS_MIN_KB = "64"   # play-nvidia.ps1:135
+VICTORY_COMPOSE = "1"
+VICTORY_WINDOWS_BAR_MB = "3072"   # play-nvidia.ps1:75

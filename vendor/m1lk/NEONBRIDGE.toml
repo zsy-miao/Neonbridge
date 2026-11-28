@@ -4,7 +4,7 @@
 name = "m1lk"
 fork = "VIctory"   # README.md:7 (VIctory + the DexNom fork)
 gpu = "NVIDIA 8 GB"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 64   # i95 rank: score 54.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 74   # i95 rank: score 54.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "M1LK 3a3d905 (GPL-3.0): about 4.5 fps walking median on an RTX 4060 Laptop 8 GB / 16 GB RAM (Series S, no RT); not yet run here"   # README.md:3,33
 upstream = "https://github.com/3cvil/M1LK"
 updated = "2026-11-28 07:08"   # the pinned upstream commit's date (scripts/runtime-info.py)

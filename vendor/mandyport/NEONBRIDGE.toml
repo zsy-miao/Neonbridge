@@ -4,7 +4,7 @@
 name = "mandyport"
 fork = "VIctory"
 gpu = "NVIDIA 8 GB"   # the card it is tuned for (README; the picker's filter)
-rank = 60   # i95 rank: score 55.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 70   # i95 rank: score 55.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "mandy-port b60310b (GPL-3.0): a VIctory fork tuned for 8 GB cards: ~7 fps in the world (135-150 ms a frame), aiming at 15; not yet run here"
 upstream = "https://github.com/bolado-dev/mandy-port"
 updated = "2026-11-26 09:04"   # the pinned upstream commit's date (scripts/runtime-info.py)

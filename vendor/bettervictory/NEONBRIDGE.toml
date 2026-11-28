@@ -1,0 +1,84 @@
+# Neonbridge launcher spec for vendor/bettervictory: mazenelnahal11's betterVIctory-Nvidia, a trustno1-coder/VIctory-NVIDIA (foxhound) fork for 8 GB NVIDIA cards with its own optical-flow multi-frame generation.
+# Build and env are its README's run: scripts/play-nvidia.ps1 -Exe <exe> (README.md:112-113) -> play-foxhound.ps1 with no switches (play-nvidia.ps1:4): Series X 1440p, DLSS Quality, 60 fps cap.
+# DLSS Quality, its default, needs NVIDIA Streamline (play-foxhound.ps1:101-105): preset_dlss with the setup step below. PLAY_FRAMEGEN.cmd is an interactive menu (PLAY_FRAMEGEN.cmd:31-73): its picks are presets.
+name = "bettervictory"
+fork = "VIctory"
+gpu = "NVIDIA RTX 4060 Laptop 8 GB"   # its test card (README.md:43; the picker's filter)
+rank = 40   # i95 rank: score 59.6 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "betterVIctory-Nvidia a6b7368 (GPL-3.0): a VIctory-NVIDIA/foxhound fork for 8 GB cards, on an RTX 4060 Laptop at Series X 1440p + DLSS Balanced: 17-19 fps in interiors, 5.8-9.7 in dense streets, freezes to 1.5-2.6 fps while streaming; 51-75 shown with its 3x/4x frame generation (author); not yet run here"
+upstream = "https://github.com/mazenelnahal11/bettervictory-nvidia"
+updated = "2026-11-27 10:06"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 17   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # play-foxhound.ps1:151
+exe = "target/release/victory.exe"   # play-foxhound.ps1:19 (-Build release, its default)
+diag_build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # play-foxhound.ps1:150
+diag_exe = "target/diag/victory.exe"
+cwd = "."   # play-foxhound.ps1: run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--console", "series-x", "--execute"]   # play-foxhound.ps1:167
+prewarm = ["shaders", "{game}/shaders.rpf", "{game_exe}", "--jobs", "{jobs}"]   # README.md:33 (`victory.exe shaders`, then `warm --used`)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = false   # apps/victory/src has no D3D12SDKVersion export: the system's D3D12 is used
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# PLAY_FRAMEGEN.cmd's picks (:31-73) and play-foxhound.ps1's switches
+preset_dlss = ["VICTORY_DLSS=1", "VICTORY_DLSS_MODE=quality", "VICTORY_STREAMLINE_DIR=%LOCALAPPDATA%\\6ixpack\\streamline", "VICTORY_FRAMEGEN=1", "VICTORY_FRAMEGEN_X=0", "VICTORY_TEXTURE_ROOM_PERCENT=90"]   # its default -Dlss quality once Streamline is there (play-foxhound.ps1:101-116: frame generation ready, off)
+preset_measured = ["VICTORY_DLSS=1", "VICTORY_DLSS_MODE=balanced", "VICTORY_STREAMLINE_DIR=%LOCALAPPDATA%\\6ixpack\\streamline", "VICTORY_MFG_X=3"]   # README.md:46-50: Series X 1440p, DLSS 4 Balanced, its 3x optical-flow frame generation on an RTX 40 (play-foxhound.ps1:99, 106-109)
+preset_8gb = ["VICTORY_NATIVE_1440P=", "VICTORY_RENDER_1080P=1"]   # PLAY_FRAMEGEN.cmd:32 profile 1 (1080p to 1440p, "recommended for 8 GB VRAM")
+preset_series_s = ["--console=series-s", "VICTORY_NATIVE_1440P="]   # -SeriesS (play-foxhound.ps1:20, 93)
+preset_uncapped = ["VICTORY_FRAME_INTERVAL_US=1000"]   # -Fps 1000
+
+[env]   # play-foxhound.ps1:61-95, 125
+VICTORY_THIN = "1"   # scripts/play-foxhound.ps1:61-91
+VICTORY_JOIN_PARTS = "8"
+VICTORY_RELAY = "2"
+VICTORY_RELAY_COPY = "1"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_CARD_BUFFERS_MIN_KB = "64"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_MAP_THREADS = "1"
+VICTORY_WC_NO_BACK = "1"
+VICTORY_WC_NO_BACK_MIN_KB = "1024"
+VICTORY_PORT_CONSTANTS = "1"
+VICTORY_MOUSE_CAPTURE = "1"
+VICTORY_SOFT_VIEWS = "copies"
+VICTORY_TEXTURE_POOL = "1"
+VICTORY_RIPE_BLOCKS = "0"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_TEXTURE_CATCHUP = "0"
+VICTORY_TEXTURE_STAGE_MS = "16"
+VICTORY_LEVELS_ON_DEMAND = "0"
+VICTORY_PRELUDE_UPLOADS = "1"
+VICTORY_SHOW_NEW_LATER = "1"
+VICTORY_POOL_SMALL = "0"
+VICTORY_TABLED_REREAD = "1"
+VICTORY_QUEUE_HOST_TEXTURES = "0"
+VICTORY_HEAP_SYNC_FIRST = "1"
+VICTORY_SYNC_IN_PLACE = "1"
+VICTORY_SPANS_QUICK = "1"
+VICTORY_SYNC_FINE = "1"
+VICTORY_HEAP_SYNC_AT_SUBMIT = "1"
+VICTORY_AMBIENT = "1.0"
+VICTORY_AMBIENT_FLOOR = "0.08"
+VICTORY_AMBIENT_SHADE = "0.5,0.4"
+VICTORY_AMBIENT_AIR = "1.5"
+VICTORY_AMBIENT_SPECULAR = "1"
+VICTORY_DLSS_PRESET = "k"
+VICTORY_REFLEX = "boost"
+VICTORY_EARLY_DEPTH = "1"
+VICTORY_LEAVE_OUT = "02384a60fda6f2d0,731a39171b568298"
+VICTORY_PIPELINE_BOOK = "1"
+VICTORY_NATIVE_1440P = "1"   # play-foxhound.ps1:94 (-Res 1440, its default)
+VICTORY_FRAME_INTERVAL_US = "16667"   # play-foxhound.ps1:125 (-Fps 60, its default, :36)

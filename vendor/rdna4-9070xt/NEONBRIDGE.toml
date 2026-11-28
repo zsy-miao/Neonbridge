@@ -1,0 +1,67 @@
+# Neonbridge launcher spec for vendor/rdna4-9070xt: ihlamur123's VIctory RDNA4 (RX 9070 XT build), a cool_fox/CGBJ VIctory fork with Belobug's RDNA4 compiler fixes.
+# Build is README.md:80 (diag); run is its README's play line (README.md:102-105, Series X) with the settings its results were measured with (README.md:107-147).
+# Its scripts/play.ps1 is the inherited upstream one (no Series X, a smaller set): preset_play_script.
+name = "rdna4-9070xt"
+fork = "VIctory"
+gpu = "AMD RX 9070 XT"   # the card it is tuned for (README.md:1, 21; the picker's filter)
+rank = 44   # i95 rank: score 59.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VIctory RDNA4 2588e41 (GPL-3.0): a cool_fox/CGBJ VIctory fork for the RX 9070 XT 16 GB with Belobug's RDNA4 compiler fixes, Series X: 19-20 fps at 6k draws, 16.8-18.5 fps median in heavier scenes, about 14 at the densest; Series S 27.1 median, 30.5 peak, warm cache (author); not yet run here"
+upstream = "https://github.com/ihlamur123/victory-rdna4-9070xt"
+updated = "2026-11-27 10:04"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1   # GitHub stars when last checked
+build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # README.md:80 (+--locked)
+exe = "target/diag/victory.exe"   # README.md:105
+cwd = "."   # victory.toml is read from the repository root (README.md:79)
+run = ["run", "--console", "series-x", "{game_exe}", "--execute"]   # README.md:105
+prewarm = ["shaders", "{game}/shaders.rpf"]   # README.md:90 (then warm --jobs 8, :91)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"   # README.md:89
+agility = false   # apps/victory/src has no D3D12SDKVersion export: the system's D3D12 is used
+
+# README.md:150-153 (optional) and scripts/play.ps1
+preset_1080p = ["VICTORY_OUTPUT=1920x1080"]   # README.md:151: 21 fps against 20 at 5.8k draws
+preset_no_port1 = ["VICTORY_PORT_CONSTANTS=0"]   # README.md:152: sky flicker on this card with port 1 (Mavis)
+preset_texture_queue = ["VICTORY_TEXTURE_LOOK_MS=500", "VICTORY_TEXTURE_AWAY_MS=15000"]   # README.md:153
+preset_series_s = ["--console=series-s"]   # README.md:46: 27.1 fps median
+preset_raytracing = ["VICTORY_BVH_BUILDER=1"]   # scripts/play.ps1:26 -RayTracing
+preset_play_script = ["VICTORY_PORT_CONSTANTS=", "VICTORY_PORT_DESCRIPTORS=", "VICTORY_PORT_CBV=", "VICTORY_PORT_GUARD=", "VICTORY_PORT_JOURNAL=", "VICTORY_WINDOW_KB=", "VICTORY_INPLACE=", "VICTORY_INPLACE_MB=", "VICTORY_TEXTURE_STAGE_MS=", "VICTORY_CARD_BUFFERS_MIN_MB=", "VICTORY_CARD_BUFFERS_MB=", "VICTORY_ASK_EARLY=", "VICTORY_HEAP_SYNC_EARLY=", "VICTORY_JOIN_PARTS=8", "VICTORY_JOIN_LISTS=", "VICTORY_TITLE_PRIORITIES=0", "VICTORY_THIN_THREADS=", "VICTORY_UNDER_THREADS=", "VICTORY_LAND_THREADS=", "VICTORY_FILL_TITLE=", "VICTORY_SKIP_MOVIES="]   # scripts/play.ps1:15-25 (its set alone)
+
+[env]   # README.md:107-147 ("Sonuçlar için kullanılan ayarlar": the settings behind its results)
+VICTORY_RELAY = "2"   # README.md:111-147
+VICTORY_WIDE_BACK = "1"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_RELAY_COPY = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_MAP_THREADS = "1"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_D3D12_DRED = "light"
+VICTORY_THIN = "1"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_PORT_CONSTANTS = "1"
+VICTORY_PORT_DESCRIPTORS = "1"
+VICTORY_PORT_CBV = "1"
+VICTORY_PORT_GUARD = "1"
+VICTORY_PORT_JOURNAL = "1"
+VICTORY_WINDOW_KB = "1024"
+VICTORY_INPLACE = "1"
+VICTORY_INPLACE_MB = "3072"
+VICTORY_TEXTURE_STAGE_MS = "80"
+VICTORY_CARD_BUFFERS_MIN_MB = "1"
+VICTORY_CARD_BUFFERS_MB = "1536"
+VICTORY_ASK_EARLY = "2"
+VICTORY_HEAP_SYNC_EARLY = "1"
+VICTORY_JOIN_PARTS = "16"
+VICTORY_JOIN_LISTS = "96"
+VICTORY_TITLE_PRIORITIES = "1"
+VICTORY_THIN_THREADS = "4"
+VICTORY_UNDER_THREADS = "3"
+VICTORY_LAND_THREADS = "3"
+VICTORY_FILL_TITLE = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_SKIP_MOVIES = "1"

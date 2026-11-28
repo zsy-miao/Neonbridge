@@ -1,0 +1,119 @@
+# Neonbridge launcher spec for vendor/gtx1060es: Lanza17's VIctory-GTX1060-ES ("Ultra Potato"), a GabeGTA6/VIctory fork for a GTX 1060 6 GB and 16 GB of RAM.
+# Build is its scripts/Compilar-AVX2.ps1 (README.md:87); env is Jugar-GTX1060-UltraPotato.cmd with no switches (README.md:97):
+# Jugar-GTX1060-UltraPotato.ps1 -> scripts/play-1060.ps1 -Build release -Scale 0.4 -MipDrop 2 -Hud -Kbm -More (UltraPotato.ps1:170-172), on a CPU of more than 8 threads.
+name = "gtx1060es"
+fork = "VIctory"
+gpu = "NVIDIA GTX 1060 6 GB"   # the card it is tuned for (README.md:4, 9; the picker's filter)
+rank = 69   # i95 rank: score 55.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VIctory-GTX1060-ES a847142 (GPL-3.0): a GabeGTA6/VIctory fork for a GTX 1060 6 GB (no mesh shaders) and 16 GB RAM at Series S 720p, render scale 0.4: 6-8.4 fps in the prison, peaks of 10, VRAM 3.9-4.5 GB, no crashes (author); not yet run here"
+upstream = "https://github.com/Lanza17/VIctory-GTX1060-ES"
+updated = "2026-11-28 07:12"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1   # GitHub stars when last checked
+build = ["cargo", "build", "--locked", "--release", "-p", "victory"]   # scripts/Compilar-AVX2.ps1:20
+build_env = ["RUSTFLAGS=-C target-cpu=native"]   # Compilar-AVX2.ps1:13-17
+exe = "target/release/victory.exe"   # Jugar-GTX1060-UltraPotato.ps1:55
+diag_build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # play-1060.ps1:38 -Build diag
+diag_exe = "target/diag/victory.exe"
+cwd = "."   # play-1060.ps1: run from the repository root
+run = ["run", "{game_exe}", "--execute", "--console", "series-s"]   # play-1060.ps1:109, 142
+prewarm = ["shaders", "{game}"]   # UltraPotato.ps1:162-166 (-PrecompilarShaders: play-1060.ps1 -Shaders <game dir>, :137)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"   # UltraPotato.ps1:35
+cache_env = "VICTORY_CACHE_DIR"   # UltraPotato.ps1:66
+agility = true   # scripts/get-agility-sdk.ps1:1, 9: Agility SDK 1.614.1 in target\<build>\D3D12 (play-1060.ps1:117-122 needs it on Windows 10)
+
+# Jugar-GTX1060-UltraPotato.ps1's switches (UltraPotato.ps1:10-16) and play-1060.ps1's
+preset_ram16gb = ["VICTORY_CARD_BUFFERS_MB=1024", "VICTORY_CARD_WINDOWS_MB=768", "VICTORY_SEND_SPARE_MB=16", "VICTORY_SNAPSHOT_POOL_MB=64", "VICTORY_WINDOW_IDLE_MS=3000", "VICTORY_RESIDENCY_LIMITED=1"]   # -Ram16GB (:130-147, 157-160)
+preset_shadows = ["VICTORY_SKIP_NAMES=MirrorReflection,PuddleDetect,TrailmapDeform,RTDistantShadow,CS_CloudMap,CS_CloudDensityField,CS_MotionBlurDownSample,PS_LensDistortion,CS_ApplyAeroWakesToWindField,CS_TransmissionVolumetrics,CS_ResolveVolumetrics,CS_RayMiss_Volumetrics,CS_WorldSpaceFogVolumeClusters,CS_FogVolumeMixer,PS_FogBlur,CS_RayPrePass_Opaque_SSR,CS_RayPrePass_Alpha_SSR,CS_RayPrePass_Water_SSR,CS_ResolveScreenSpace_GBufferSSR,CS_BloomDownsampleKaris,PS_DownSampleBloomFilter,PS_UpSampleBloomFilterBlend,CS_DOF2TileClassification,CS_ProjDecalClassify,CS_ProjDecalReduceClassification,CS_ProjDecalResolve,CS_ProjDecalCut,CS_ClassifyWeatheringTiles,CS_GenerateWeatheringIndirectArgs"]   # -ConSombras: shadows kept (:83-89)
+preset_no_hud = ["VICTORY_PANEL="]   # -SinHud (:169)
+preset_high = ["VICTORY_DISPLAY_MODE=1920x1080", "VICTORY_OUTPUT=1920x1080"]   # play-1060.ps1 -High (:89)
+preset_series_x = ["--console=series-x"]   # play-1060.ps1 -SeriesX (:109)
+
+[env]   # scripts/play-1060.ps1:41-107, then Jugar-GTX1060-UltraPotato.ps1:95-155 over it (play-1060.ps1:108)
+VICTORY_TEXTURE_NO_WAIT = "1"   # play-1060.ps1:42-45
+VICTORY_RELAY = "2"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_RELAY_COPY = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_MAP_THREADS = "1"
+VICTORY_TITLE_PRIORITIES = "0"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_D3D12_DRED = "light"
+VICTORY_DISPLAY_MODE = "1280x720"   # play-1060.ps1:47
+VICTORY_CARD_ROOM_FOR_TARGETS_MB = "768"
+VICTORY_TEXTURE_MIP_DROP = "2"   # play-1060.ps1:58 (-MipDrop 2)
+VICTORY_OUTPUT = "1280x720"   # play-1060.ps1:62
+VICTORY_UPSCALER = "6"
+VICTORY_TEXTURE_ROOM_PERCENT = "85"
+VICTORY_TEXTURE_STAGE_PER_FRAME = "1"   # play-1060.ps1:69
+VICTORY_RT_RESOLVE = "0"   # play-1060.ps1:77
+VICTORY_ACTIVATE_RAYS = "0"
+VICTORY_BVH_MISS = "1"
+VICTORY_DYNAMIC_SLOTS = "524288"
+VICTORY_RESIDENCY = "1"   # play-1060.ps1:87
+VICTORY_PANEL = "1"   # play-1060.ps1:90 (-Hud)
+VICTORY_KBM_GTA = "1"   # play-1060.ps1:92 (-Kbm)
+VICTORY_RENDER_SCALE = "0.4"   # play-1060.ps1:93 (-Scale 0.4, UltraPotato.ps1:12)
+VICTORY_THIN = "1"   # play-1060.ps1:101 (not -Safe)
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_PORT_CONSTANTS = "1"   # play-1060.ps1:106
+VICTORY_PORT_DESCRIPTORS = "1"
+VICTORY_NO_WATCHDOG = "1"   # Jugar-GTX1060-UltraPotato.ps1:95-155 (-More, over play-1060.ps1's)
+VICTORY_THIN_THREADS = "6"   # :93 (more than 8 threads)
+VICTORY_JOIN_PARTS = "6"
+VICTORY_HELPER_PRIORITY = "1"
+VICTORY_BVH_INPUT_SKIP = "1"
+VICTORY_BVH_COPY = "0"
+VICTORY_CARD_AWAKE = "0"
+VICTORY_CARD_COMPARE_EVERY = "30"
+VICTORY_CARD_TOUCHED = "1"
+VICTORY_TEARING = "1"
+VICTORY_SAMPLER_ORDER = "1"
+VICTORY_SYNC_FINE = "1"
+VICTORY_LAND_SKIP = "1"
+VICTORY_PRELUDE_POOL = "1"
+VICTORY_KEEP_LIST_VIEWS = "1"
+VICTORY_SKIP_IDLE_SYNCS = "2"
+VICTORY_DYNAMIC_WAIT = "1"
+VICTORY_PAGE_ASK = "1"
+VICTORY_DXIL_CACHE_MB = "16"
+VICTORY_LOW_SHADOWS = "2"
+VICTORY_LOW_VOLUMETRIC = "1"
+VICTORY_MAX_ANISO = "4"
+VICTORY_SHARPEN = "0.25"
+VICTORY_SHADOW_LIFT = "0.35"
+VICTORY_AMBIENT = "constant:0.15"
+VICTORY_PANEL_POS = "top-right"
+VICTORY_SKIP_NAMES = "MirrorReflection,PuddleDetect,TrailmapDeform,RTDistantShadow,CS_CloudMap,CS_CloudDensityField,CS_MotionBlurDownSample,PS_LensDistortion,CS_ApplyAeroWakesToWindField,CS_TransmissionVolumetrics,CS_ResolveVolumetrics,CS_RayMiss_Volumetrics,CS_WorldSpaceFogVolumeClusters,CS_FogVolumeMixer,PS_FogBlur,CS_RayPrePass_Opaque_SSR,CS_RayPrePass_Alpha_SSR,CS_RayPrePass_Water_SSR,CS_ResolveScreenSpace_GBufferSSR,CS_BloomDownsampleKaris,PS_DownSampleBloomFilter,PS_UpSampleBloomFilterBlend,CS_DOF2TileClassification,CS_ProjDecalClassify,CS_ProjDecalReduceClassification,CS_ProjDecalResolve,CS_ProjDecalCut,CS_ClassifyWeatheringTiles,CS_GenerateWeatheringIndirectArgs,CascadeShadows,Cascade_Transform,ParaboloidShadows,PS_shadow_,VS_Cable_LocalShadow,PS_SmhLocalShadow,CS_RTShadowTrace32,CS_RaytraceShadows,CS_TraceShadowRays,CS_LaserLightShadowRaytracing,CS_DensityShadowMap"   # :73-89, 124 (no -ConSombras)
+VICTORY_FREED_COPIES = "drop"
+VICTORY_CARD_CPU_HEAP = "0"
+VICTORY_CARD_BUFFERS_MIN_KB = "256"
+VICTORY_CARD_BUFFERS_MB = "1280"   # :130 (no -Ram16GB)
+VICTORY_CARD_WINDOWS_MB = "1024"
+VICTORY_TEXTURE_MAX = "512"
+VICTORY_TEXTURE_MAX_DIM = "512"
+VICTORY_TEXTURE_MAX_DIM_AUX = "256"
+VICTORY_TEXTURE_PRESSURE_CAP = "1"
+VICTORY_TEXTURE_CATCHUP = "0"
+VICTORY_TEXTURE_STAGE_MB = "32"
+VICTORY_TEXTURE_STAGE_MS = "4"
+VICTORY_EARLY_TEXTURES_MS = "8"
+VICTORY_PIPELINE_WAIT_MS = "1"
+VICTORY_TARGET_SWEEP = "1"
+VICTORY_POOL_BLOCK_MB = "16"
+VICTORY_WC_NO_BACK = "1"
+VICTORY_WC_NO_BACK_MIN_KB = "1024"
+VICTORY_SEND_SPARE_MB = "32"
+VICTORY_SNAPSHOT_POOL_MB = "128"
+VICTORY_WINDOW_IDLE_MS = "5000"
+VICTORY_SWEEP_ASYNC = "0"
+VICTORY_BURY_ASYNC = "0"
+VICTORY_TABLE_MEMO = "1"
+VICTORY_XMEM_SECTION_KB = "20000-21000"
+VICTORY_AUTO_A = "150"
+VICTORY_LOG = "error"
+VICTORY_SKIP_PIPELINES = "none"   # :70-71, 154: its launcher fills this from scripts/rt_off_hashes.txt; not inlined here

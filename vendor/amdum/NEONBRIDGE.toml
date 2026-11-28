@@ -1,0 +1,52 @@
+# Neonbridge launcher spec for vendor/amdum: mtrv0's victory-amd-um, an avatarmanz/VIctory-7900XTX fork worked on an RX 9070 XT and 32 GB of RAM.
+# Build and env are its scripts/play.ps1 with no switches (README.md:169-170).
+name = "amdum"
+fork = "VIctory"
+gpu = "AMD RX 9070 XT"   # the card it is tuned for (README.md:1, 35-36; the picker's filter)
+rank = 37   # i95 rank: score 59.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "victory-amd-um d37cbc5 (GPL-3.0): an avatarmanz/VIctory-7900XTX fork on an RX 9070 XT 16 GB + Ryzen 7 7800X3D + 32 GB, Series X 4K output, ray tracing off: 19-21 fps walking the open world (7-9k draws), about 25 standing, 11 with ray tracing (author; was 14 before); not yet run here"
+upstream = "https://github.com/mtrv0/victory-amd-um"
+updated = "2026-11-28 07:39"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 11   # GitHub stars when last checked
+build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # README.md:169
+exe = "target/diag/victory.exe"   # play.ps1:57 (-Build diag, its default, :17)
+diag_build = []
+cwd = "."   # play.ps1:72: run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--execute"]   # play.ps1:73 (no --console: Series X, README.md:36)
+prewarm = ["shaders", "{game}/shaders.rpf", "{game_exe}", "--jobs", "{jobs}"]   # apps/victory/src/main.rs:110 Shaders (then warm, :125)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"   # play.ps1:61
+cache_env = "VICTORY_CACHE_DIR"
+agility = false   # apps/victory/src has no D3D12SDKVersion export: the system's D3D12 is used
+
+# scripts/play.ps1's switches (play.ps1:11-18; README.md:157, 266-267)
+preset_safe = ["VICTORY_UNDER_WIDE=0", "VICTORY_LAND_ECHO=0", "VICTORY_THIN=0", "VICTORY_JOIN_PARTS=", "VICTORY_UPLOAD_AHEAD=0", "VICTORY_PORT_CONSTANTS=0", "VICTORY_PORT_CONSTANTS_ORDER=", "VICTORY_CARD_BUFFERS_MIN_MB=", "VICTORY_WC_NO_BACK=0", "VICTORY_SECTION_MB="]   # -Safe (play.ps1:26-27: the script leaves the fast ones unset; 0 or empty here)
+preset_raytracing = ["VICTORY_BVH_BUILDER=1", "VICTORY_AMBIENT_RT=0.7,1.5"]   # -RayTracing (play.ps1:48; about 11 fps, README.md:43)
+preset_fsr4k = ["VICTORY_FSR_4K=quality"]   # -Fsr4K quality (play.ps1:49; README.md:266, 299)
+preset_framegen = ["VICTORY_FIDELITYFX_FRAMEGEN=1", "VICTORY_THIN=0", "VICTORY_FSR_4K=quality"]   # -FrameGen (play.ps1:50-54; README.md:267)
+preset_fps60 = ["VICTORY_FRAME_INTERVAL_MS=16.667"]   # README.md:157
+
+[env]   # scripts/play.ps1:20-47 (not -Safe)
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_RELAY = "2"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_RELAY_COPY = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_MAP_THREADS = "1"
+VICTORY_TITLE_PRIORITIES = "0"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_D3D12_DRED = "light"
+VICTORY_THIN = "1"   # play.ps1:29
+VICTORY_JOIN_PARTS = "8"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_PORT_CONSTANTS = "1"   # play.ps1:34
+VICTORY_PORT_CONSTANTS_ORDER = "0"
+VICTORY_CARD_BUFFERS_MIN_MB = "2"   # play.ps1:35
+VICTORY_WC_NO_BACK = "1"   # play.ps1:39
+VICTORY_SECTION_MB = "256"   # play.ps1:46 (README.md:66)

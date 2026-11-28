@@ -1,0 +1,40 @@
+# Neonbridge launcher spec for vendor/nvoptimized: check6960's victory-nvidia-optimized, a trustno1-coder/VIctory-NVIDIA fork tuned on an RTX 4070 Ti SUPER.
+# Build is README.md:56-59 (RUSTFLAGS target-cpu=native); run is its recommended `victory.exe play <exe>` (README.md "Option 1", :74-78), which sets its own switches
+# (apps/victory/src/play.rs:47-105 SETTINGS; defaults Series X, 1440, DLSS Quality when Streamline is found, frame generation ready but off, no fps cap: :124-156).
+# Streamline: play.rs:211-214 reads VICTORY_STREAMLINE_DIR; the setup step below fills it. Without it, play runs with the title's own upscaling (:373-378).
+name = "nvoptimized"
+fork = "VIctory"
+gpu = "NVIDIA RTX 4070 Ti SUPER"   # the card it is tuned for (README.md:11; the picker's filter)
+rank = 38   # i95 rank: score 59.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "victory-nvidia-optimized ba11114 (GPL-3.0): a VIctory-NVIDIA fork tuned on an RTX 4070 Ti SUPER 16 GB: about 20 fps rendered in the open world (18-22 typical, 17-21 in heavy daytime scenes), 40-50 shown with 2x DLSS frame generation, no 50 ms+ shader hitches once cached (author); not yet run here"
+upstream = "https://github.com/check6960/victory-nvidia-optimized"
+updated = "2026-11-28 03:20"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 138   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:59 (+--locked)
+build_env = ["RUSTFLAGS=-C target-cpu=native"]   # README.md:58
+exe = "target/release/victory.exe"   # README.md:70
+diag_build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # play-foxhound.ps1 -Build diag
+diag_exe = "target/diag/victory.exe"
+cwd = "."
+run = ["play", "{game_exe}"]   # README.md:77
+prewarm = ["preload", "{game}"]   # apps/victory/src/main.rs:300 Preload (README.md:99 -Preload)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# `victory play`'s own switches (play.rs:124-156; README.md:99)
+preset_framegen = ["--framegen=2"]   # README.md:11-12: its measured setting (DLSS + 2x frame generation)
+preset_series_s = ["--series-s"]
+preset_dlss_performance = ["--dlss=performance"]
+preset_1080to1440 = ["--res=1080to1440"]
+preset_30fps = ["--fps=30"]
+preset_no_dlss = ["--dlss=off"]
+
+[env]
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline (play.rs:211-214); missing there = no DLSS

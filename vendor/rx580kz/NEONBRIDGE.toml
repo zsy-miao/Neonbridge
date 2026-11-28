@@ -1,0 +1,22 @@
+# Neonbridge launcher spec for vendor/rx580kz: kauazaniboni's VIctory RX 580, a work log of VIctory on an RX 580 2048SP (no mesh shaders).
+# The repo holds three source trees (source/stable-src, source/gtxfallback, source/mangrove2203; README.md "Estrutura").
+# Build and env are its scripts/JOGAR.cmd -> scripts/run.cmd: the stable tree's release build (run.cmd:8) with one setting (run.cmd:7).
+# Its mesh -> compute fallback (source/gtxfallback, scripts/run-mesh580.cmd) is still crashing in the AMD compiler at prebuild (README.md "Caminho em teste"); not set up here.
+name = "rx580kz"
+fork = "VIctory"
+gpu = "AMD RX 580"   # the card it is for (README.md "O problema"; the picker's filter)
+rank = 84   # i95 rank: score 20.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "Victory-Rx580 79bab8c (GPL-3.0): a VIctory work log for the RX 580 2048SP (no mesh shaders): game logic, audio and input run but the picture stays black, about 2 fps; its mesh-to-compute fallback still crashes the AMD shader compiler (author); not yet run here"
+upstream = "https://github.com/kauazaniboni/Victory-Rx580"
+updated = "2026-11-25 22:58"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1   # GitHub stars when last checked
+build = ["cargo", "build", "--locked", "--release", "-p", "victory", "--manifest-path", "source/stable-src/Cargo.toml"]   # run.cmd:8 runs target\release\victory.exe of the stable tree (README.md "Estrutura": source/stable-src)
+exe = "source/stable-src/target/release/victory.exe"   # run.cmd:8
+run = ["run", "{game_exe}", "--execute"]   # run.cmd:8 (no --console: Series X)
+watch = ["source/stable-src"]
+game_env = "VICTORY_GAME_DIR"   # config/victory.toml:4 game_dir
+cache_env = "VICTORY_CACHE_DIR"   # config/victory.toml:5 cache_dir
+agility = false   # source/stable-src/apps/victory/src has no D3D12SDKVersion export: the system's D3D12 is used
+
+[env]   # scripts/run.cmd:5-7
+VICTORY_CARD_BUFFERS_MIN_MB = "1"

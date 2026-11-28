@@ -1,0 +1,65 @@
+# Neonbridge launcher spec for vendor/amdbetter: skbenni's VIctory AMD But Better (CGBJ, Belobug, VIctory and XCL work combined for AMD).
+# UPSTREAM pins its default branch codex/cgbj-xcl-fusion, the maintained one (README.md "Repository branches").
+# Build and env are its Play-VIctory.cmd: scripts/play.ps1 -Build release -Console series-s (Play-VIctory.cmd:17), on a CPU of 8 or more physical cores.
+name = "amdbetter"
+fork = "VIctory"
+gpu = "AMD RX 6800"   # its test card (README.md "Current status"; the picker's filter)
+rank = 81   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VIctory AMD But Better cc8baaa (GPL-3.0): an AMD VIctory fork merging CGBJ, Belobug and XCL work, tested on an RX 6800 + Ryzen 5 5600G at Series S 1080p (720p inside); its author reports no fps, only that the latest crash was an FSR4 output-size mismatch, now fixed; not yet run here"
+upstream = "https://github.com/skbenni/victory-amd-but-better"
+updated = "2026-11-27 13:03"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md "Build"; Play-VIctory.cmd:14
+exe = "target/release/victory.exe"   # play.ps1:59 (-Build release, its default, play.ps1:14)
+diag_build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # play.ps1:5 -Build diag
+diag_exe = "target/diag/victory.exe"
+cwd = "."   # play.ps1:67: run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--execute", "--console", "series-s"]   # play.ps1:15, 68; Play-VIctory.cmd:17
+prewarm = ["shaders", "{game}/shaders.rpf", "{game_exe}", "--jobs", "{jobs}"]   # apps/victory/src/main.rs:102 Shaders
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"   # Play-VIctory.cmd:7
+cache_env = "VICTORY_CACHE_DIR"   # Play-VIctory.cmd:12
+agility = false   # apps/victory/src has no D3D12SDKVersion export: the system's D3D12 is used
+
+# scripts/play.ps1's switches (play.ps1:3-7)
+preset_safe = ["VICTORY_UNDER_WIDE=0", "VICTORY_LAND_ECHO=0", "VICTORY_THIN=0", "VICTORY_OUTPUT=", "VICTORY_FRAME_INTERVAL_MS=", "VICTORY_JOIN_PARTS=", "VICTORY_UPLOAD_AHEAD=0", "VICTORY_LEVELS_ON_DEMAND=0", "VICTORY_PORT_CONSTANTS=0", "VICTORY_PORT_CBV=0", "VICTORY_PORT_CONSTANTS_ORDER=0", "VICTORY_PORT_GUARD=0", "VICTORY_PORT_JOURNAL=0", "VICTORY_PORT_DESCRIPTORS=0", "VICTORY_HOIST_CLAMPS=0"]   # -Safe (play.ps1:32-33: the script leaves the fast ones unset; 0 or empty here)
+preset_raytracing = ["VICTORY_BVH_BUILDER=1"]   # -RayTracing (play.ps1:56)
+preset_fps60 = ["VICTORY_FRAME_INTERVAL_MS=16.667"]   # README.md "Configure and run" -More example
+preset_series_x = ["--console=series-x"]   # -Console series-x (play.ps1:6)
+
+[env]   # scripts/play.ps1:26-55 (not -Safe)
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_RELAY = "2"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_RELAY_COPY = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_MAP_THREADS = "1"
+VICTORY_TITLE_PRIORITIES = "0"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_D3D12_DRED = "light"
+VICTORY_SKIP_PIPELINES = "none"
+VICTORY_THIN = "1"   # play.ps1:35
+VICTORY_THIN_THREADS = "8"   # play.ps1:18-22: min(8, physical cores)
+VICTORY_OUTPUT = "1920x1080"   # play.ps1:38 (FSR4 Quality tables need 1080p)
+VICTORY_FRAME_INTERVAL_MS = "8.333"
+VICTORY_JOIN_PARTS = "8"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_LEVELS_ON_DEMAND = "1"
+VICTORY_CARD_BUFFERS_MIN_KB = "64"
+VICTORY_DSTORAGE_WORKERS = "4"
+VICTORY_DSTORAGE_PRIORITY = "below"
+VICTORY_LOG = "warn"   # play.ps1:45-46 (release build)
+VICTORY_PORT_CONSTANTS = "1"   # play.ps1:48-54
+VICTORY_PORT_CBV = "1"
+VICTORY_PORT_CONSTANTS_ORDER = "1"
+VICTORY_PORT_CONSTANTS_ORDER_BATCH = "48"
+VICTORY_HOIST_CLAMPS = "1"
+VICTORY_PORT_GUARD = "1"
+VICTORY_PORT_JOURNAL = "1"
+VICTORY_PORT_DESCRIPTORS = "1"

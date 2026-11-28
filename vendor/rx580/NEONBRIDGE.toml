@@ -6,7 +6,7 @@
 name = "rx580"
 fork = "VIctory"
 gpu = "AMD RX 580"   # the card it is tuned for (README.md:5; the picker's filter)
-rank = 66   # i95 rank: score 53.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 76   # i95 rank: score 53.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctory RX 580 2404c54 (GPL-3.0): a VIctory fork for GPUs without mesh shaders (branch rx580-main-fps), on an RX 580 8 GB: boots and draws the city at about 2 fps in busy streets, not playable yet (author); not yet run here"
 upstream = "https://github.com/bymsec/victory-rx580"
 updated = "2026-11-28 11:12"   # the pinned upstream commit's date (scripts/runtime-info.py)

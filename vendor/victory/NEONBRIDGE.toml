@@ -5,7 +5,7 @@
 name = "victory"
 fork = "victory-fork"
 gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 33   # i95 rank: score 59.8 by PortWatch VI's formula (its own assessment; scripts/rank.py)
+rank = 39   # i95 rank: score 59.8 by PortWatch VI's formula (its own assessment; scripts/rank.py)
 about = "VIctory-fxceless 368967f (GPL-3.0): its ray-tracing builder is now its default: 0.2 to 3 fps with ray-traced shadows and light, 5 to 9 min runs ending in a crash in the game's script code, RTX 4070; without it about 11 fps at the first boat mission"
 upstream = "https://github.com/fxceless/victory-fork"
 updated = "2026-11-28 08:25"   # the pinned upstream commit's date (scripts/runtime-info.py)
