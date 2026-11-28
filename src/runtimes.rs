@@ -1962,6 +1962,39 @@ fn warm_line(l: &str) -> WarmLine {
     }
 }
 
+/// The toml's `prewarm_pipelines` step (CTA: `warm --used --jobs {jobs}`),
+/// run with the run's own program and environment while the game is closed.
+/// None in the toml, or NEONBRIDGE_PRECOMPILE_PIPELINES=0: nothing. Its bar
+/// total lives in cache/pipelines, apart from the shader warm's.
+#[allow(clippy::too_many_arguments)]
+fn prewarm_pipelines(name: &str, spec: &Spec, root: &Path, program: &Path, run: &Command, places: &Places, cache: &Path, to: f32) -> Result<(), String> {
+    let envs: Vec<_> = run.get_envs().map(|(k, v)| (k.to_owned(), v.map(ToOwned::to_owned))).collect();
+    let cwd = run.get_current_dir().map(Path::to_path_buf).unwrap_or_else(|| root.to_path_buf());
+    prewarm_pipelines_with(name, spec, root, program, &envs, &cwd, places, cache, to)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn prewarm_pipelines_with(name: &str, spec: &Spec, root: &Path, program: &Path, envs: &[(std::ffi::OsString, Option<std::ffi::OsString>)], cwd: &Path, places: &Places, cache: &Path, to: f32) -> Result<(), String> {
+    if std::env::var("NEONBRIDGE_PRECOMPILE_PIPELINES").is_ok_and(|v| v.trim() == "0") {
+        return Ok(());
+    }
+    let Some(p) = spec.list("prewarm_pipelines") else { return Ok(()) };
+    let a: Vec<String> = p.iter().map(|a| fill(a, places)).collect();
+    crate::splash::status(to.min(0.8), "Building GPU pipelines");
+    println!("[launch] {name} pipelines > {} {}", program.display(), a.join(" "));
+    let mut pc = starter(name, root, spec, program)?;
+    pc.args(&a).current_dir(cwd);
+    for (k, v) in envs {
+        match v {
+            Some(v) => pc.env(k, v),
+            None => pc.env_remove(k),
+        };
+    }
+    let dir = cache.join("pipelines");
+    let _ = fs::create_dir_all(&dir);
+    warm(name, pc, &dir, to)
+}
+
 /// The warm step, hidden, its output echoed. The bar moves from 0.5 to 0.8
 /// by its own counts: records done against the total the last warm of this
 /// runtime ended with (warm-total.txt in its cache; none the first time, so
@@ -2392,6 +2425,15 @@ pub fn run(name: &str, task: Task, game: Option<&Path>, exe: Option<&str>, log: 
             return Err(e.into());
         }
         backup_cache(&cache);
+        // The toml's prewarm_pipelines (CTA: `warm --used`): the pipelines
+        // earlier runs created, made with the game closed so the driver cache
+        // has them before the first frame. Its own journal skips the done
+        // ones. NEONBRIDGE_PRECOMPILE_PIPELINES=0 skips it.
+        if let Err(e) = prewarm_pipelines(name, &spec, &root, &program, &cmd, &places, &cache, if graphics { 0.6 } else { 0.8 }) {
+            crate::splash::close();
+            fail_box(&e);
+            return Err(e.into());
+        }
         // ScarlettPort's second phase (launcher 0.3, shaderbuild.rs:272):
         // precompile-graphics in chunks of 1000 records, {skip} = 0, 1000,
         // ... until a chunk's summary gives fewer than 1000. Play runs set
@@ -2446,7 +2488,14 @@ pub fn run(name: &str, task: Task, game: Option<&Path>, exe: Option<&str>, log: 
     if matches!(task, Task::Run) {
         crate::crash::mark_run_start();
     }
+    // --prewarm: the shaders, then the pipelines with the same environment.
+    let after: Option<(Vec<_>, PathBuf)> = matches!(task, Task::Prewarm).then(|| {
+        (cmd.get_envs().map(|(k, v)| (k.to_owned(), v.map(ToOwned::to_owned))).collect(), cmd.get_current_dir().map(Path::to_path_buf).unwrap_or_else(|| root.clone()))
+    });
     let result = supervised(name, cmd, log.as_deref(), timeout, echo, matches!(task, Task::Run));
+    if result.is_ok() && let Some((envs, cwd)) = &after {
+        prewarm_pipelines_with(name, &spec, &root, &program, envs, cwd, &places, &cache, 1.0)?;
+    }
     let mut why = None;
     if matches!(task, Task::Run) && let Some(l) = &log {
         let _ = fs::copy(l, cache.join("last-run.log"));
