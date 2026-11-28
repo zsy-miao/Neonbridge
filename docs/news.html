@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News: i95, every GTA VI PC runtime</title>
+<meta name="description" content="i95 is a free, open-source Windows launcher that builds and runs every GTA VI Xbox Series runtime from source, ranked with PortWatch VI's scoring. Not playable yet. No game files included.">
+<meta name="keywords" content="GTA 6 PC, GTA VI PC, GTA 6 PC launcher, GTA 6 emulator, Xbox Series emulator, VIctory, Kelvaroq, Vice-Tay, VItoriaBr, GTA 6 on PC">
+<link rel="canonical" href="https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html">
+<link rel="icon" href="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/i95.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="i95: GTA 6 PC Launcher">
+<meta property="og:description" content="Every GTA VI Xbox Series runtime on PC, built from source and ranked, in one window.">
+<meta property="og:url" content="https://designwithtommy.github.io/i95-GTA6-PC-Launcher/">
+<meta property="og:image" content="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"i95","alternateName":"i95 GTA 6 PC Launcher","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/","downloadUrl":"https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher/releases","codeRepository":"https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher"}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0b0b10;--card:#14141c;--line:#24242f;--txt:#e9e9f0;--dim:#9a9aab;--acc:#ff5fa2;--acc2:#ffb65c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
+nav .logo{font-weight:800;font-size:1.15rem;color:var(--txt);letter-spacing:-.02em}
+nav .logo span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .links{margin-left:auto;display:flex;gap:18px;font-size:.92rem}nav .links a{color:var(--dim)}nav .links a:hover{color:var(--txt);text-decoration:none}
+header{padding:80px 0 56px;text-align:center}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--dim);font-size:1.12rem;max-width:640px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;border:1px solid var(--line);color:var(--txt);background:var(--card)}
+.btn:hover{text-decoration:none;border-color:#3a3a4a}
+.btn.main{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#16060e;border:0}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.warn{max-width:720px;margin:36px auto 0;padding:14px 18px;border-radius:12px;background:#1d1216;border:1px solid #4a2230;color:#f3c9d6;font-size:.95rem;text-align:left}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--dim);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.f b{display:block;margin-bottom:4px}.f p{margin:0;color:var(--dim);font-size:.94rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input{flex:1;min-width:200px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--dim);font:inherit;font-size:.9rem;cursor:pointer}
+.chip.on{color:#16060e;background:var(--acc2);border-color:var(--acc2)}
+.head,.rt summary{display:grid;grid-template-columns:44px 1.1fr 110px 60px 2.4fr;gap:14px;align-items:center;padding:12px 16px}
+.head{color:var(--dim);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.rt{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.rt summary{cursor:pointer;list-style:none}.rt summary::-webkit-details-marker{display:none}
+.rt:hover{border-color:#34344a}.rt[open]{border-color:var(--acc)}
+.rank{font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
+.rt:nth-of-type(-n+3) .rank{color:var(--acc2)}
+.name{font-weight:700}
+.rt.tested .name::after{content:"tested here";margin-left:8px;font-size:.68rem;font-weight:600;padding:2px 7px;border-radius:999px;background:#163024;color:#7fe0a8;vertical-align:2px}
+.gpu{font-size:.85rem;color:var(--dim)}
+.score{font-weight:700;font-variant-numeric:tabular-nums}
+.rep{font-size:.9rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{padding:0 16px 16px 74px;font-size:.94rem}.more p{margin:.4em 0}
+.ours{color:#a8e6c2}.fork{color:var(--dim);font-size:.85rem}
+.src{font-weight:600}
+code{background:#1e1e29;padding:1px 6px;border-radius:5px;font-size:.88em}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--dim);margin:.6em 0 0}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+h3{font-size:1.2rem;margin:34px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:#241a2e;color:#f0b8d8;border:1px solid #3a2646}
+.strats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 8px}
+.strat{text-align:left;font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer}
+.strat:hover,.strat.on{border-color:var(--acc)}
+.strat b{font-size:1.02rem}.strat .n{float:right;color:var(--acc2);font-size:.82rem;font-weight:700}
+.strat p{color:var(--dim);font-size:.88rem;margin:.5em 0}.strat .best{font-size:.8rem;color:#a8e6c2}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}
+.flow div{background:#1b1b26;border-radius:10px;padding:12px;font-size:.9rem}.flow div b{display:block;color:var(--acc2)}
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tree .f ul{margin:.5em 0 0;padding-left:18px;color:var(--dim);font-size:.9rem}
+ol.lessons li{margin:.5em 0}ol.lessons{color:var(--dim)}ol.lessons b{color:var(--txt)}
+@media(max-width:720px){.tree{grid-template-columns:1fr}}
+@media(max-width:720px){.head{display:none}.rt summary{grid-template-columns:34px 1fr 50px}.gpu,.rep{display:none}.more{padding-left:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="./"><span>i95</span></a><div class="links"><a href="./#standings">Standings</a><a href="./#analysis">How they differ</a><a href="news.html">News</a><a href="./#faq">FAQ</a><a href="https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher" rel="noopener">GitHub</a></div></div></nav>
+
+<header><div class="wrap">
+<h1>News<br><em>What changed across the runtimes.</em></h1>
+<p class="lead">Short reports on what every runtime's authors shipped, read from their commits. Numbers are the authors' own unless they say "on our RTX 4060".</p>
+</div></header>
+
+<section><div class="wrap">
+<article>
+<h2>The memory wall, ray tracing by default, and launchers that explain themselves</h2>
+<p><i>Late November 2026 · 19 runtimes moved since the last report</i></p>
+
+<h3>The big picture</h3>
+<p>Three themes ran through almost every fork. First, <b>memory</b>: 16 GB PCs and 8 GB cards are where most runs die, and half the forks shipped fixes for out-of-memory crashes, idle-pool reclaim and texture caps. Second, <b>moving work onto the GPU</b>: texture detiling, readback and compares keep migrating off the CPU copy loop. Third, <b>launchers that say what went wrong</b> instead of closing silently.</p>
+
+<h3>Speed</h3>
+<ul>
+<li><b>VIctory-RDNA</b> batched descriptor snapshot copies and cached unchanged texture bindings: <b>+55% fps in heavy 9,400-draw scenes</b>, with async copy-queue uploads cutting its submitting thread to 26.8 ms.</li>
+<li><b>Kelvaroq</b> reports about 30 fps in the open world on its direct memory path, with a measured 22 ms GPU floor; it corrected an earlier figure that had counted loading screens.</li>
+<li><b>AnyXboxX</b> and <b>ruff-lab</b> both moved texture detiling onto the GPU; AnyXboxX also defers GPU readback to guarded pages and keeps unread mapped pages on the card.</li>
+<li><b>VIniVIdiVIci</b> and <b>VIctyx</b>-style "thin lists" (VICTORY_THIN) spread: the title's calls are only written down and translated by the runtime's own threads, so the game thread never waits.</li>
+</ul>
+
+<h3>Memory and crashes</h3>
+<ul>
+<li><b>ruff-lab</b> shipped its Waves 9 to 13: a "16 GB shared-RAM diet", fixes for a staging deadlock (the 30-second watchdog crash), 8 GB VRAM card windows and a potato graphics preset.</li>
+<li><b>ScarlettPort</b> shrinks memory when commit is tight and fixed CPUs that fault on rare SSE4a instructions (0.5.6 and 0.5.7).</li>
+<li><b>VIniVIdiVIci</b> empties idle pools and retries on out-of-memory, and lets its pipeline library shrink under low memory.</li>
+<li><b>Victory-United</b> added a texture size cap; <b>Vice-Tay</b> shares concurrent shader conversions for the same cache key.</li>
+</ul>
+
+<h3>Picture and sound</h3>
+<ul>
+<li><b>victory-fork (fxceless)</b> turned <b>ray tracing on by default</b> on its ray-tracing branch, fixed dark patches on open water and lit water on 32-lane cards. An experimental hardware "ray guide" is off: its first session was not a gain.</li>
+<li><b>vilocity</b> fixed the black sun (NaN cells in the fog light) and added AMD FSR frame generation for non-NVIDIA cards.</li>
+<li><b>cool_fox (cgbj)</b> made audio convolution work, so TVs, phone calls and reverb are heard, and added an ambient floor for rooms lit only by bounced light.</li>
+<li><b>ruff-lab</b> fixed black and blocky faces; <b>Vice-Tay</b> and <b>VIniVIdiVIci</b> prepare the head blend-shape pipeline before its first use.</li>
+</ul>
+
+<h3>Launchers and usability</h3>
+<ul>
+<li><b>vilocity</b> rebuilt its launcher: every setting in one place, one-click DLSS and FSR, and it says why a run ended.</li>
+<li><b>ScarlettPort</b> starts borderless when asked, stops before a run when D3D12 files are missing, and ships build attestations with antivirus notes.</li>
+<li><b>VI-BR-PORT</b> added a mouse-and-keyboard mode and fixed several shader lane-read bugs contributed from outside.</li>
+<li><b>Kitty6</b> reached v26.11.6 stable (DLSS, start modes, a built-in upscaler by default) with a VERIFY.md on building it yourself.</li>
+<li><b>VIctory-NVIDIA</b> merged a large backlog of pull requests and added issue forms and labels.</li>
+</ul>
+
+<h3>On pause</h3>
+<p><b>Vice-Tay</b> published its November 27 Series S playtests and announced a development pause. <b>VIctyx</b>'s author says it is no longer maintained.</p>
+
+<h3>New in i95</h3>
+<p>v0.4.10: a crashing shader warm no longer stops the game (a crash report is saved to your output folder and the game starts anyway), error text is readable, and the loading screen no longer covers other apps. Twelve new source-only runtimes are being added, from an RTX 3060 tune to an RX 580 compute fallback.</p>
+</article>
+</div></section>
+
+<footer><div class="wrap">
+<p>i95 is a free, non-commercial fan project released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL-3.0</a>. It is not affiliated with, endorsed by, or sponsored by Rockstar Games, Take-Two Interactive, Microsoft or Xbox. Grand Theft Auto, GTA VI, Xbox and related names are trademarks of their respective owners and are used only to describe compatibility.</p>
+<p>i95 contains no game files, encryption keys or copy-protection bypasses, and does not support piracy: you must supply your own legally purchased copy of the game. It builds and links to independent third-party open-source projects, which are not ours and are governed by their own licences. The software is provided "as is", without warranty of any kind; use it at your own risk.</p>
+<p>Rights holders: <a href="https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher/issues" rel="noopener">open an issue</a> and we will respond promptly. Privacy: no cookies, analytics or accounts. This page asks the GitHub API for the star count, so GitHub receives your IP address under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">its privacy statement</a>.</p>
+</div></footer>
+
+<script>
+(function(){var q=document.getElementById("q"),g="all",rows=[].slice.call(document.querySelectorAll(".rt"));
+var s="";
+function f(){var t=q.value.trim().toLowerCase();rows.forEach(function(r){var ok=(!t||r.dataset.name.indexOf(t)>=0)&&(g=="all"||(g=="tested"?r.classList.contains("tested"):r.dataset.gpu==g))&&(!s||(" "+r.dataset.tags+" ").indexOf(" "+s+" ")>=0);r.style.display=ok?"":"none"})}
+document.querySelectorAll(".strat").forEach(function(b){b.onclick=function(){var on=b.classList.contains("on");document.querySelectorAll(".strat").forEach(function(x){x.classList.remove("on")});s=on?"":b.dataset.t;if(!on)b.classList.add("on");f();if(s)document.getElementById("standings").scrollIntoView({behavior:"smooth"})}});
+q.addEventListener("input",f);document.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});c.classList.add("on");g=c.dataset.g;f()}});
+fetch("https://api.github.com/repos/DesignWithTommy/i95-GTA6-PC-Launcher").then(function(r){return r.json()}).then(function(d){if(d.stargazers_count>=0){var e=document.getElementById("stars");e.textContent="★ "+d.stargazers_count;e.hidden=false}}).catch(function(){})})();
+</script>
+</body>
+</html>
