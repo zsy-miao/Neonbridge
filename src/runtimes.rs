@@ -684,6 +684,10 @@ fn run_steps(name: &str, root: &Path, spec: &Spec, game: Option<&Path>, ask: &dy
         }
         let rest = rest.replace("{game}", &game.as_ref().map(|g| g.display().to_string()).unwrap_or_default());
         let rest = rest.replace("{exe}", &exe.as_ref().map(|e| e.display().to_string()).unwrap_or_default());
+        // Steps that write under %LOCALAPPDATA%\6ixpack (Streamline, Agility) follow the
+        // chosen output folder, where the runtime's env (expand_env) then looks for them.
+        let pack = pack_dir().display().to_string();
+        let rest = rest.replace("$env:LOCALAPPDATA '6ixpack\\", &format!("'{pack}' '")).replace("$env:LOCALAPPDATA\\6ixpack", &pack);
         let rest = rest.as_str();
         // The mark is the last " [...]" closing the line; a " [" inside the command stays in it.
         let (command, mark) = rest.trim_end().strip_suffix(']').and_then(|r| r.rsplit_once(" [")).filter(|(_, m)| m.contains("asks first") || m.contains("diagnostics")).map_or((rest.trim(), ""), |(c, m)| (c.trim(), m));

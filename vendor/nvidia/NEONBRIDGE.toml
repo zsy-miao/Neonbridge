@@ -1,10 +1,10 @@
 # Neonbridge launcher spec for vendor/nvidia: trustno1-coder's VIctory-NVIDIA (NVIDIA speed set on the 7900XTX base).
-# Build and env are scripts/play-foxhound.ps1 (play-nvidia.ps1 now calls it): release build, Series X at 1440p, no frame cap; DLSS only with NVIDIA's files, so off here.
+# Build and env are scripts/play-foxhound.ps1 (play-nvidia.ps1 now calls it): release build, Series X at 1440p, no frame cap, DLSS Quality (its default, play-foxhound.ps1:25) with NVIDIA Streamline, which the setup step fetches.
 name = "nvidia"
 fork = "VIctory"
 gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's filter)
 rank = 1   # i95 rank: score 90.0 by PortWatch VI's formula (its own assessment; scripts/rank.py)
-about = "VIctory-NVIDIA d4b5d51 (GPL-3.0): CGBJ renderer with DLSS: 26 to 30 fps in the opening rooms and the first boat ride, RTX 5070, generated frames off and not counted; here without DLSS: Series X at native 1440p, uncapped"
+about = "VIctory-NVIDIA d4b5d51 (GPL-3.0): CGBJ renderer with DLSS: 26 to 30 fps in the opening rooms and the first boat ride, RTX 5070, generated frames off and not counted; here with DLSS Quality as its author runs it (NVIDIA Streamline fetched on first launch)"
 upstream = "https://github.com/trustno1-coder/VIctory-NVIDIA"
 updated = "2026-11-28 16:34"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 6815   # GitHub stars when last checked
@@ -25,7 +25,18 @@ preset_4k = ["VICTORY_NATIVE_1440P="]   # play-foxhound.ps1 -Res 4k: the stock S
 preset_1080to1440 = ["VICTORY_NATIVE_1440P=", "VICTORY_RENDER_1080P=1"]   # play-foxhound.ps1:23,89
 preset_60fps = ["VICTORY_FRAME_INTERVAL_US=16667"]   # README.md:259, play-foxhound.ps1:107
 
-[env]   # play-foxhound.ps1 (c437b05) $settings, without NVIDIA's DLSS files
+preset_nodlss = ["VICTORY_DLSS=", "VICTORY_DLSS_MODE=", "VICTORY_STREAMLINE_DIR="]   # play-foxhound.ps1 -Dlss off
+preset_framegen = ["VICTORY_FRAMEGEN=1", "VICTORY_FRAMEGEN_X=2", "VICTORY_TEXTURE_ROOM_PERCENT=80"]   # play-foxhound.ps1:125,131 -FrameGen (RTX 40 or later)
+
+# NVIDIA Streamline SDK (DLSS) from NVIDIA-RTX/Streamline releases into %LOCALAPPDATA%\6ixpack\streamline, as vendor/foxhound (same play-foxhound.ps1 line)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+[env]   # play-foxhound.ps1 $settings, with NVIDIA's DLSS files (play-foxhound.ps1:118-124)
+VICTORY_DLSS = "1"
+VICTORY_DLSS_MODE = "quality"
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"
 VICTORY_THIN = "1"
 VICTORY_JOIN_PARTS = "8"
 VICTORY_RELAY = "2"
