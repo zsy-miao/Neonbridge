@@ -93,6 +93,43 @@ ol.lessons li{margin:.5em 0}ol.lessons{color:var(--dim)}ol.lessons b{color:var(-
 
 <section><div class="wrap">
 <article>
+<h2>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</h2>
+<p><i>End of November 2026 · 13 runtimes moved since the last report, 12 added</i></p>
+
+<h3>Twelve new runtimes in i95</h3>
+<p>All source-only, all GPL-3.0, all VIctory forks tuned for one card. The best by its author's own report is <b>victory-nvidia-hybrid</b>: 30.5 to 33 fps on an RTX 5070 at Series S with half render scale. <b>kport</b> reports 22 fps at native 1080p on an RTX 5070 Ti, and <b>victory-rtx3070-8gb</b> 21.6 to 26.5 fps on an 8 GB card with DLSS. At the low end, <b>VIctory-GTX1060-ES</b> gets 6 to 8 fps on a GTX 1060, and a second RX 580 fork still sits at about 2 fps without mesh shaders. One more candidate was turned away for shipping a prebuilt binary.</p>
+
+<h3>Memory: the 16 GB crash hunt continues</h3>
+<ul>
+<li><b>VIctory-LITE</b> 5.2 fixed the out-of-memory crash (0x8007000E) after a cutscene on 16 GB PCs, and loads the first world faster.</li>
+<li><b>victory-amd-4k</b> ran through its Stages 21 to 25: merged GPU barriers, a fix for a starved shared buffer pool, and permanent skips for dead ray-tracing shaders (up to 1.6 ms of GPU time saved a frame).</li>
+<li><b>MiniVI</b> reuses freed physical page numbers within the console's 21-bit limit, the same idea ruff-lab shipped last week.</li>
+<li><b>Leonida</b> reuses physical page windows under Wine and Proton, with measurements recorded as it goes.</li>
+</ul>
+
+<h3>Frame generation that actually runs</h3>
+<ul>
+<li><b>VIctory-NVIDIA-LowStutter</b> found why DLSS Frame Generation stalled in 3D gameplay (in-world Bink videos), now holds 12% of VRAM back for it and caps the texture pool in its extreme modes.</li>
+<li><b>Mandy</b> rewrote its README around its Direct3D 12 runtime: 12 to 14 rendered fps at Series X 1440p, frame generation on by default. Its R9G9B9E5 render-target experiment measured no gain, so it stays opt-in.</li>
+</ul>
+
+<h3>Picture</h3>
+<ul>
+<li><b>Vilocity</b> ported Vice-Tay's paired lanes (one 64-wide console wave in one 32-wide NVIDIA wave): clear water on NVIDIA. Four mip-scan shaders stay out, as they turned the night black, and the night blotches on clothes are fixed.</li>
+<li><b>Mandy</b> restored the indirect-light stand-in for interiors (LEONIDA_AMBIENT_FLOOR), the same fix cool_fox shipped.</li>
+</ul>
+
+<h3>Launchers</h3>
+<ul>
+<li><b>VI-BR-PORT</b>'s launcher releases itself on every push, locks its options during a run and can reuse a cache another engine warmed.</li>
+<li><b>El1xr</b> turns its F8 trainer on by default; <b>cool_fox</b> added a release workflow and a GPU report form; <b>xcl</b> now dumps each stopped thread's stack.</li>
+</ul>
+
+<h3>New in i95</h3>
+<p>v0.4.11 added the twelve runtimes and stopped the loading screen from covering apps i95 did not start. Since then: <b>VIctory-NVIDIA</b>, the top-ranked runtime, now runs with DLSS Quality as its author does (i95 fetches NVIDIA's files on first launch, with your OK), and every setup download follows the output folder you chose.</p>
+</article>
+
+<article>
 <h2>The memory wall, ray tracing by default, and launchers that explain themselves</h2>
 <p><i>Late November 2026 · 19 runtimes moved since the last report</i></p>
 
