@@ -9,7 +9,7 @@ rank = 38   # i95 rank: score 59.8 by PortWatch VI's formula (i95's assessment f
 about = "victory-nvidia-optimized ba11114 (GPL-3.0): a VIctory-NVIDIA fork tuned on an RTX 4070 Ti SUPER 16 GB: about 20 fps rendered in the open world (18-22 typical, 17-21 in heavy daytime scenes), 40-50 shown with 2x DLSS frame generation, no 50 ms+ shader hitches once cached (author); not yet run here"
 upstream = "https://github.com/check6960/victory-nvidia-optimized"
 updated = "2026-11-28 03:20"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 139   # GitHub stars when last checked
+stars = 140   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:59 (+--locked)
 build_env = ["RUSTFLAGS=-C target-cpu=native"]   # README.md:58
 exe = "target/release/victory.exe"   # README.md:70
