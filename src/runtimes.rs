@@ -1811,9 +1811,6 @@ fn supervised(name: &str, mut cmd: Command, log: Option<&Path>, timeout: Option<
     Ok(())
 }
 
-/// Writes %LOCALAPPDATA%\6ixpack\crashes\<runtime>-<unix time>.txt for a run that
-/// exited abnormally: i95's version, the exit code, the command, i95's own
-/// switches and the run's last 300 lines. Local only; nothing is sent.
 /// A log line without its terminal colour codes (ESC [ ... letter), for dialogs and reports.
 pub fn strip_ansi(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
@@ -1836,6 +1833,9 @@ pub fn strip_ansi(s: &str) -> String {
     out
 }
 
+/// Writes <output folder>/crashes/<runtime>-<unix time>.txt for a run that
+/// exited abnormally: i95's version, the exit code, the command, i95's own
+/// switches and the run's last 300 lines. Local only; nothing is sent.
 fn crash_report(name: &str, code: &str, cmd: &str, tail: &std::collections::VecDeque<String>) -> Option<PathBuf> {
     let dir = pack_dir().join("crashes");
     fs::create_dir_all(&dir).ok()?;
