@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>i95 shows what&#x27;s on your disk, and installs its own build tools</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#i95-shows-what-s-on-your-disk-and-installs-its-own-build-too</link><guid isPermaLink="false">i95-shows-what-s-on-your-disk-and-installs-its-own-build-too</guid><description>i95
+<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>El1xr reaches about 24 fps at 1440p, and Soldier16 lifts the 30 Hz cap</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#el1xr-reaches-about-24-fps-at-1440p-and-soldier16-lifts-the-</link><guid isPermaLink="false">el1xr-reaches-about-24-fps-at-1440p-and-soldier16-lifts-the-</guid><description>i95
+
+Authors&#x27; own numbers
+i95 now reads every author&#x27;s README each hour for new frame rates, and the rankings use them. El1xr reports about 24 fps at 1440p across a 30-minute open-world session with no crashes, on an RTX 5090. VI-BR-Port reports 27 to 30 fps on its Series S profile. Vilocity reports 30.7 fps in typical play. After the re-rank, VIctorious rose from 8th to 3rd.
+
+Speed
+
+Soldier16 unl</description></item><item><title>i95 shows what&#x27;s on your disk, and installs its own build tools</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#i95-shows-what-s-on-your-disk-and-installs-its-own-build-too</link><guid isPermaLink="false">i95-shows-what-s-on-your-disk-and-installs-its-own-build-too</guid><description>i95
 
 New in i95 0.4.14
 
