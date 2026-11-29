@@ -131,4 +131,17 @@ for t, (label, desc) in TAGS.items():
 h = re.sub(r"(<!--strategies:start-->).*?(<!--strategies:end-->)", lambda m: m.group(1) + "\n" + "\n".join(cards) + "\n" + m.group(2), h, count=1, flags=re.S)
 h = re.sub(r'(<span id="count">)\d*(</span>)', lambda m: f"{m.group(1)}{len(rows)}{m.group(2)}", h)
 ix.write_text(h, encoding="utf-8", newline="\n")
+# News: every post gets an id from its title, and the list of posts at the top follows them.
+nw = root / "docs/news.html"
+if nw.exists():
+    b = nw.read_text(encoding="utf-8")
+
+    def slug(t):
+        return re.sub(r"[^a-z0-9]+", "-", html.unescape(t).lower()).strip("-")[:60]
+
+    b = re.sub(r'<article class="post">(.*?<h2>([^<]+)</h2>)', lambda m: f'<article class="post" id="{slug(m.group(2))}">{m.group(1)}', b, flags=re.S)
+    toc = "".join(f'<li><a href="#{i}"><time>{w}</time><span>{t}</span></a></li>'
+                  for i, w, t in re.findall(r'<article class="post" id="([^"]+)">.*?<time>([^<]*)</time>.*?<h2>([^<]+)</h2>', b, flags=re.S))
+    b = re.sub(r"<!--toc:start-->.*?<!--toc:end-->", lambda m: f'<!--toc:start--><ul class="toc">{toc}</ul><!--toc:end-->', b, count=1, flags=re.S)
+    nw.write_text(b, encoding="utf-8", newline="\n")
 print(f"sync-docs: {len(add)} credits added, {len(rows)} runtimes on the site")

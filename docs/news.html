@@ -81,20 +81,41 @@ h3{font-size:1.2rem;margin:34px 0 10px}
 ol.lessons li{margin:.5em 0}ol.lessons{color:var(--dim)}ol.lessons b{color:var(--txt)}
 @media(max-width:720px){.tree{grid-template-columns:1fr}}
 @media(max-width:720px){.head{display:none}.rt summary{grid-template-columns:34px 1fr 50px}.gpu,.rep{display:none}.more{padding-left:16px}}
+.blog{max-width:720px;margin:0 auto;padding:0 20px 80px}
+.blog header{padding:56px 0 28px;text-align:left}
+.blog header h1{font-size:clamp(2rem,4vw,2.8rem)}
+.blog .lead{margin:0;font-size:1.05rem}
+.toc{list-style:none;padding:0;margin:0 0 44px;border-top:1px solid var(--line)}
+.toc li{border-bottom:1px solid var(--line)}
+.toc a{display:flex;gap:16px;align-items:baseline;padding:13px 2px;color:var(--txt)}
+.toc a:hover{text-decoration:none;color:var(--acc2)}
+.toc time{color:var(--dim);font-size:.85rem;min-width:110px;font-variant-numeric:tabular-nums}
+article.post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 38px;margin:0 0 32px}
+article.post h2{font-size:1.7rem;line-height:1.2;letter-spacing:-.02em;margin:6px 0 12px}
+article.post h3{font-size:1.08rem;margin:30px 0 8px;color:var(--acc2)}
+article.post p,article.post li{color:#d4d4de;font-size:1.02rem;line-height:1.75}
+article.post ul{padding-left:20px}article.post li{margin:6px 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--dim);font-size:.88rem;margin:0}
+.meta .chip{padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:.78rem}
+.post .byline{display:flex;align-items:center;gap:10px;margin:18px 0 6px;color:var(--dim);font-size:.9rem}
+.post .byline img{width:28px;height:28px;border-radius:50%}
+.post .top{float:right;font-size:.85rem;color:var(--dim)}
+@media (max-width:640px){article.post{padding:24px 20px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="./"><span>i95</span></a><div class="links"><a href="./#standings">Standings</a><a href="./#analysis">How they differ</a><a href="news.html">News</a><a href="./#faq">FAQ</a><a href="https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher" rel="noopener">GitHub</a></div></div></nav>
 
-<header><div class="wrap">
-<h1>News<br><em>What changed across the runtimes.</em></h1>
-<p class="lead">Short reports on what every runtime's authors shipped, read from their commits. Numbers are the authors' own unless they say "on our RTX 4060".</p>
-</div></header>
-
-<section><div class="wrap">
-<article>
+<main class="blog">
+<header>
+<h1>News</h1>
+<p class="lead">What every GTA VI PC runtime's authors shipped, read from their commits. A new post every couple of updates. Numbers are the authors' own unless they say "on our RTX 4060".</p>
+</header>
+<!--toc:start--><ul class="toc"><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<article class="post" id="twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-">
+<p class="meta"><time>End of November 2026</time><span>·</span><span>2 min read</span><span class="chip">13 runtimes moved since the last report, 12 added</span></p>
 <h2>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</h2>
-<p><i>End of November 2026 · 13 runtimes moved since the last report, 12 added</i></p>
+<p class="byline"><img src="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/i95.png" alt="">i95</p>
 
 <h3>Twelve new runtimes in i95</h3>
 <p>All source-only, all GPL-3.0, all VIctory forks tuned for one card. The best by its author's own report is <b>victory-nvidia-hybrid</b>: 30.5 to 33 fps on an RTX 5070 at Series S with half render scale. <b>kport</b> reports 22 fps at native 1080p on an RTX 5070 Ti, and <b>victory-rtx3070-8gb</b> 21.6 to 26.5 fps on an 8 GB card with DLSS. At the low end, <b>VIctory-GTX1060-ES</b> gets 6 to 8 fps on a GTX 1060, and a second RX 580 fork still sits at about 2 fps without mesh shaders. One more candidate was turned away for shipping a prebuilt binary.</p>
@@ -127,11 +148,12 @@ ol.lessons li{margin:.5em 0}ol.lessons{color:var(--dim)}ol.lessons b{color:var(-
 
 <h3>New in i95</h3>
 <p>v0.4.11 added the twelve runtimes and stopped the loading screen from covering apps i95 did not start. Since then: <b>VIctory-NVIDIA</b>, the top-ranked runtime, now runs with DLSS Quality as its author does (i95 fetches NVIDIA's files on first launch, with your OK), and every setup download follows the output folder you chose.</p>
-</article>
+<a class="top" href="#">Back to top &uarr;</a></article>
 
-<article>
+<article class="post" id="the-memory-wall-ray-tracing-by-default-and-launchers-that-ex">
+<p class="meta"><time>Late November 2026</time><span>·</span><span>3 min read</span><span class="chip">19 runtimes moved since the last report</span></p>
 <h2>The memory wall, ray tracing by default, and launchers that explain themselves</h2>
-<p><i>Late November 2026 · 19 runtimes moved since the last report</i></p>
+<p class="byline"><img src="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/i95.png" alt="">i95</p>
 
 <h3>The big picture</h3>
 <p>Three themes ran through almost every fork. First, <b>memory</b>: 16 GB PCs and 8 GB cards are where most runs die, and half the forks shipped fixes for out-of-memory crashes, idle-pool reclaim and texture caps. Second, <b>moving work onto the GPU</b>: texture detiling, readback and compares keep migrating off the CPU copy loop. Third, <b>launchers that say what went wrong</b> instead of closing silently.</p>
@@ -174,8 +196,8 @@ ol.lessons li{margin:.5em 0}ol.lessons{color:var(--dim)}ol.lessons b{color:var(-
 
 <h3>New in i95</h3>
 <p>v0.4.10: a crashing shader warm no longer stops the game (a crash report is saved to your output folder and the game starts anyway), error text is readable, and the loading screen no longer covers other apps. Twelve new source-only runtimes are being added, from an RTX 3060 tune to an RX 580 compute fallback.</p>
-</article>
-</div></section>
+<a class="top" href="#">Back to top &uarr;</a></article>
+</main>
 
 <footer><div class="wrap">
 <p>i95 is a free, non-commercial fan project released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL-3.0</a>. It is not affiliated with, endorsed by, or sponsored by Rockstar Games, Take-Two Interactive, Microsoft or Xbox. Grand Theft Auto, GTA VI, Xbox and related names are trademarks of their respective owners and are used only to describe compatibility.</p>
