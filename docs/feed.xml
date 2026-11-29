@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>Vilocity reports 40.8 fps, and 8 GB cards get a smarter budget</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#vilocity-reports-40-8-fps-and-8-gb-cards-get-a-smarter-budge</link><guid isPermaLink="false">vilocity-reports-40-8-fps-and-8-gb-cards-get-a-smarter-budge</guid><description>i95
+<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>Vilocity starts on Windows 10, Tap-in ships r35, and Hydra gets mouse and keyboard</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#vilocity-starts-on-windows-10-tap-in-ships-r35-and-hydra-get</link><guid isPermaLink="false">vilocity-starts-on-windows-10-tap-in-ships-r35-and-hydra-get</guid><description>i95
+
+Fixes that matter
+
+Vilocity no longer crashes about 32 frames in on Windows 10. The game&#x27;s own root signatures now go through the Agility SDK, so the 1,245 that Windows 10&#x27;s DirectX refused now load.
+Leonida can recheck an upload against the game&#x27;s own writes before submitting it (off by default). This fixes faces with coloured specks or blue lines when lists are recorded on several threads.
+</description></item><item><title>Vilocity reports 40.8 fps, and 8 GB cards get a smarter budget</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#vilocity-reports-40-8-fps-and-8-gb-cards-get-a-smarter-budge</link><guid isPermaLink="false">vilocity-reports-40-8-fps-and-8-gb-cards-get-a-smarter-budge</guid><description>i95
 
 A new high
 Vilocity&#x27;s README now reports 40.8 fps in typical play (25 ms a frame), up from 30.7. That is the highest figure any author has published so far. It also passes its sharpening setting through to DLSS.

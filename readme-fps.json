@@ -790,7 +790,8 @@
   "card a frame. They are left out there: no blocks and 30 fps instead of 25"
  ],
  "tapin": [
-  "Frame rate, city driving | 16.7 fps at 6,000-7,500 draws a frame, 15.5 at 7,500-9,000 (r21: 15.4 and 13.8); 14.7 fps over the whole in-world part of the run at 9,296 draws a frame on average",
+  "Frame rate | median second 19.9 fps, 18.2 fps average, at 5,177 draws a frame (median), in a short free-roam run: 54 seconds in the world. At matched draws: 20.6 fps at 4,500-6,000 draws (32 s), 16.9 at 6,000-7,500 (4 s), 16.8 at 7,500-9,00",
+  "DLSS | on, performance mode in this run. The r24 numbers quoted here and in [Benchmarks](#benchmarks) are without DLSS, so the two are not measured the same way; in r24, DLSS quality and balanced ran 0 to 1.5 fps slower than no DLSS at matc",
   "Driving | Working, slow | city driving at 13-17 fps (r24, matched draws above); a later development build flew a seaplane over the city and sea for the second half of a 22.8-minute run",
   "Series X profile | Not usable on 8 GB | one r21 run: 3.5 fps, 8.7 GB used against a 7.36 GB budget, over budget every second",
   "are compared at matched draws a frame; differences under about 1 fps are noise. Every row below has its per-second CSV",
