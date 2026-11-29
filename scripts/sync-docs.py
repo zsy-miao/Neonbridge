@@ -22,10 +22,6 @@ def licence(d):
 
 cr = root / "docs/CREDITS.md"
 c = cr.read_text(encoding="utf-8")
-c = c.replace("An hourly update moves", "A regular update (every 15 minutes) moves")
-c = re.sub(r"Ranks come from \[vuyp\].*?\(src/build\.py rank_key\)\.",
-           "Ranks are i95's own, with [PortWatch VI](https://portwatch-vi.xyz/)'s scoring formula (scripts/rank.py); "
-           "thanks to [vuyp](https://github.com/vuyp)'s [GTA VI PC race tracker](https://vuyp.github.io/gta6-pc-race/) for the leads.", c)
 add = []
 for d in sorted((root / "vendor").iterdir()):
     t = d / "NEONBRIDGE.toml"
@@ -37,9 +33,12 @@ for d in sorted((root / "vendor").iterdir()):
     owner, repo = m.groups()
     if f"github.com/{owner}/{repo}".lower() in c.lower():
         continue
-    add.append(f"- [{repo}](https://github.com/{owner}/{repo}) by {owner}, {licence(d)} (vendor/{d.name})")
+    add.append(f"| `vendor/{d.name}` | [{repo}](https://github.com/{owner}/{repo}) | {owner} | {licence(d)} |")
 if add:
-    c = c.rstrip("\n") + "\n" + "\n".join(add) + "\n"
+    # New runtimes join the Vendored runtimes table, after its last row.
+    ls = c.split("\n")
+    last = max(i for i, l in enumerate(ls) if l.startswith("| `vendor/"))
+    c = "\n".join(ls[:last + 1] + add + ls[last + 1:])
 cr.write_text(c, encoding="utf-8", newline="\n")
 
 ix = root / "docs/index.html"
