@@ -5,7 +5,7 @@
 name = "klbf"
 fork = "victory-fork"
 gpu = "AMD"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 5   # i95 rank: score 67.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 6   # i95 rank: score 67.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "KLBF Lab b851717 (GPL-3.0): 14.0 fps average over 37 minutes of play, player in control through the prologue (77 min on an earlier build), RX 9070 XT; not yet run here"
 upstream = "https://github.com/PastiiJay/klbf-lab"
 updated = "2026-11-28 19:49"   # the pinned upstream commit's date (scripts/runtime-info.py)

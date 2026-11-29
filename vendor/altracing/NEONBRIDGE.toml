@@ -4,7 +4,7 @@
 name = "altracing"
 fork = "VIctory"
 gpu = "NVIDIA RTX 4070 SUPER"   # the card it is tuned for (README.md:3, 23; the picker's filter)
-rank = 30   # i95 rank: score 60.6 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 35   # i95 rank: score 60.6 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "victory-altracing 95e1ca8 (GPL-3.0): a foxhound fork running the title's own ray tracing (BVH builder on) at Series X native 1440p on an RTX 4070 SUPER 12 GB + Ryzen 5 7600: walkable at 5.5-6.2 fps, 8.7 fps with DLSS Performance, no crashes in 4 runs (author); not yet run here"
 upstream = "https://github.com/whoalin1/victory-altracing"
 updated = "2026-11-28 05:40"   # the pinned upstream commit's date (scripts/runtime-info.py)

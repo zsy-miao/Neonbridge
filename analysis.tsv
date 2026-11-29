@@ -10,8 +10,10 @@ caionickpi/kaynvi-fork-gta6	Belobug (AMD)	VRAMFIT
 check6960/victory-nvidia-optimized	trustno1	GPUCUT
 cocainebunnylaboratories/cblvictoryvi	fxceless	
 computermakemegta6/victory-bigcheese	cool_fox	RAMFIT
+crbns/victory-tapin	trustno1	VRAMFIT THREADS
 crossducking/razda4a-xen	prebuilt	GPUCUT
 cutebooty/victory-8gb	fxceless	VRAMFIT
+DamiMV3/VIctory-Project-RasterForge	trustno1	GPUCUT
 darksidexc/dark-victory-rx6600-i714700kf-vi	cool_fox	GPUCUT
 darkworldhm/victory-fork-darkworldhm	fxceless	
 dathinel/victory-4gb	fxceless	VRAMFIT
@@ -22,12 +24,17 @@ didgori-1121/victory-lite	not diffed yet	VRAMFIT RAMFIT
 dolberthi/neptune-dolberth-nvidia-8gb	mixed	THREADS VRAMFIT RAMFIT
 doubleghosty/cool_fox	cool_fox root	THREADS INPLACE
 edsuuu/vi-br-port	cool_fox (pre-port)	PICFIX
+eikkapine/victory-amd	not diffed yet	AMDPORT
 elaboratecl/victory-amd-4k	cool_fox	RAMFIT
+ezbyDev/victory-amd	not diffed yet	AMDPORT
 fayberr/victory-united	Vice-Tay	
 francescogelosoeterea/viscosity	cool_fox (pre-port)	INPLACE
 fxceless/victory-fork	fxceless root	INPLACE LOOP
 giangero1/victory-rtx3070-8gb	trustno1	VRAMFIT
+Gonzamen/VIctory-NVIDIA-8GB	trustno1	VRAMFIT
 grimkaaah/victory-grimkaaah	cool_fox	PICFIX
+Hall7556/victory-modest-pc	trustno1	VRAMFIT
+igvcc/victory-ig	trustno1	THREADS
 ihlamur123/victory-rdna4-9070xt	cool_fox	INPLACE CARDCMP THREADS
 itsbatt/victory-unified	cool_fox	VRAMFIT
 joaco9020/mangrove	fxceless	
@@ -40,7 +47,9 @@ kevinpratap/apexvi	fxceless	VRAMFIT
 kitty-core/kitty6	cool_fox	
 komanderdg88/vinividivici	fxceless	THREADS LOOP
 kylepelham/el1xr	own	GPUCUT
+KyleS98/VIctory-Neo	trustno1	THREADS
 lanza17/victory-gtx1060-es	GabeGTA6	NOMESH VRAMFIT RAMFIT GPUCUT THREADS
+linkoovosh/LinkoArts-build	trustno1	GPUCUT VRAMFIT
 linox-idk/lnx-victory	fxceless	VRAMFIT
 loopersalty/anyxboxx	own (+Vice-Tay)	
 lovercatys/ruff-lab	KLBF	GPUCUT
@@ -52,6 +61,7 @@ miaohaixiang1-netizen/cool-fox-12gb	cool_fox (pre-port)	VRAMFIT PICFIX
 mtrv0/victory-amd-um	avatarmanz	INPLACE CARDCMP
 myokex/victory-amd	fxceless	
 naixue2233/victory-naixue2233	fxceless	
+Paradoxo321/rodrion-vi	not diffed yet	AMDPORT
 pastiijay/klbf-lab	fxceless	GPUCUT PICFIX LOOP
 pepezin-ai/victory-nvidia	trustno1	GPUCUT
 peppacodes/playablegames-peppa	trustno1	RAMFIT
@@ -62,9 +72,13 @@ randomguy12000/victorious	cool_fox	THREADS
 readmet3xt-lab/foxhound	trustno1	GPUCUT DLSS
 realblastex/flamingo	fxceless	THREADS
 rorodev6/victory	fxceless	GPUCUT
+s3eidat/VIctory-NVIDIA-RTX3050	trustno1	VRAMFIT
+Scrappyoff/VIctory-LowEnd	trustno1	GPUCUT
+SeggsHaver/VictorEZ	trustno1	THREADS
 skbenni/victory-amd-but-better	cgbj + xcl	CARDCMP THREADS
 skornuta/victory-fork	fxceless (Neptune build)	
 slaktarn700/slaktarnvi	cool_fox	
+soldier162/Victory-nvidia-soldier16	trustno1	THREADS
 soldsawn/victory-nvidia-8gb	fxceless	VRAMFIT PICFIX
 spaghetih/victory-sley-fork	cool_fox	
 sponex-hub/victory-8gb	not diffed yet	VRAMFIT GPUCUT
@@ -76,6 +90,7 @@ tolimanl/victory-hydra	cool_fox	GPUCUT
 trustno1-coder/victory-nvidia	cool_fox	CARDCMP SLOTS GPUCUT PICFIX THREADS
 uiliannn/vitoriabr	fxceless	VRAMFIT
 veria70/danziloader-cpp	own (C++)	
+Viva-La-Vice/VIctory-Sh1t-GPU-NVIDIA	trustno1	VRAMFIT
 vix0e0e/victory-lite	cool_fox	VRAMFIT
 voidopcode/vilocity	own (2 engines)	GPUCUT
 whiteh4cker-tr/victory_sm86	trustno1	GPUCUT
@@ -83,4 +98,5 @@ whoalin1/victory-altracing	foxhound	SLOTS VRAMFIT
 xavifortes/victory-rdna	Vice-Tay	INPLACE LOOP
 xcl-dev/xcl	own	
 yaekai/victory-scarlett-3070	cool_fox	VRAMFIT
+zexulz/zexulz-port	trustno1	VRAMFIT THREADS
 zigzagboi1/scarlettport	own crates + cool_fox	

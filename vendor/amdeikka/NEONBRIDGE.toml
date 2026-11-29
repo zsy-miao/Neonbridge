@@ -1,0 +1,63 @@
+# Neonbridge launcher spec for vendor/amdeikka: eikkapine's victory-amd ("VIctory AMD"), a VIctory fork tuned for AMD Radeon RDNA2/3/4 (tested on an RX 9070 XT).
+# Build is README.md:38; env is its installer's launcher, installer/setup.ps1:106-169 ("Play (BEST - FSR4)": the common block plus VICTORY_FSR_4K=performance).
+# Not done: FSR needs AMD's FidelityFX SDK DLLs, which only its release zip ships (setup.ps1:24-26, 94; README.md:53), so FSR is preset_fsr here, with
+# VICTORY_FIDELITYFX_DIR pointing where those DLLs would go; its seeded pipeline list (installer/early-pipelines.txt, setup.ps1:96-102) is not copied.
+name = "amdeikka"
+fork = "VIctory"
+gpu = "AMD RDNA2/3/4"   # README.md:6-7 (tuned on an RX 9070 XT; the picker's filter)
+rank = 95   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "victory-amd def4380 (GPL-3.0): eikkapine's VIctory fork for AMD Radeon RDNA2/3/4, tuned on an RX 9070 XT: residency-wait skips, background mip upgrades, FSR 4 upscaling and frame generation, keyboard and mouse; no fps reported (author); not yet run here"
+upstream = "https://github.com/eikkapine/victory-amd"
+updated = "2026-11-27 17:35"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 44   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:38
+exe = "target/release/victory.exe"   # setup.ps1:23, 93 (its release payload's victory.exe)
+cwd = "."   # scripts/play.ps1:44: victory.toml is looked for in the repository root
+run = ["run", "{game_exe}", "--execute"]   # setup.ps1:149 (no --console)
+prewarm = ["shaders", "{game}/shaders.rpf", "{game_exe}"]   # setup.ps1:175, 204 (Pre-Compile Shaders)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"   # scripts/play.ps1:33
+cache_env = "VICTORY_CACHE_DIR"
+agility = false   # apps/victory/src/main.rs has no D3D12SDKVersion export: the system's D3D12 is used
+
+# Its other installer launchers (setup.ps1:161-169) and scripts/play.ps1 switches
+preset_fsr = ["VICTORY_FSR_4K=performance"]   # "Play (BEST - FSR4)", its default (setup.ps1:162); needs the FidelityFX DLLs in VICTORY_FIDELITYFX_DIR
+preset_fsr_fg = ["VICTORY_FSR_4K=performance", "VICTORY_FIDELITYFX_FRAMEGEN=4"]   # "Play (FSR4 + Frame Gen 4)" (setup.ps1:163; =1 on RDNA2/3, :167)
+preset_max_graphics = ["VICTORY_FSR_4K=quality", "VICTORY_AMBIENT_AIR=1.5"]   # "Play (MAX GRAPHICS - FSR4 Quality)" (setup.ps1:164)
+preset_safe = ["VICTORY_THIN=", "VICTORY_JOIN_PARTS=", "VICTORY_UPLOAD_AHEAD=", "VICTORY_UNDER_WIDE=0", "VICTORY_LAND_ECHO=0"]   # play.ps1 -Safe (:21-22)
+preset_raytracing = ["VICTORY_BVH_BUILDER=1"]   # play.ps1 -RayTracing (:26): lit interiors, about a third slower
+
+[env]   # installer/setup.ps1:111-143 (the common block of every launcher)
+VICTORY_LOG = "info"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_RELAY = "2"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_RELAY_COPY = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_MAP_THREADS = "1"
+VICTORY_TITLE_PRIORITIES = "0"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_AMBIENT_REFLECT = "1.5,0.35"
+VICTORY_D3D12_DRED = "light"
+VICTORY_SKIP_PIPELINES = "none"
+VICTORY_THIN = "1"
+VICTORY_LATE_WAIT_LISTS = "256"
+VICTORY_JOIN_PARTS = "8"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_PORT_CONSTANTS = "1"
+VICTORY_PORT_ALL = "1"
+VICTORY_WINDOW_KB = "512"
+VICTORY_CARD_BUFFERS_MIN_MB = "1"
+VICTORY_PORT_GUARD = "1"
+VICTORY_PORT_JOURNAL = "1"
+VICTORY_FIDELITYFX_DIR = "{game}\\fidelityfx-sdk"   # setup.ps1:139 (its installer copies the DLLs there; not fetched here)
+VICTORY_FRAME_INTERVAL_MS = "33.333"   # setup.ps1:140-141: a 30 fps cap
+VICTORY_FPS_CAP = "30"
+VICTORY_PIPELINE_WAIT_MS = "50"
+VICTORY_PC_CONTROLS = "1"   # setup.ps1:143 (F5 drive/walk keys, F6 mouse lock, :208)

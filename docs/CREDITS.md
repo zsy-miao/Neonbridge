@@ -93,6 +93,22 @@ All of the VIctory forks build on [VIctory](https://github.com/Marvisak/VIctory)
 | `vendor/xcl` | [xcl](https://github.com/xcl-dev/xcl) | xcl-dev | GPL-3.0 |
 | `src/hud.rs` (the fps panel over every runtime) | [Vice-Tay](https://github.com/TaynanGT/Vice-Tay) `crates/victory-gpu/src/host/panel.rs` | TaynanGT | GPL-3.0 |
 | `vendor/ztrx-victory` (archived, in git history) | [ztrx](https://github.com/Zettrox/ztrx) | Zettrox, Marvis (Marvisak), Duff, fxceless, 9hvn9yt2vk-netizen and the VIctory contributors | GPL-3.0 |
+| `vendor/amdeikka` | [victory-amd](https://github.com/eikkapine/victory-amd) | eikkapine | GPL-3.0 |
+| `vendor/amdezby` | [victory-amd](https://github.com/ezbyDev/victory-amd) | ezbyDev | GPL-3.0 |
+| `vendor/linkoarts` | [LinkoArts-build](https://github.com/linkoovosh/LinkoArts-build) | linkoovosh | GPL-3.0 |
+| `vendor/lowend` | [VIctory-LowEnd](https://github.com/Scrappyoff/VIctory-LowEnd) | Scrappyoff | GPL-3.0 |
+| `vendor/modestpc` | [victory-modest-pc](https://github.com/Hall7556/victory-modest-pc) | Hall7556 | GPL-3.0 |
+| `vendor/neo` | [VIctory-Neo](https://github.com/KyleS98/VIctory-Neo) | KyleS98 | GPL-3.0 |
+| `vendor/nv8gbgonza` | [VIctory-NVIDIA-8GB](https://github.com/Gonzamen/VIctory-NVIDIA-8GB) | Gonzamen | GPL-3.0 |
+| `vendor/rasterforge` | [VIctory-Project-RasterForge](https://github.com/DamiMV3/VIctory-Project-RasterForge) | DamiMV3 | GPL-3.0 |
+| `vendor/rodrion` | [rodrion-vi](https://github.com/Paradoxo321/rodrion-vi) | Paradoxo321 | GPL-3.0 |
+| `vendor/rtx3050` | [VIctory-NVIDIA-RTX3050](https://github.com/s3eidat/VIctory-NVIDIA-RTX3050) | s3eidat | GPL-3.0 |
+| `vendor/sh1tgpu` | [VIctory-Sh1t-GPU-NVIDIA](https://github.com/Viva-La-Vice/VIctory-Sh1t-GPU-NVIDIA) | Viva-La-Vice | GPL-3.0 |
+| `vendor/soldier16` | [Victory-nvidia-soldier16](https://github.com/soldier162/Victory-nvidia-soldier16) | soldier162 | GPL-3.0 |
+| `vendor/tapin` | [victory-tapin](https://github.com/crbns/victory-tapin) | crbns | GPL-3.0 |
+| `vendor/victorez` | [VictorEZ](https://github.com/SeggsHaver/VictorEZ) | SeggsHaver | GPL-3.0 |
+| `vendor/victoryig` | [victory-ig](https://github.com/igvcc/victory-ig) | igvcc | GPL-3.0 |
+| `vendor/zexulz` | [zexulz-port](https://github.com/zexulz/zexulz-port) | zexulz | GPL-3.0 |
 
 ## i95's own build (`neonbridge-own`)
 

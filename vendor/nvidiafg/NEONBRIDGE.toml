@@ -3,7 +3,7 @@
 name = "nvidiafg"
 fork = "VIctory"
 gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 55   # i95 rank: score 56.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 64   # i95 rank: score 56.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctory-NVIDIA (pepezin-ai) 1469efe (GPL-3.0): VIctory-NVIDIA with DLSS frame generation fixed: 11 fps rendered, 44 shown at 4x, RTX 5070 12 GB in the prologue; here without NVIDIA's DLSS files: Series S, the title's upscaling stretched"
 upstream = "https://github.com/pepezin-ai/VIctory-NVIDIA"
 updated = "2026-11-26 22:10"   # the pinned upstream commit's date (scripts/runtime-info.py)

@@ -1,7 +1,7 @@
 name = "slaktarn"
 fork = "VIctory"
 gpu = "AMD"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 32   # i95 rank: score 60.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 37   # i95 rank: score 60.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "SlaktarnVI (Valhalla) e5b0dc8 (GPL-3.0): Linux/Proton build tuned for an AMD RX 9070 XT, about 19-25 fps in gameplay (S70 preset, frame gen not counted); Windows path is its scripts/play.ps1; not yet run here"
 upstream = "https://github.com/Slaktarn700/SlaktarnVI"
 updated = "2026-11-27 11:02"   # the pinned upstream commit's date (scripts/runtime-info.py)

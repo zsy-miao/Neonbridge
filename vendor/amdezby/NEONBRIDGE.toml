@@ -1,0 +1,43 @@
+# Neonbridge launcher spec for vendor/amdezby: ezbyDev's victory-amd, a VIctory port for AMD RDNA cards (tested on an RX 9060 XT).
+# Build is its README's diagnostics build (README.md:126); env and run are its run-amd.ps1 (:14-45): `victory run <exe> --execute` with its AMD switches.
+# No prewarm: its apps/victory/src/main.rs has no Shaders or Preload command.
+name = "amdezby"
+fork = "VIctory"
+gpu = "AMD RX 9060 XT"   # its test card (README; the picker's filter)
+rank = 88   # i95 rank: score 53.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "victory-amd 297f0f8 (GPL-3.0): a VIctory port for AMD RDNA cards, on an RX 9060 XT: 1-3 fps once in 3D (author); not yet run here"
+upstream = "https://github.com/ezbyDev/victory-amd"
+updated = "2026-11-25 03:17"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 3   # GitHub stars when last checked
+build = ["cargo", "build", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # README.md:126
+exe = "target/diag/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--execute"]   # run-amd.ps1:45
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = false   # apps/victory/src/main.rs has no D3D12SDKVersion export: the system's D3D12 is used
+
+[env]
+VICTORY_RELAY = ""   # run-amd.ps1:14 removes it (Remove-Item Env:VICTORY_RELAY): empty unsets
+VICTORY_LATE_WAIT = "3"   # run-amd.ps1:15-42
+VICTORY_SHADER_OPT = "11"
+VICTORY_SHADER_LOOP_LIMIT = "1024"
+VICTORY_TEXTURE_QUEUE_MB = "1024"
+VICTORY_TEXTURE_QUEUE_MS = "150"
+VICTORY_PIPELINE_WORKERS = "6"
+VICTORY_PIPELINE_PRIORITY = "normal"
+VICTORY_WIDE_BACK = "1"
+VICTORY_WIDE_BACK_MERGE = "1"
+VICTORY_KEEP_SNAPSHOTS = "1"
+VICTORY_KEEP_SNAPSHOTS_MB = "512"
+VICTORY_STAGING_POOL = "1"
+VICTORY_UPLOAD_RING = "1"
+VICTORY_LIST_ARENA = "1"
+VICTORY_READBACK_POOL = "1"
+VICTORY_MAPPED_BATCH = "1"
+VICTORY_HEAP_SLOTS_BATCH = "1"
+VICTORY_CARD_WRITTEN_MIN_MB = "1"
+VICTORY_CARD_BUFFERS_MB = "1536"
+VICTORY_CARD_WIDE_HASH = "1"
+VICTORY_SKIP_PIPELINES = "c1eee35dbc50a9ef,f16876929fa64f9f,eeed82b877b44b5f,02384a60fda6f2d0,39f0e9aeb156a61c"

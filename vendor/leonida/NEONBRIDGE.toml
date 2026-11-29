@@ -3,7 +3,7 @@
 name = "leonida"
 fork = "Leonida"
 gpu = "Any"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 62   # i95 rank: score 56.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 71   # i95 rank: score 56.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "Leonida 30ab54a (GPL-3.0): static recompilation; about 10 fps in the first rooms with its newer switches; not yet run here"
 upstream = "https://github.com/ProjectLeonidaL/leonida"
 updated = "2026-11-28 16:57"   # the pinned upstream commit's date (scripts/runtime-info.py)

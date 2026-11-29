@@ -5,7 +5,7 @@
 name = "victorylite2"
 fork = "VIctory"
 gpu = "NVIDIA 6 GB"   # the card it is tuned for (Play-Lite.cmd:3: RTX 2060 Mobile 6 GB, 16 GB RAM; the picker's filter)
-rank = 56   # i95 rank: score 56.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 65   # i95 rank: score 56.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctory-Lite bed7dda (GPL-3.0): a VIctory fork for low-memory PCs (16 GB RAM, 6 GB VRAM): prison scene 10-12 fps on an RTX 2060 Mobile with DLSS Quality at 720p, reaches the open world at 5-11 fps (author); not yet run here"
 upstream = "https://github.com/didgori-1121/victory-lite"
 updated = "2026-11-28 13:35"   # the pinned upstream commit's date (scripts/runtime-info.py)

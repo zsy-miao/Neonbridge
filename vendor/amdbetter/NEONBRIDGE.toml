@@ -4,7 +4,7 @@
 name = "amdbetter"
 fork = "VIctory"
 gpu = "AMD RX 6800"   # its test card (README.md "Current status"; the picker's filter)
-rank = 81   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 94   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctory AMD But Better cc8baaa (GPL-3.0): an AMD VIctory fork merging CGBJ, Belobug and XCL work, tested on an RX 6800 + Ryzen 5 5600G at Series S 1080p (720p inside); its author reports no fps, only that the latest crash was an FSR4 output-size mismatch, now fixed; not yet run here"
 upstream = "https://github.com/skbenni/victory-amd-but-better"
 updated = "2026-11-27 13:03"   # the pinned upstream commit's date (scripts/runtime-info.py)

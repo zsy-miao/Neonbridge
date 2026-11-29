@@ -1,0 +1,84 @@
+# Neonbridge launcher spec for vendor/modestpc: Hall7556's victory-modest-pc, VIctory-NVIDIA tuned for a modest PC (RTX 5060 Laptop 8 GB, 16 GB RAM, i5-14450HX).
+# Build is its window's Compilar step (iniciar-jogo.ps1:213); env is its JOGAR step, scripts/jogar-pc-modesto.ps1 with its defaults (:59-145): Series S, DLSS Quality, no frame generation, no cap.
+# DLSS needs NVIDIA Streamline: the setup step below. Not done: its WinForms window (iniciar-jogo.ps1) and its F1 menu file under %LOCALAPPDATA%\victory-modest-pc.
+name = "modestpc"
+fork = "VIctory"
+gpu = "NVIDIA RTX 5060 Laptop 8 GB"   # its test card (README.md:3-4; the picker's filter)
+rank = 43   # i95 rank: score 59.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "victory-modest-pc c926c7c (GPL-3.0): VIctory-NVIDIA tuned for an RTX 5060 Laptop 8 GB + i5-14450HX + 16 GB at Series S with DLSS: 20-23 fps indoors (up to 27), 15-16 in the heaviest scenes, 14-15 in the cell, 4-10 in the open world (author, docs/pc-modesto.md); not yet run here"
+upstream = "https://github.com/Hall7556/victory-modest-pc"
+updated = "2026-11-28 19:15"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # iniciar-jogo.ps1:213
+exe = "target/release/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--execute", "--console", "series-s"]   # jogar-pc-modesto.ps1:156
+prewarm = ["shaders", "--jobs", "{jobs}"]   # iniciar-jogo.ps1:223 (Preparar: `victory shaders --jobs 8`)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614 (D3D12\D3D12Core.dll beside victory.exe on Windows 10)
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# jogar-pc-modesto.ps1's switches (:16, 101-102)
+preset_fsr = ["VICTORY_DLSS=", "VICTORY_DLSS_MODE=", "VICTORY_STREAMLINE_DIR="]   # -Fsr: the title's own upscaler
+preset_fg = ["VICTORY_FRAMEGEN=1", "VICTORY_FRAMEGEN_X=2"]   # -Fg (:102, 119-122)
+
+[env]
+VICTORY_CACHE_DIR = "%LOCALAPPDATA%\\victory-modest-pc\\cache"   # jogar-pc-modesto.ps1:57-58
+VICTORY_DATA_DIR = "%LOCALAPPDATA%\\victory-modest-pc\\data"
+VICTORY_THIN = "1"   # jogar-pc-modesto.ps1:59-80 $receita
+VICTORY_JOIN_PARTS = "8"
+VICTORY_RELAY = "2"
+VICTORY_RELAY_COPY = "1"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_CARD_BUFFERS_MIN_KB = "64"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_MAP_THREADS = "1"
+VICTORY_WC_NO_BACK = "1"
+VICTORY_WC_NO_BACK_MIN_KB = "1024"
+VICTORY_SOFT_VIEWS = "copies"
+VICTORY_TEXTURE_POOL = "1"
+VICTORY_RIPE_BLOCKS = "0"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_TEXTURE_CATCHUP = "0"
+VICTORY_TEXTURE_STAGE_MS = "16"
+VICTORY_LEVELS_ON_DEMAND = "0"
+VICTORY_PRELUDE_UPLOADS = "1"
+VICTORY_SHOW_NEW_LATER = "1"
+VICTORY_POOL_SMALL = "0"
+VICTORY_TABLED_REREAD = "1"
+VICTORY_QUEUE_HOST_TEXTURES = "0"
+VICTORY_HEAP_SYNC_FIRST = "1"
+VICTORY_SYNC_IN_PLACE = "1"
+VICTORY_SPANS_QUICK = "1"
+VICTORY_SYNC_FINE = "1"
+VICTORY_HEAP_SYNC_AT_SUBMIT = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_AMBIENT_AIR = "1.5"
+VICTORY_AMBIENT_SPECULAR = "1"
+VICTORY_EARLY_DEPTH = "1"
+VICTORY_LEAVE_OUT = "02384a60fda6f2d0,731a39171b568298"
+VICTORY_PIPELINE_BOOK = "1"
+VICTORY_WINDOWS_BAR_MB = "3072"
+VICTORY_TEXTURE_ROOM_PERCENT = "70"
+VICTORY_NO_WATCHDOG = "1"
+VICTORY_PIPELINE_WORKERS = "3"
+VICTORY_RGB9E5_AS = "r11"
+VICTORY_GFX_SET = "0x190=1,lodScale=0.8"
+VICTORY_ARGS_WRITERS = "CS_SetShadowMaskIndirectArgs,CS_CopyShadowTileCounts,CS_ShadowTileClassify,CS_ShadowRevealTiles,CS_ShadowTileBalanceRTCost,CS_ComputeShadowMaskVTableOffsets,CS_ResetShadowMaskScreenBounds,CS_TransmissionVolumetrics_"
+VICTORY_FRAME_INTERVAL_US = "1000"   # fps 1000, its default (:84, 114)
+VICTORY_DLSS = "1"   # dlss quality, its default (:84, 115-118)
+VICTORY_DLSS_MODE = "quality"
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline (:105-111: no files = the title's upscaler)

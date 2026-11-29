@@ -4,7 +4,7 @@
 name = "amd7000s"
 fork = "VIctory"
 gpu = "AMD RX 7900 XTX"   # the card it is tuned for (README.md:17; the picker's filter)
-rank = 23   # i95 rank: score 62.1 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 27   # i95 rank: score 62.1 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "AMD-7000s 2dbeb5d (GPL-3.0): a VIctory fork for an RX 7900 XTX + Ryzen 7 9800X3D, Series X profile: the 30 fps cap held in light scenes, about 24 fps in heavy ones (author); not yet run here"
 upstream = "https://github.com/qekz/amd-7000s"
 updated = "2026-11-27 21:41"   # the pinned upstream commit's date (scripts/runtime-info.py)

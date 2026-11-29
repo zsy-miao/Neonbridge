@@ -1,0 +1,126 @@
+# Neonbridge launcher spec for vendor/rodrion: Paradoxo321's rodrion-vi ("VIctory AMD RDNA 2 / RX 6600 Unified Edition"), a KLBF Lab 39 + VIctory-7900XT based fork for 8 GB RX 6600s.
+# Build is README.md:83; env is its Motor 1 script run-klbf-lab39.ps1 -Res720p (README.md:103), its defaults otherwise: Series S, unified memory (tiled pool), no CPU-GPU Boost.
+# Not done: its WinForms launcher (launcher/Program.cs, recommends -FrameGen -Res720p, :889), the HUD (victory-hud.py), high process priority (:317-320),
+# FSR 2.4 and frame generation (need AMD FidelityFX SDK 2.4 DLLs in ffx-sdk-2.4, which nothing fetches: :34, 300-310), so the script's own fallback, VICTORY_FFX_SIMPLE=1, is the default here.
+name = "rodrion"
+fork = "VIctory"
+gpu = "AMD RX 6600 8 GB"   # its test card (README.md:5, 19; the picker's filter)
+rank = 75   # i95 rank: score 55.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "rodrion-vi 6db6c08 (GPL-3.0): a KLBF Lab 39 + VIctory-7900XT fork for AMD RDNA 2 with a tiled physical-page pool and SAM/ReBAR uploads; on an RX 6600 8 GB + Ryzen 5 4500, Series S + FSR 2.4 + frame generation at 720p: 8.0 fps real (median), 16.9 shown, 11.6 in light scenes, 3.8 in the densest (author, v1.6.0); not yet run here"
+upstream = "https://github.com/Paradoxo321/rodrion-vi"
+updated = "2026-11-27 00:49"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 28   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "--bin", "victory"]   # README.md:83 (+--locked)
+exe = "target/release/victory.exe"   # run-klbf-lab39.ps1:33
+cwd = "."   # run-klbf-lab39.ps1:322: Set-Location $RepoDir
+run = ["run", "--console", "series-s", "{game_exe}", "--execute"]   # run-klbf-lab39.ps1:37, 337
+prewarm = ["translate", "--cache", "--pipelines", "--jobs", "{jobs}", "{game}/shaders.rpf"]   # README.md:93-99; PreCompilar-Shaders-KLBF-Lab39-AMD.bat (no Shaders command in apps/victory/src/main.rs)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"   # victory.example.toml game_dir
+cache_env = "VICTORY_CACHE_DIR"   # victory.example.toml cache_dir
+agility = false   # apps/victory/src/main.rs has no D3D12SDKVersion export: the system's D3D12 is used
+
+# run-klbf-lab39.ps1's switches (:1-27) and its launcher's presets (Program.cs:889-893)
+preset_1080p = ["VICTORY_DISPLAY_MODE="]   # without -Res720p (:295-297)
+preset_safe = ["VICTORY_LATE_WAIT=1", "VICTORY_TEXTURE_BATCH=0", "VICTORY_GROUPED_MESH_CLAMP=0", "VICTORY_CLAMP_WAITS=", "VICTORY_CARD_FETCH_INFLIGHT=", "VICTORY_CARD_FETCH_INFLIGHT_MB=", "VICTORY_COPY_PLAIN=0", "VICTORY_WRITE_PLAIN=0", "VICTORY_STAGING_POOL=", "VICTORY_WIDE_HEAP=0", "VICTORY_WIDE_SYNC=0", "VICTORY_HEAP_SCAN_EVERY=16", "VICTORY_ASK_QUIET=0", "VICTORY_UNDER_WRITES_RUNS=512", "VICTORY_BIND_CACHE=", "VICTORY_DECLARE_ONCE=", "VICTORY_GPU_CBV=0", "VICTORY_TILED_POOL=0", "VICTORY_TILED_POOL_MB=", "VICTORY_INPLACE=0", "VICTORY_INPLACE_MB=", "VICTORY_DIRECT_DMA=0", "VICTORY_REBAR=0", "VICTORY_PLACEMENT_HEAPS=0", "VICTORY_RANGED=0", "VICTORY_REFRESH_STAMP=0", "VICTORY_CARD_FLAGGED=0", "VICTORY_DROP_DXIL=0", "VICTORY_LIST_POOL_MOST=", "VICTORY_LIST_POOL_MB=", "VICTORY_MERGE_DWORDS=", "VICTORY_SECTION_VIEWS=", "VICTORY_PIPELINES_FIRST=", "VICTORY_TEXTURE_LRU=", "VICTORY_SKIP_MOVIES="]   # -Safe (:67, 155-188)
+preset_classic_amd = ["VICTORY_TILED_POOL=0", "VICTORY_TILED_POOL_MB=", "VICTORY_INPLACE=0", "VICTORY_INPLACE_MB=", "VICTORY_DIRECT_DMA=0"]   # -NoUnifiedMemory (:107-110; README.md:107)
+preset_lite = ["VICTORY_TEXTURE_DROP_MIPS=3", "VICTORY_TEXTURE_SHORT_SIDE=64", "VICTORY_LITE_GFX=1", "VICTORY_AMBIENT=0.2"]   # -LiteGraphics (:275-291)
+preset_low_memory = ["VICTORY_TEXTURE_MAX_DIM=512"]   # -LowMemory (:272)
+preset_cpu_gpu_boost = ["VICTORY_BATCH_RANGE_FLUSH=1", "VICTORY_WATCH_READ_FAST=1", "VICTORY_GUARD_ABSENT_FAST=1", "VICTORY_TILED_LOCK_BATCH=1", "VICTORY_COPY_ON_GPU=1", "VICTORY_CARD_SYNC_INLINE=1", "VICTORY_CARD_AWAKE=0", "VICTORY_HEAP_RECORD_FAST=1", "VICTORY_TEXTURE_ADAPTIVE=1", "VICTORY_PORT_JOURNAL=1", "VICTORY_WATCH_UNLOCKED_ASK=1", "VICTORY_SYNC_SKIP_TABLED_PAGES=0", "VICTORY_TABLE_MEMO=1", "VICTORY_PORT_CONSTANTS=1", "VICTORY_REFRESH_COALESCE=1", "VICTORY_ROOT_REACH_MS=1000"]   # -CpuGpuBoost (:244-266; the v1.3-v1.6 rows of README.md:24-27)
+preset_series_x = ["--console=series-x", "VICTORY_CARD_ROOM_FOR_TARGETS_MB=3072", "VICTORY_FFX_SIMPLE="]   # -SeriesX (:37, 208, 300)
+preset_mouse_camera = ["VICTORY_MOUSE_CAMERA=1", "VICTORY_MOUSE_SENS=1"]   # -MouseCamera (:218-222)
+
+[env]   # run-klbf-lab39.ps1 -Res720p (:53-310)
+VICTORY_LOG = "info"   # :55
+VICTORY_SHADER_OPT = "0"   # :58
+VICTORY_SKIP_PIPELINES = "39f0e9aeb156a61c"   # :59-63: docs/klbf/skip-amd.txt holds this one hash
+VICTORY_LATE_WAIT = "3"
+VICTORY_LATE_WAIT_LISTS = "256"
+VICTORY_RELAY = "2"
+VICTORY_RELAY_COPY_QUEUE = "0"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_FOLD_BUFFERS = "1"
+VICTORY_WIDE_BACK = "1"
+VICTORY_WIDE_REFRESH = "1"
+VICTORY_WIDE_MERGE = "1"
+VICTORY_WIDE_THREADS = "8"   # -WideThreads 8 (:10)
+VICTORY_JOIN_COPIES = "1"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_ASK_ONCE = "1"
+VICTORY_TEXTURE_BATCH = "1"   # :82-154 (not -Safe)
+VICTORY_GROUPED_MESH_CLAMP = "1"
+VICTORY_CLAMP_WAITS = "0"
+VICTORY_CARD_FETCH_INFLIGHT = "1"
+VICTORY_CARD_FETCH_INFLIGHT_MB = "96"
+VICTORY_COPY_PLAIN = "1"
+VICTORY_WRITE_PLAIN = "1"
+VICTORY_STAGING_POOL = "1"
+VICTORY_WIDE_HEAP = "1"
+VICTORY_WIDE_SYNC = "1"
+VICTORY_HEAP_SCAN_EVERY = "48"
+VICTORY_ASK_QUIET = "8"
+VICTORY_UNDER_WRITES_RUNS = "65536"
+VICTORY_BIND_CACHE = "1"
+VICTORY_DECLARE_ONCE = "1"
+VICTORY_GPU_CBV = "1"
+VICTORY_POOL_COMMIT = "0"
+VICTORY_UMA_POOL = "0"
+VICTORY_TILED_POOL = "1"   # :111-117 (unified memory, its default)
+VICTORY_TILED_POOL_MB = "2560"
+VICTORY_INPLACE = "2"
+VICTORY_INPLACE_MB = "4608"
+VICTORY_DIRECT_DMA = "1"
+VICTORY_REBAR = "1"
+VICTORY_PAGE_WRITES = "1"
+VICTORY_TEXTURE_HEAPS = "0"
+VICTORY_PLACEMENT_HEAPS = "1"
+VICTORY_RANGED = "1"
+VICTORY_REFRESH_STAMP = "1"
+VICTORY_CARD_FLAGGED = "1"
+VICTORY_DROP_DXIL = "1"
+VICTORY_LIST_POOL_MOST = "2048"
+VICTORY_LIST_POOL_MB = "2048"
+VICTORY_WATCH_4K = "0"
+VICTORY_ASK_ONCE_VIEWS = "0"
+VICTORY_COPY_CHANGED = "0"
+VICTORY_QUIET_BACK = "0"
+VICTORY_INDIRECT_RAW = "0"
+VICTORY_ASYNC_SUBMIT = "0"
+VICTORY_ASYNC_PRESENT = "0"
+VICTORY_THIN = "0"
+VICTORY_DYNAMIC_SLOTS = "524288"
+VICTORY_MERGE_DWORDS = "1"
+VICTORY_SECTION_VIEWS = "0"
+VICTORY_PIPELINES_FIRST = "0"
+VICTORY_TEXTURE_LRU = "0"
+VICTORY_SKIP_MOVIES = "end"   # -SkipMovies end (:8, 152-154)
+VICTORY_PIPELINE_WORKERS = "2"   # :192
+VICTORY_PIPELINE_WAIT_MS = "24"   # :194-198: its values once the shaders are pre-compiled (the prewarm above); 500 and 45 before
+VICTORY_PIPELINE_GATE_S = "8"
+VICTORY_D3D12_BACKGROUND = "0"
+VICTORY_CARD_ROOM_FOR_BUFFERS = "1"   # :206-215
+VICTORY_CARD_ROOM_FOR_TARGETS_MB = "1800"
+VICTORY_CARD_BUFFERS_MIN_KB = "256"
+VICTORY_CARD_BUFFERS_MB = "1024"
+VICTORY_TEXTURE_STAGE_MB = "512"
+VICTORY_TEXTURE_STAGE_MS = "24"
+VICTORY_TEXTURE_CATCHUP = "0"
+VICTORY_ROOT_WINDOW_MB = "12"
+VICTORY_DISCORD = "0"   # :240
+VICTORY_CARD_WINDOWS_MB = "512"   # :269-271 (-CardWindowsMB 512; 256 with -FrameGen)
+VICTORY_CARD_WINDOWS_PERCENT = "78"
+VICTORY_TEXTURE_MAX_DIM = "0"   # :271-286
+VICTORY_TEXTURE_MAX_DIM_KEEP_UI = "1"
+VICTORY_TEXTURE_DROP_MIPS = "2"   # -DropMips 2 (:5)
+VICTORY_TEXTURE_SHORT = "1"
+VICTORY_TEXTURE_SHORT_PERCENT = "97"
+VICTORY_TEXTURE_SHORT_SIDE = "128"
+VICTORY_TEXTURE_ROOM_PERCENT = "90"
+VICTORY_TEXTURE_HASH_EVERY = "32"
+VICTORY_VRAM_IDLE_MS = "3000"
+VICTORY_BAKE_SOURCES_FIRST = "1"
+VICTORY_BAKE_ROOM_PERCENT = "96"
+VICTORY_AMBIENT = "0.6"   # :290-291
+VICTORY_DISPLAY_MODE = "1280x720"   # -Res720p (:295-297)
+VICTORY_FFX_SIMPLE = "1"   # :300-302: its fallback when the FidelityFX 2.4 DLLs are missing

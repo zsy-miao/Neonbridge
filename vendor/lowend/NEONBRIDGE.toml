@@ -1,0 +1,89 @@
+# Neonbridge launcher spec for vendor/lowend: Scrappyoff's VIctory-LowEnd, a VIctory-NVIDIA fork for low-end PCs (Ryzen 5 3600, RTX 3060 12 GB, 16 GB) with game-data patching.
+# Build is play-foxhound.ps1's release build; env is its Launcher-LowEnd.cmd -> scripts/launcher-pc.ps1 with the tier it picks for 8-12 GB cards and 16 GB RAM ("Recommandé", launcher-pc.ps1:31, 72):
+# play-foxhound.ps1 -Exe <exe> -Fps 15 -Dlss performance -SeriesS -More <its switches> (launcher-pc.ps1:684-720), including data-patch/all.txt and leave-out/particules.txt from the source tree.
+# DLSS needs NVIDIA Streamline: the setup step below. Not done: its WPF launcher, key remapping, the SSD mirror (Get-MirrorPlan) and DSTORAGE_WORKERS by core count (4 here: 12 threads or fewer, :694).
+name = "lowend"
+fork = "VIctory"
+gpu = "NVIDIA RTX 3060 12 GB"   # its test card (README.md:3-4; the picker's filter)
+rank = 62   # i95 rank: score 57.6 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VIctory-LowEnd 9f35f56 (GPL-3.0): a VIctory-NVIDIA fork for low-end PCs with the game's own settings patched as it loads them (fewer NPCs, shorter distances, lighter shadows), on a Ryzen 5 3600 + RTX 3060 12 GB + 16 GB at Series S with DLSS Performance: 13.5 fps average, best run 14.3, 13-19 in game by view; a GPU crash in police chases is being checked (author); not yet run here"
+upstream = "https://github.com/Scrappyoff/VIctory-LowEnd"
+updated = "2026-11-28 21:08"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 2   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # play-foxhound.ps1 (the release build it makes when none is there)
+exe = "target/release/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--console", "series-s", "--execute"]   # play-foxhound.ps1 (-SeriesS, from launcher-pc.ps1:718)
+prewarm = ["preload", "{game}"]   # apps/victory/src/main.rs:320 Preload
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614 (D3D12\D3D12Core.dll beside victory.exe on Windows 10)
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# launcher-pc.ps1's other tiers (:30-32) and patches (docs/LOW-END-PCS.md)
+preset_min = ["VICTORY_LEVELS_ON_DEMAND=1", "VICTORY_LEAVE_OUT_FILE={root}\\scripts\\leave-out\\particules.txt;{root}\\scripts\\leave-out\\miroirs.txt"]   # "Minimum": GTX 1660 / 6 GB, 12 GB RAM (:30)
+preset_quality = ["--console=series-x", "VICTORY_RENDER_1080P=1", "VICTORY_DLSS_MODE=quality", "VICTORY_FRAME_INTERVAL_MS=33.333", "VICTORY_TITLE_FPS=", "VICTORY_LEAVE_OUT_FILE="]   # "Qualité": 12 GB card, 24 GB RAM (:32; -Res 1080to1440, -Fps 30)
+preset_no_patch = ["VICTORY_DATA_PATCH="]   # without data-patch/all.txt (:709-710)
+
+[env]
+VICTORY_THIN = "1"   # play-foxhound.ps1:78-112 $settings
+VICTORY_JOIN_PARTS = "8"
+VICTORY_RELAY = "2"
+VICTORY_RELAY_COPY = "1"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_CARD_AWAKE = "1"
+VICTORY_CARD_BUFFERS_MIN_KB = "64"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_MAP_THREADS = "1"
+VICTORY_WC_NO_BACK = "1"
+VICTORY_WC_NO_BACK_MIN_KB = "1024"
+VICTORY_SOFT_VIEWS = "copies"
+VICTORY_TEXTURE_POOL = "1"
+VICTORY_RIPE_BLOCKS = "0"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_TEXTURE_CATCHUP = "0"
+VICTORY_TEXTURE_STAGE_MS = "16"
+VICTORY_LEVELS_ON_DEMAND = "0"
+VICTORY_PRELUDE_UPLOADS = "1"
+VICTORY_SHOW_NEW_LATER = "1"
+VICTORY_POOL_SMALL = "0"
+VICTORY_TABLED_REREAD = "1"
+VICTORY_QUEUE_HOST_TEXTURES = "0"
+VICTORY_HEAP_SYNC_FIRST = "1"
+VICTORY_SYNC_IN_PLACE = "1"
+VICTORY_SPANS_QUICK = "1"
+VICTORY_SYNC_FINE = "1"
+VICTORY_HEAP_SYNC_AT_SUBMIT = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_AMBIENT_AIR = "1.5"
+VICTORY_AMBIENT_SPECULAR = "1"
+VICTORY_EARLY_DEPTH = "1"
+VICTORY_LEAVE_OUT = "02384a60fda6f2d0,731a39171b568298"
+VICTORY_PIPELINE_BOOK = "1"
+VICTORY_PIPELINE_LOWEST = "0"
+VICTORY_PIPELINE_WORKERS = "12"
+VICTORY_PIPELINE_SLOW = "0"
+VICTORY_SLOT_EVICT = "1"
+VICTORY_ALLOCATOR_TRIM = "1"
+VICTORY_BUDGET_PACK = "1"
+VICTORY_DLSS = "1"   # -Dlss performance (play-foxhound.ps1:123)
+VICTORY_DLSS_MODE = "performance"
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline
+VICTORY_FRAME_INTERVAL_MS = "66.667"   # -Fps 15 (play-foxhound.ps1:158)
+VICTORY_PLACED_ORDER = "1"   # launcher-pc.ps1:693 $more
+VICTORY_PORT_CONSTANTS = "1"
+VICTORY_DSTORAGE_WORKERS = "4"   # :694 (12 threads or fewer)
+VICTORY_LEAVE_OUT_FILE = "{root}\\scripts\\leave-out\\particules.txt"   # :700-702 (particles off in this tier, mirrors on)
+VICTORY_DATA_PATCH = "{root}\\scripts\\data-patch\\all.txt"   # :709-710 (13.5 fps measured with it)
+VICTORY_TEXTURE_ROOM_PERCENT = "80"   # :713 (cards of 12 GB or less)

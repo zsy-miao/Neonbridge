@@ -1,0 +1,92 @@
+# Neonbridge launcher spec for vendor/linkoarts: linkoovosh's LinkoArts build, VIctory-NVIDIA (foxhound line, base 63b902f) tuned and measured for 8 GB NVIDIA cards (RTX 4060).
+# Build is README.md:140; env is its main launcher linkoarts/Играть.cmd -> linkoarts/scripts/play.ps1 with no switches (play.ps1:75-179): Series S, DLSS Balanced, no frame generation,
+# no cap, the ray-tracing skinning and ray passes left out (:62-72). DLSS needs NVIDIA Streamline: the setup step below.
+# Not done: its runner is renamed LinkoArts-VI.exe (README.md:71, 143: NVIDIA's driver profile for victory.exe costs 8-10 ms a frame); i95 runs target\release\victory.exe as built. Its own cache and data folders are not used.
+name = "linkoarts"
+fork = "VIctory"
+gpu = "NVIDIA RTX 4060 8 GB"   # its test card (README.md:6; the picker's filter)
+rank = 33   # i95 rank: score 61.1 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "LinkoArts build f394fa5 (GPL-3.0): VIctory-NVIDIA tuned for 8 GB NVIDIA cards, on an RTX 4060 8 GB + Ryzen 5 7500F at Series S with DLSS Balanced: 23.7-24.9 fps at the dock (11 in its first build), 16.5-17.8 in heavy views, 21.6 real / 43 shown with frame generation; the card is 99% busy (author); not yet run here"
+upstream = "https://github.com/linkoovosh/LinkoArts-build"
+updated = "2026-11-28 20:07"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:140
+exe = "target/release/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--console", "series-s", "--execute"]   # play.ps1:189 (the -Dry line prints this command)
+prewarm = ["preload", "{game}"]   # apps/victory/src/main.rs:302 Preload (its "Подготовка шейдеров (один раз).cmd" -> linkoarts/scripts/shaders.ps1)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614 (D3D12\D3D12Core.dll beside victory.exe on Windows 10)
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# play.ps1's switches (:5-17) and its other start files (README.md:41-47)
+preset_sharper = ["VICTORY_DLSS_MODE=quality"]   # "Играть (чётче).cmd": DLSS Quality, 22.5-23.9 fps
+preset_framegen = ["VICTORY_FRAMEGEN=1", "VICTORY_FRAMEGEN_X=2", "VICTORY_CARD_WINDOWS_MB=", "VICTORY_CARD_ROOM_FOR_TARGETS_MB="]   # "Играть (генерация кадров).cmd" / -FrameGen (:124-130)
+preset_less_shadows = ["VICTORY_NO_CASCADES=1,2"]   # -LessShadows (:109): 1.5-2 fps faster
+preset_no_dlss = ["VICTORY_DLSS=", "VICTORY_DLSS_MODE=", "VICTORY_STREAMLINE_DIR=", "VICTORY_TEXTURE_ROOM_PERCENT=84"]   # -Dlss off: 19.0-20.5 fps
+preset_30fps = ["VICTORY_FRAME_INTERVAL_US=33333"]   # -Fps 30 (:106)
+
+[env]
+VICTORY_THIN = "1"   # play.ps1:75-97 $settings (LEAVE_OUT: the two base passes, 41 bvh_skinning and 5 ray programs, :62-72)
+VICTORY_JOIN_PARTS = "8"
+VICTORY_RELAY = "2"
+VICTORY_RELAY_COPY = "1"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_CARD_AWAKE = "0"
+VICTORY_CARD_BUFFERS_MIN_KB = "64"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_MAP_THREADS = "1"
+VICTORY_WC_NO_BACK = "1"
+VICTORY_WC_NO_BACK_MIN_KB = "1024"
+VICTORY_SOFT_VIEWS = "copies"
+VICTORY_TEXTURE_POOL = "1"
+VICTORY_RIPE_BLOCKS = "0"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_TEXTURE_CATCHUP = "0"
+VICTORY_TEXTURE_STAGE_MS = "16"
+VICTORY_LEVELS_ON_DEMAND = "0"
+VICTORY_PRELUDE_UPLOADS = "1"
+VICTORY_SHOW_NEW_LATER = "1"
+VICTORY_POOL_SMALL = "0"
+VICTORY_TABLED_REREAD = "1"
+VICTORY_QUEUE_HOST_TEXTURES = "0"
+VICTORY_HEAP_SYNC_FIRST = "1"
+VICTORY_SYNC_IN_PLACE = "1"
+VICTORY_SPANS_QUICK = "1"
+VICTORY_SYNC_FINE = "1"
+VICTORY_HEAP_SYNC_AT_SUBMIT = "1"
+VICTORY_AMBIENT = "0.8"
+VICTORY_AMBIENT_AIR = "1.5"
+VICTORY_AMBIENT_SPECULAR = "1"
+VICTORY_EARLY_DEPTH = "1"
+VICTORY_LEAVE_OUT = "02384a60fda6f2d0,731a39171b568298,81dc252c4d183e30,6b39336022e5e663,ced45910ad577dcb,207bf7d2f14a87e6,2cb480030989538a,c7aef9c89f12051f,3cf39f4495b908d0,9db486cee396e315,96d1ef386a0ddcfb,cb90a66c7fe122aa,d28b4922384831fe,822e62ded676ef45,ca2c77616107b128,c7213dc64c67638b,cd34b8dd52ee5c0c,60b09004fef7f2f1,9ffcaff533995118,827b309e779552d7,82a2ad6d07417d36,90a0692af4320129,b8e420aac4197681,904e7a51e3fab26c,dd24ff46af3ae6ee,71ab19b0a4669299,8f9eb68d0c6dd5cf,c968414adaaeb93d,77edaab306206e9a,d3022ba8427bc72c,4518151afe8c6c09,e06a21f3cea46973,b5a672a450b321e2,878933b499cfa14d,f16876929fa64f9f,023439f44041b689,75bd00da58a1615c,a567b9ef845fb680,aff8936db59182b7,409e2cddc90b6d0d,1a77e876755eff12,952fd529dd779b27,64fe9fa3cb71d57f,6d7fe7745ab9c6d8,f22a76fcb967ee59,dd411d22d78b3625,cb6adcc6da2613ff,ffdb43445541c981"
+VICTORY_PIPELINE_BOOK = "1"
+VICTORY_MENU_CONSOLE = "series-s"
+VICTORY_CARD_WINDOWS_MB = "1024"   # :105 $memory
+VICTORY_CARD_ROOM_FOR_TARGETS_MB = "1536"
+VICTORY_FRAME_INTERVAL_US = "1000"   # -Fps 0, its default: no cap (:106)
+VICTORY_PANEL = "1"   # :107
+VICTORY_DLSS = "1"   # -Dlss balanced, its default (:32, 114-115)
+VICTORY_DLSS_MODE = "balanced"
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline (its own: %LOCALAPPDATA%\VIctory\nvidia-sdk, :33)
+VICTORY_TEXTURE_ROOM_PERCENT = "80"   # :122 (with DLSS)
+VICTORY_PLACED_CONSTANTS = "1"   # :157
+VICTORY_PLACED_ORDER = "1"
+VICTORY_FILL_TITLE = "1"   # :165
+VICTORY_PLACED_READS = "1"
+VICTORY_COPY_BESIDE = "1"   # :171
+VICTORY_STORE_BESIDE = "1"
+VICTORY_TEXTURE_HASH_EVERY = "24"   # :177
+VICTORY_KEYS = "12:Enter,15:Enter,18:Enter,21:Enter,24:Enter,27:Enter,30:Enter"   # :179: it presses A at the start screen itself

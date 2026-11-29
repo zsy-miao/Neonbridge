@@ -4,7 +4,7 @@
 name = "rtx3060"
 fork = "VIctory"
 gpu = "NVIDIA RTX 3060"   # the card it is tuned for (README.md:1-2; the picker's filter)
-rank = 51   # i95 rank: score 58.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 59   # i95 rank: score 58.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "victory-rtx3060 44fed2c (GPL-3.0): a VIctory-NVIDIA fork tuned on an RTX 3060 12 GB + Ryzen 5 5600X at Series S: 14-17 fps in the open world once warm, peaks of 23 (author); not yet run here"
 upstream = "https://github.com/Maykzera/victory-rtx3060"
 updated = "2026-11-27 14:23"   # the pinned upstream commit's date (scripts/runtime-info.py)

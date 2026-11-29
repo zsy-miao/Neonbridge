@@ -2,7 +2,7 @@
 name = "vinividivici"
 fork = "VIctory"
 gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 18   # i95 rank: score 63.1 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 21   # i95 rank: score 63.1 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "VIniVIdiVIci 7af243f (GPL-3.0): 6.0 fps median in the first room on its defaults, 38 minutes in the world, RTX 4060 Ti; not yet run here"
 upstream = "https://github.com/KomanderDG88/VIniVIdiVIci"
 updated = "2026-11-27 17:59"   # the pinned upstream commit's date (scripts/runtime-info.py)

@@ -4,7 +4,7 @@
 name = "lite"
 fork = "VIctory"
 gpu = "NVIDIA 4 GB"   # the card it is tuned for (README; the picker's filter)
-rank = 48   # i95 rank: score 58.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 56   # i95 rank: score 58.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctory-LITE e6ec6e8 (GPL-3.0): a VIctory fork for 4 GB cards: prologue 13-20 fps, first boat mission 19-22 fps (author); not yet run here"
 upstream = "https://github.com/vix0e0e/VIctory-LITE"
 updated = "2026-11-28 18:25"   # the pinned upstream commit's date (scripts/runtime-info.py)

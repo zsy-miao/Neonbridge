@@ -5,7 +5,7 @@
 name = "rx580kz"
 fork = "VIctory"
 gpu = "AMD RX 580"   # the card it is for (README.md "O problema"; the picker's filter)
-rank = 84   # i95 rank: score 20.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 100   # i95 rank: score 20.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "Victory-Rx580 79bab8c (GPL-3.0): a VIctory work log for the RX 580 2048SP (no mesh shaders): game logic, audio and input run but the picture stays black, about 2 fps; its mesh-to-compute fallback still crashes the AMD shader compiler (author); not yet run here"
 upstream = "https://github.com/kauazaniboni/Victory-Rx580"
 updated = "2026-11-25 22:58"   # the pinned upstream commit's date (scripts/runtime-info.py)

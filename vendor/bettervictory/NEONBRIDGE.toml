@@ -4,7 +4,7 @@
 name = "bettervictory"
 fork = "VIctory"
 gpu = "NVIDIA RTX 4060 Laptop 8 GB"   # its test card (README.md:43; the picker's filter)
-rank = 39   # i95 rank: score 59.6 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 46   # i95 rank: score 59.6 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "betterVIctory-Nvidia a6b7368 (GPL-3.0): a VIctory-NVIDIA/foxhound fork for 8 GB cards, on an RTX 4060 Laptop at Series X 1440p + DLSS Balanced: 17-19 fps in interiors, 5.8-9.7 in dense streets, freezes to 1.5-2.6 fps while streaming; 51-75 shown with its 3x/4x frame generation (author); not yet run here"
 upstream = "https://github.com/mazenelnahal11/bettervictory-nvidia"
 updated = "2026-11-27 10:06"   # the pinned upstream commit's date (scripts/runtime-info.py)

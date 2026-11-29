@@ -1,0 +1,36 @@
+# Neonbridge launcher spec for vendor/victoryig: igvcc's victory-ig, a Kemerd/VIctory-NVIDIA-RT fork tuned on a Ryzen 9 5900X + RTX 3070 8 GB.
+# Build is README.md:135 (+--locked); run is PLAY.cmd's recommended start with its defaults (PLAY.cmd:29-42, 244-257): `victory.exe play` at Series X 2560x1440, DLSS Quality,
+# frame generation ready, no cap, no RT, Reflex boost, borderless fullscreen, the sampler table and --fast. Its measured setup is the Series S line, README.md:27-30: preset_measured.
+# Not done: the Windows 10 victory-win10.exe Agility SDK copy (PLAY.cmd:323-357) and its removal of F1 menu choices (:263-269).
+name = "victoryig"
+fork = "VIctory"
+gpu = "NVIDIA RTX 3070 8 GB"   # its test card (README.md:7; the picker's filter)
+rank = 54   # i95 rank: score 59.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "victory-ig 70d5ca0 (GPL-3.0): a VIctory-NVIDIA-RT fork tuned on a Ryzen 9 5900X + RTX 3070 8 GB, Series S 1080p to 1440p with DLSS Quality, --fast, no RT: 17.7 fps inside a house, 14.7 outside at night; the submitting thread, not the card, holds the frame (author); not yet run here"
+upstream = "https://github.com/igvcc/victory-ig"
+updated = "2026-11-28 23:06"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 2   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:135 (+--locked)
+exe = "target/release/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["play", "{game_exe}", "--res", "1440", "--dlss", "quality", "--fps", "1000", "--rt", "off", "--upscaler", "auto", "--set", "VICTORY_HDR=0", "--set", "VICTORY_REFLEX=boost", "--set", "VICTORY_FULLSCREEN=1", "--set", "VICTORY_PIPELINE_SAMPLER_TABLE=1", "--fast"]   # PLAY.cmd:244-257 with its defaults (:29-42)
+prewarm = ["shaders", "{game}/shaders.rpf", "{game_exe}", "--jobs", "{jobs}"]   # apps/victory/src/main.rs:121 Shaders (no Preload here)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = false   # apps/victory/src/main.rs has no D3D12SDKVersion export: the system's D3D12 is used
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# PLAY.cmd's choices (:59-226) and README.md:27-30
+preset_measured = ["--series-s", "--res=1080to1440", "--no-framegen-ready", "--set=VICTORY_REFLEX=on", "--set=VICTORY_FULLSCREEN=0"]   # README.md:30: what its numbers were measured with
+preset_series_s = ["--series-s"]   # PLAY.cmd 3/11, 2
+preset_lanczos = ["--dlss=off", "--upscaler=lanczos"]   # PLAY.cmd 4/11, 6: no NVIDIA files needed
+preset_rt_high = ["--rt=high"]   # PLAY.cmd 11/11, 5
+preset_plain = ["--fast=false"]   # PLAY.cmd 10/11, 2 (clap may not take this form: drop --fast by hand)
+
+[env]
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline (play.rs:135 keeps it); missing there = no DLSS

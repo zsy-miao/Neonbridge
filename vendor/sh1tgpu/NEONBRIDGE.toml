@@ -1,0 +1,28 @@
+# Neonbridge launcher spec for vendor/sh1tgpu: Viva-La-Vice's VIctory-Sh1t-GPU-NVIDIA, a VIctory-NVIDIA snapshot tuned on a 4 GB Quadro T1000 (renderer 6, host texture cache, no-RT indoor light).
+# Build is README.md:74 (--offline dropped); run is its documented "Run the game" line, README.md:97-101: `victory play` (apps/victory/src/play.rs sets the fork's switches itself)
+# with Series S, DLSS off, no frame generation, 30 fps, 64 KiB CPU buffers and its measured renderer 6 switches.
+# Not done: its texture cache (record/read, README.md:149-172; off by default; a preset cannot override the run line's --set). Prewarm is `victory preload` with the same --set switches in [env] (play --preload, README.md:128, preloads then starts the game).
+name = "sh1tgpu"
+fork = "VIctory"
+gpu = "NVIDIA 4 GB (Quadro T1000)"   # its test card (README.md:64; README_DEVELOPERS.md:57-58; the picker's filter)
+rank = 83   # i95 rank: score 54.6 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VIctory-Sh1t-GPU-NVIDIA 8782c99 (GPL-3.0): a VIctory-NVIDIA snapshot for weak NVIDIA cards, on a Quadro T1000 4 GB at Series S renderer 6 (720p inside 1080p), 30 fps cap: about 230 ms median frame time, roughly 4 to 5 fps (author's A/B tables); not yet run here"
+upstream = "https://github.com/Viva-La-Vice/VIctory-Sh1t-GPU-NVIDIA"
+updated = "2026-11-29 00:09"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 14   # GitHub stars when last checked
+build = ["cargo", "build", "--locked", "--release", "-p", "victory"]   # README.md:74 (--offline dropped)
+exe = "target/release/victory.exe"   # README.md:80
+cwd = "."
+run = ["play", "{game_exe}", "--series-s", "--dlss", "off", "--no-framegen-ready", "--fps", "30", "--cpu-small-buffers-kib", "64", "--set", "VICTORY_SERIES_S_TEMPORAL=1", "--set", "VICTORY_RELAY=1", "--set", "VICTORY_INDIRECT_WINDOW=1", "--set", "VICTORY_INDIRECT_BATCH=2", "--set", "VICTORY_TEXTURE_CACHE_MODE=off"]   # README.md:97-101
+prewarm = ["preload", "{game}"]   # apps/victory/src/play.rs:376-389 (what play --preload runs first, README.md:128-132)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"   # Play-VIctory.cmd:7
+cache_env = "VICTORY_CACHE_DIR"   # Play-VIctory.cmd:19
+agility = false   # apps/victory/src/main.rs has no D3D12SDKVersion export: the system's D3D12 is used
+
+[env]   # README.md:99-101: the run line's --set switches, here too so the prewarm translates with them
+VICTORY_SERIES_S_TEMPORAL = "1"
+VICTORY_RELAY = "1"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_TEXTURE_CACHE_MODE = "off"

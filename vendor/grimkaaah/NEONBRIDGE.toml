@@ -3,7 +3,7 @@
 name = "grimkaaah"
 fork = "VIctory"
 gpu = "AMD"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 13   # i95 rank: score 63.7 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 15   # i95 rank: score 63.7 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "Victory Grimkaaah 7dbe793 (GPL-3.0): 24.3 fps average in busy world scenes with ray tracing off, 13.9 with it on, 3-9 min sessions, RX 7900 XTX, Series X; AMD cards only; not yet run here"
 upstream = "https://github.com/Grimkaaah/Victory-Grimkaaah"
 updated = "2026-11-26 20:13"   # the pinned upstream commit's date (scripts/runtime-info.py)

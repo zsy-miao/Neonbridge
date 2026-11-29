@@ -4,7 +4,7 @@
 name = "kport"
 fork = "VIctory"
 gpu = "NVIDIA RTX 5070 Ti"   # its test card (README.md "Measured performance"; the picker's filter)
-rank = 22   # i95 rank: score 62.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 26   # i95 rank: score 62.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "KPort 842c778 (GPL-3.0): a VIctory-based runtime for NVIDIA, on an RTX 5070 Ti + Core Ultra 7 265K: 22.3 fps over a 70 s prison walk at native 1080p (its preview profile), 27-29.5 fps at 720p in unreleased builds; story checkpoints reload, faces and water still wrong (author); not yet run here"
 upstream = "https://github.com/k66773/kport"
 updated = "2026-11-28 11:38"   # the pinned upstream commit's date (scripts/runtime-info.py)

@@ -4,7 +4,7 @@
 name = "rtx3070-8gb"
 fork = "VIctory"
 gpu = "NVIDIA RTX 3070 8 GB"   # the card it is tuned for (README.md:3; the picker's filter)
-rank = 31   # i95 rank: score 60.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 36   # i95 rank: score 60.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctory-RTX3070-8GB 0c676d6 (GPL-3.0): a VIctory-NVIDIA/foxhound fork with VRAM caps for 8 GB RTX 3070s, Series S + DLSS Quality: 22.8 fps in the prison cell, 26.5 at the gate, 21.6 on the open-water boat, 18-22 settled (author; was about 11 before); not yet run here"
 upstream = "https://github.com/giangero1/victory-rtx3070-8gb"
 updated = "2026-11-28 12:06"   # the pinned upstream commit's date (scripts/runtime-info.py)

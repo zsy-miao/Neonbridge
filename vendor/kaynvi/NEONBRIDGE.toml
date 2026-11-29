@@ -5,7 +5,7 @@
 name = "kaynvi"
 fork = "VIctory"
 gpu = "AMD 8 GB"   # the card it is tuned for (README.md:42-47: RX 7600 8 GB, Ryzen 5 5600; the picker's filter)
-rank = 82   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 96   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "KaynVI-Fork-GTA6 6b717b7 (GPL-3.0): a VIctory/Belobug-AMD fork for mid-range PCs with up to 8 GB of VRAM, tuned on an RX 7600 (author reports no fps numbers); not yet run here"
 upstream = "https://github.com/caionickpi/kaynvi-fork-gta6"
 updated = "2026-11-27 19:07"   # the pinned upstream commit's date (scripts/runtime-info.py)

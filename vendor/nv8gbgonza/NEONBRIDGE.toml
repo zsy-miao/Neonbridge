@@ -1,0 +1,97 @@
+# Neonbridge launcher spec for vendor/nv8gbgonza: Gonzamen's VIctory-NVIDIA-8GB ("8 GB mix"), VIctory-NVIDIA with betterVIctory's lit interiors, PR #428's reflections and 8 GB settings measured on an RTX 3070.
+# Build is README.md:62; env is its PLAY-8GB.cmd -> scripts/play-8gb.ps1 with no options -> play-foxhound.ps1 -SeriesS -FrameGen (FgType auto, Dlss quality, Fps 60) -More <8 GB settings> (play-8gb.ps1:76-138).
+# DLSS needs NVIDIA Streamline: the setup step below. Not done: AMD's FSR 3 files (Get-AMD-FSR.cmd), which frame generation on an RTX 20/30 needs; VICTORY_FIDELITYFX_DIR names where it puts them.
+name = "nv8gbgonza"
+fork = "VIctory"
+gpu = "NVIDIA RTX 3070 8 GB"   # its test card (README.md:4, 23; the picker's filter)
+rank = 14   # i95 rank: score 64.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VIctory-NVIDIA-8GB 41eb02c (GPL-3.0): VIctory-NVIDIA with betterVIctory's lit interiors, clean reflections and 8 GB settings, on an RTX 3070 8 GB + Ryzen 7 9700X at Series S with DLSS and 2x FSR 3 frame generation: 15-17 fps rendered (median, up to 28), 30-34 shown, no crash in sessions of up to 25 minutes; about 19 at Series S without frame generation (author); not yet run here"
+upstream = "https://github.com/Gonzamen/VIctory-NVIDIA-8GB"
+updated = "2026-11-28 22:26"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:62
+exe = "target/release/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["run", "{game_exe}", "--console", "series-s", "--execute"]   # play-foxhound.ps1 (-SeriesS from play-8gb.ps1:117)
+prewarm = ["preload", "{game}"]   # apps/victory/src/main.rs:302 Preload (play-8gb.ps1 -Preload)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614 (D3D12\D3D12Core.dll beside victory.exe on Windows 10)
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# play-8gb.ps1's options (README.md:89-108)
+preset_series_x = ["--console=series-x", "VICTORY_NATIVE_1440P=1"]   # -SeriesX
+preset_no_framegen = ["VICTORY_FRAMEGEN=", "VICTORY_FRAMEGEN_X=", "VICTORY_FSR_FRAMEGEN=", "VICTORY_TEXTURE_ROOM_PERCENT=88"]   # -NoFrameGen
+preset_wave_pairs = ["VICTORY_WAVE_PAIRS=1"]   # -WavePairs (play-8gb.ps1:100)
+preset_no_water_light = ["VICTORY_WATER_LIGHT=0"]   # -NoWaterLight (:92)
+preset_best_fit = ["VICTORY_POOL_BEST_FIT=1"]   # -BestFit (:113)
+preset_preset_k = ["VICTORY_DLSS_PRESET=k"]   # -PresetK (:91)
+
+[env]
+VICTORY_THIN = "1"   # play-foxhound.ps1:74-110 $settings
+VICTORY_JOIN_PARTS = "8"
+VICTORY_RELAY = "2"
+VICTORY_RELAY_COPY = "1"
+VICTORY_WIDE_BACK = "1"
+VICTORY_CARD_REHASH_RUNS = "1"
+VICTORY_JOIN_COPIES = "1"
+VICTORY_CARD_STEPS = "2"
+VICTORY_CARD_AWAKE = "0"
+VICTORY_CARD_BUFFERS_MIN_KB = "64"
+VICTORY_INDIRECT_WINDOW = "1"
+VICTORY_INDIRECT_BATCH = "2"
+VICTORY_UPLOAD_AHEAD = "1"
+VICTORY_SHOW_AFTER = "1"
+VICTORY_MAP_THREADS = "1"
+VICTORY_WC_NO_BACK = "1"
+VICTORY_WC_NO_BACK_MIN_KB = "1024"
+VICTORY_PORT_CONSTANTS = "1"
+VICTORY_MOUSE_CAPTURE = "1"
+VICTORY_SOFT_VIEWS = "copies"
+VICTORY_TEXTURE_POOL = "1"
+VICTORY_RIPE_BLOCKS = "0"
+VICTORY_TEXTURE_NO_WAIT = "1"
+VICTORY_LEVELS_ON_DEMAND = "0"
+VICTORY_PRELUDE_UPLOADS = "1"
+VICTORY_SHOW_NEW_LATER = "1"
+VICTORY_POOL_SMALL = "0"
+VICTORY_TABLED_REREAD = "1"
+VICTORY_QUEUE_HOST_TEXTURES = "0"
+VICTORY_HEAP_SYNC_FIRST = "1"
+VICTORY_SYNC_IN_PLACE = "1"
+VICTORY_SPANS_QUICK = "1"
+VICTORY_SYNC_FINE = "1"
+VICTORY_HEAP_SYNC_AT_SUBMIT = "1"
+VICTORY_AMBIENT = "1.0"
+VICTORY_AMBIENT_FLOOR = "0.08"
+VICTORY_AMBIENT_SHADE = "0.5,0.4"
+VICTORY_AMBIENT_AIR = "1.5"
+VICTORY_AMBIENT_SPECULAR = "1"
+VICTORY_REFLEX = "boost"
+VICTORY_EARLY_DEPTH = "1"
+VICTORY_LEAVE_OUT = "02384a60fda6f2d0,731a39171b568298"
+VICTORY_PIPELINE_BOOK = "1"
+VICTORY_SLOT_EVICT = "1"
+VICTORY_ALLOCATOR_TRIM = "1"
+VICTORY_BUDGET_PACK = "1"
+VICTORY_DLSS = "1"   # Dlss quality (play-foxhound.ps1:123)
+VICTORY_DLSS_MODE = "quality"
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline
+VICTORY_FRAMEGEN = "1"   # -FrameGen, 2x (:129)
+VICTORY_FRAMEGEN_X = "2"
+VICTORY_FSR_FRAMEGEN = "1"   # FgType auto (:144-150): FSR 3 where DLSS frame generation does not run
+VICTORY_FIDELITYFX_DIR = "{root}\\amd-sdk\\FidelityFX\\bin"   # :146 (Get-AMD-FSR.cmd puts the DLLs there; not fetched here)
+VICTORY_FRAME_INTERVAL_US = "16667"   # Fps 60, its default (:43, 159)
+VICTORY_TEXTURE_CATCHUP = "1"   # play-8gb.ps1:76-83 $more (over the block above)
+VICTORY_TEXTURE_STAGE_MS = "64"
+VICTORY_EARLY_TEXTURES_MS = "32"
+VICTORY_ACTIVATE_RAYS = "1"
+VICTORY_CARD_ROOM_FOR_TARGETS_MB = "1536"   # :88-89
+VICTORY_TEXTURE_ROOM_PERCENT = "88"
+VICTORY_DLSS_PRESET = "default"   # :91
+VICTORY_NVIDIA_FLOAT = "0"   # :102

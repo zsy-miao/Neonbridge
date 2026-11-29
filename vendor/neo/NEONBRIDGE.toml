@@ -1,0 +1,36 @@
+# Neonbridge launcher spec for vendor/neo: KyleS98's VIctory-Neo, a VIctory build via foxhound and VIctory-NVIDIA with its own fixes, measured on an RTX 3090 Ti.
+# Build and run are its README's quick start (README.md:104-105): `victory.exe play <exe> --series-s`, which sets the fork's switches itself (apps/victory/src/play.rs);
+# DLSS Quality is play's default (play.rs:187) when NVIDIA Streamline is found: play.rs:274-277 reads VICTORY_STREAMLINE_DIR, which the setup step fills.
+# Not done: AMD FSR 3 frame generation (`get-fsr`, README.md:113-117) and MFG Unlocker (a third-party mod, README.md:121-133) are presets only, their files not fetched.
+name = "neo"
+fork = "VIctory"
+gpu = "NVIDIA RTX 3090 Ti"   # its test card (README.md:19; the picker's filter)
+rank = 18   # i95 rank: score 63.1 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VIctory-Neo bdc3f38 (GPL-3.0): a VIctory build via foxhound and VIctory-NVIDIA, on an RTX 3090 Ti + Ryzen 9 9950X3D at Series S 1080p: 39 fps in the prologue cell (25 ms median frames), 27-31 in the first house from a shared save, 36 rendered / 73 shown with DLSS Quality + FSR 3 frame generation; runs of 3-5 min, long sessions not measured (author); not yet run here"
+upstream = "https://github.com/KyleS98/VIctory-Neo"
+updated = "2026-11-29 00:09"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 13   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:104
+exe = "target/release/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["play", "{game_exe}", "--series-s"]   # README.md:105
+prewarm = ["preload", "{game}"]   # apps/victory/src/main.rs:302 Preload (play --preload, play.rs:216-217)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614 (D3D12\D3D12Core.dll beside victory.exe on Windows 10)
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# `victory play`'s own switches (README.md:163-173)
+preset_fsr3_fg = ["--framegen=2", "--fg-type=fsr"]   # README.md:117 (needs AMD's FSR 3 files: victory.exe get-fsr, not fetched here)
+preset_series_x = ["--res=1440"]   # README.md:166: plain `play <exe>` is Series X at 2560x1440 (23 fps); the run line's --series-s stays, so this only sets the size
+preset_30fps = ["--fps=30"]   # README.md:170
+preset_mouse = ["--set=VICTORY_MOUSE_CAPTURE=1", "--set=VICTORY_PAD_KEYS=pc"]   # README.md:171, 183-190
+preset_no_dlss = ["--dlss=off", "--no-framegen-ready"]   # README.md:150-152 (with FSR files and --dlss off, add --no-framegen-ready)
+
+[env]
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline (play.rs:274-277); missing there = no DLSS

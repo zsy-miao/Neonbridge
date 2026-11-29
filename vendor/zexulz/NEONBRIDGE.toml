@@ -1,0 +1,34 @@
+# Neonbridge launcher spec for vendor/zexulz: zexulz's zexulz-port, a trustno1-coder/VIctory-NVIDIA fork for 8 GB cards and Intel hybrid CPUs (shaders preloaded first, P-core placement).
+# Build is README.md:179-180 (the native profile, -C target-cpu=native); run is `victory.exe play` (its double-click start, README.md:110) with the settings it says the fork runs with
+# on an 8 GB card (README.md:141-157): Series S, DLSS Performance (540p, play.rs:148), 2x frame generation, 60 fps cap, and the extra switches as --set (play clears inherited VICTORY_ switches).
+# Not done: its automatic restart after the first start of a new version and its F1 menu file; the automatic preload runs inside play (VICTORY_AUTO_PRELOAD, README.md:60).
+name = "zexulz"
+fork = "VIctory"
+gpu = "NVIDIA RTX 4060 8 GB"   # its test card (README.md:3, 72; the picker's filter)
+rank = 45   # i95 rank: score 59.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "zexulz-port bbbddd5 (GPL-3.0): a VIctory-NVIDIA fork for 8 GB cards and Intel hybrid CPUs, on an RTX 4060 8 GB + i5-14400F at Series S 540p with DLSS Performance to 1080p: 20.0 fps rendered (median of 150 s, worst tenth 19.4), about 40 shown with 2x frame generation, against 18.1 for upstream's release on the same PC (author); not yet run here"
+upstream = "https://github.com/zexulz/zexulz-port"
+updated = "2026-11-28 16:56"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 3   # GitHub stars when last checked
+build = ["cargo", "build", "--locked", "--profile", "native", "-p", "victory"]   # README.md:180
+build_env = ["RUSTFLAGS=-C target-cpu=native"]   # README.md:179
+exe = "target/native/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["play", "{game_exe}", "--series-s", "--dlss", "performance", "--framegen", "2", "--fps", "60", "--set", "VICTORY_TEXTURE_SKIP_LEVELS=1", "--set", "VICTORY_TEXTURE_SKIP_MIN=2048", "--set", "VICTORY_TEXTURE_ROOM_PERCENT=82", "--set", "VICTORY_WINDOWS_BAR_MB=1024", "--set", "VICTORY_PLACED_ORDER=1", "--set", "VICTORY_THIN_THREADS=12", "--set", "VICTORY_UNDER_THREADS=8", "--set", "VICTORY_LAND_THREADS=6"]   # README.md:144-157
+prewarm = ["play", "{game_exe}", "--series-s", "--dlss", "performance", "--preload-only"]   # Preload-Tuned.cmd: play --preload-only (play.rs:194-198; README.md:65)
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614 (D3D12\D3D12Core.dll beside victory.exe on Windows 10)
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# README.md:187-191 and play's switches
+preset_no_framegen = ["--no-framegen-ready"]   # frame generation needs an RTX 40 or later (README.md:130-132)
+preset_no_auto_preload = ["--set=VICTORY_AUTO_PRELOAD=0"]   # README.md:199
+
+[env]
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline (play.rs:135 keeps it); missing there = no DLSS

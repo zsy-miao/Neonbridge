@@ -1,0 +1,35 @@
+# Neonbridge launcher spec for vendor/victorez: SeggsHaver's VictorEZ, VIctory-NVIDIA v2026.11.27.9 with opt-in speed switches, all off by default (its commit 171590f: VICTORY_PIPELINE_WAIT_ONCE, VICTORY_LIBRARY_CALM, VICTORY_KEEP_RAM_GB and more).
+# Its README's quick start is upstream's (double-click victory.exe = `victory.exe play <exe>`; README.md:41-58 (upstream's README, unchanged)): Series X, 1440, DLSS Quality when NVIDIA Streamline is found (play.rs reads VICTORY_STREAMLINE_DIR; the setup step fills it).
+# It reports no frame rates of its own: the README's numbers are upstream's.
+name = "victorez"
+fork = "VIctory"
+gpu = "NVIDIA"   # upstream's README "Frame generation: what your card supports" (the picker's filter)
+rank = 98   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+about = "VictorEZ 171590f (GPL-3.0): VIctory-NVIDIA v2026.11.27.9 with opt-in speed switches, all off by default; no fps of its own, its README is upstream's (author); not yet run here"
+upstream = "https://github.com/SeggsHaver/VictorEZ"
+updated = "2026-11-28 20:02"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1   # GitHub stars when last checked
+build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # scripts/play-foxhound.ps1 (the release build it makes when none is there)
+exe = "target/release/victory.exe"
+cwd = "."   # run from the repository root (victory.toml is read there)
+run = ["play", "{game_exe}"]   # README.md "Quick start": double-click victory.exe (a bare start is `play`, apps/victory/src/main.rs)
+prewarm = ["preload", "{game}"]   # apps/victory/src/main.rs:300 Preload
+watch = ["apps", "crates", "xtask", "Cargo.toml", "Cargo.lock"]   # Cargo.toml members
+game_env = "VICTORY_GAME_DIR"
+cache_env = "VICTORY_CACHE_DIR"
+agility = true   # apps/victory/src/main.rs:49: D3D12SDKVersion 614 (D3D12\D3D12Core.dll beside victory.exe on Windows 10)
+
+# NVIDIA Streamline SDK v2.14.16 (the version its get-nvidia-sdks.ps1 fetches) from NVIDIA-RTX/Streamline releases, its bin\x64 into %LOCALAPPDATA%\6ixpack\streamline (as vendor/foxhound; not shipped: NVIDIA licence)
+setup = [
+  "streamline: powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA '6ixpack\\streamline'; if (-not (Test-Path (Join-Path $d 'sl.interposer.dll'))) { $t=Join-Path $env:TEMP 'streamline-sdk-v2.14.16.zip'; Invoke-WebRequest -UseBasicParsing https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip -OutFile $t; $x=Join-Path $env:TEMP 'streamline-sdk-v2.14.16'; Expand-Archive -Force $t $x; New-Item -ItemType Directory -Force $d | Out-Null; $b=(Get-ChildItem $x -Recurse -Directory -Filter x64 | Where-Object { $_.Parent.Name -eq 'bin' } | Select-Object -First 1).FullName; Copy-Item (Join-Path $b '*') $d -Recurse -Force; Remove-Item -Recurse -Force $t,$x }\" [asks first: download]",
+]
+
+# `victory play`'s own switches (upstream README "How to run it")
+preset_series_s = ["--series-s"]
+preset_framegen = ["--framegen=2"]
+preset_dlss_performance = ["--dlss=performance"]
+preset_30fps = ["--fps=30"]
+preset_no_dlss = ["--dlss=off"]
+
+[env]
+VICTORY_STREAMLINE_DIR = "%LOCALAPPDATA%\\6ixpack\\streamline"   # i95: where the setup step puts NVIDIA Streamline; missing there = no DLSS
