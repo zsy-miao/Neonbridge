@@ -75,5 +75,14 @@ pub fn delete(p: &Path) -> Result<(), String> {
     if !ok || KEEP.iter().any(|k| p.file_name().is_some_and(|n| n.to_string_lossy().eq_ignore_ascii_case(k))) {
         return Err(format!("{} is not one of i95's folders", p.display()));
     }
+    if holds_saves(p, 4) {
+        return Err(format!("{} holds game saves (a saves folder); move them first", p.display()));
+    }
     std::fs::remove_dir_all(p).map_err(|e| format!("{}: {e}", p.display()))
+}
+
+/// A `saves` folder within `depth` levels (old save homes such as
+/// victory\data\<TITLEID>\saves, before i95 moves them to save\).
+fn holds_saves(p: &Path, depth: u32) -> bool {
+    depth > 0 && std::fs::read_dir(p).map(|rd| rd.flatten().any(|e| e.file_type().is_ok_and(|t| t.is_dir()) && (e.file_name().eq_ignore_ascii_case("saves") || holds_saves(&e.path(), depth - 1)))).unwrap_or(false)
 }

@@ -1542,6 +1542,12 @@ fn storage_window(owner: HWND) {
     wc.hbrBackground = brushes().0;
     wc.hCursor = unsafe { LoadCursorW(null_mut(), IDC_ARROW) };
     unsafe { RegisterClassW(&wc) };
+    // One window: a second would share the list and stop the first's sizes.
+    let open = unsafe { FindWindowW(class.as_ptr(), null()) };
+    if !open.is_null() {
+        unsafe { SetForegroundWindow(open) };
+        return;
+    }
     let t = wide("i95: storage");
     let mut r: RECT = unsafe { std::mem::zeroed() };
     unsafe { GetWindowRect(owner, &mut r) };
