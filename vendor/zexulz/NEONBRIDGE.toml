@@ -5,7 +5,7 @@
 name = "zexulz"
 fork = "VIctory"
 gpu = "NVIDIA RTX 4060 8 GB"   # its test card (README.md:3, 72; the picker's filter)
-rank = 45   # i95 rank: score 59.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 44   # i95 rank: score 59.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "zexulz-port bbbddd5 (GPL-3.0): a VIctory-NVIDIA fork for 8 GB cards and Intel hybrid CPUs, on an RTX 4060 8 GB + i5-14400F at Series S 540p with DLSS Performance to 1080p: 20.0 fps rendered (median of 150 s, worst tenth 19.4), about 40 shown with 2x frame generation, against 18.1 for upstream's release on the same PC (author); not yet run here"
 upstream = "https://github.com/zexulz/zexulz-port"
 updated = "2026-11-28 11:56"   # the pinned upstream commit's date (scripts/runtime-info.py)

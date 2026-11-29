@@ -11,12 +11,12 @@ i95 ranks every runtime itself, with [PortWatch VI](https://portwatch-vi.xyz/)'s
 |---:|---:|---|---|---|---|
 | 1 | 73 | [Vice-Tay](https://github.com/TaynanGT/Vice-Tay) | NVIDIA | The tracker's leader and playable by its own report: a 21.1 fps median over a 30-minute… | ✅ The `4060` preset: 38 min in 3D at 10.3 fps on average |
 | 2 | 69.8 | [VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA) | NVIDIA | CGBJ renderer with DLSS: 26 to 30 fps in the opening rooms and the first boat ride, RTX… | — |
-| 3 | 68.3 | [Vilocity](https://github.com/voidopcode/vilocity) | NVIDIA | 33 fps median through the opening and 25 to 29 in the open world, 12 minutes of each… | — |
-| 4 | 68.1 | [VIctory-RDNA](https://github.com/XaviFortes/VIctory-RDNA) | AMD | 19.1 to 23.1 fps medians at Series X 4K in one capture under 10 minutes, RX 7900 XT | — |
-| 5 | 67.9 | [victory-tapin](https://github.com/crbns/victory-tapin) | NVIDIA | 14.7 fps, RTX 3070; 46 runs with no crash | — |
-| 6 | 67.5 | [KLBF Lab](https://github.com/PastiiJay/klbf-lab) | AMD | 14.0 fps average over 37 minutes of play, player in control through the prologue | Testing again. Its intro crash was i95 leaving TuxBox DLLs… |
-| 7 | 67.5 | [victory-8gb](https://github.com/CuteBooty/victory-8gb) | NVIDIA 8 GB | First Chapter I mission played, a 5 h 45 min session without a crash, RTX 3070 8 GB | — |
-| 8 | 67.3 | [VIctorious](https://github.com/randomguy12000/VIctorious) | AMD | ~26 fps driving in the world, Series S, RX 9070 XT | — |
+| 3 | 68.6 | [VIctorious](https://github.com/randomguy12000/VIctorious) | AMD | ~26 fps driving in the world, Series S, RX 9070 XT | — |
+| 4 | 68.6 | [Vilocity](https://github.com/voidopcode/vilocity) | NVIDIA | 33 fps median through the opening and 25 to 29 in the open world, 12 minutes of each… | — |
+| 5 | 68.1 | [VIctory-RDNA](https://github.com/XaviFortes/VIctory-RDNA) | AMD | 19.1 to 23.1 fps medians at Series X 4K in one capture under 10 minutes, RX 7900 XT | — |
+| 6 | 67.9 | [victory-tapin](https://github.com/crbns/victory-tapin) | NVIDIA | 14.7 fps, RTX 3070; 46 runs with no crash | — |
+| 7 | 67.5 | [KLBF Lab](https://github.com/PastiiJay/klbf-lab) | AMD | 14.0 fps average over 37 minutes of play, player in control through the prologue | Testing again. Its intro crash was i95 leaving TuxBox DLLs… |
+| 8 | 67.5 | [victory-8gb](https://github.com/CuteBooty/victory-8gb) | NVIDIA 8 GB | First Chapter I mission played, a 5 h 45 min session without a crash, RTX 3070 8 GB | — |
 | 9 | 66.8 | [El1xr](https://github.com/kylepelham/El1xr) | NVIDIA | 23.1-25.7 fps at 4K, RTX 5090 | — |
 | 10 | 66.5 | [playablegames-peppa](https://github.com/Peppacodes/playablegames-peppa) | NVIDIA | 23.5 fps over 12 minutes in a house interior, RTX 5080 16 GB | — |
 | 11 | 64.9 | [mavis-9070xt](https://github.com/mavis140/mavis-9070xt) | AMD | 18.9 fps median over a 27-minute session, Series X at 1440p, ray tracing off, RX 9070 XT… | — |
@@ -50,11 +50,11 @@ i95 ranks every runtime itself, with [PortWatch VI](https://portwatch-vi.xyz/)'s
 | 39 | 60.4 | [VIctory-NVIDIA-RT](https://github.com/Kemerd/VIctory-NVIDIA-RT) | NVIDIA | A faster VIctory-NVIDIA with ultrawide, Reflex, HDR10, DLSS and frame generation: 21.9… | — |
 | 40 | 60.1 | [victory-8gb (sponex)](https://github.com/sponex-hub/victory-8gb) | NVIDIA 8 GB | For 8 GB NVIDIA cards: 17 to 25 fps rendered on an RTX 5060, 70 to 100 shown with frame generation | — |
 | 41 | 60 | [victory-sley-fork](https://github.com/Spaghetih/victory-sley-fork) | NVIDIA | 20.6 fps median at about 6,000 draws, 11-15 in dense night scenes | — |
-| 42 | 59.8 | [victory-amd-um](https://github.com/mtrv0/victory-amd-um) | AMD | On an RX 9070 XT and 32 GB at Series X 4K output: 19 to 21 fps walking the open world, about 25 standing | — |
-| 43 | 59.8 | [victory-modest-pc](https://github.com/Hall7556/victory-modest-pc) | NVIDIA | 20-23 fps indoors, 4-10 open world, RTX 5060 Laptop | — |
-| 44 | 59.8 | [victory-nvidia-optimized](https://github.com/check6960/victory-nvidia-optimized) | NVIDIA | Tuned on an RTX 4070 Ti SUPER: about 20 fps rendered in the open world, 40 to 50 shown with 2x frame generation | — |
-| 45 | 59.8 | [zexulz-port](https://github.com/zexulz/zexulz-port) | NVIDIA | 20.0 fps rendered (~40 shown), RTX 4060 + i5-14400F | — |
-| 46 | 59.6 | [betterVIctory-Nvidia](https://github.com/mazenelnahal11/bettervictory-nvidia) | NVIDIA 8 GB | For 8 GB NVIDIA cards (RTX 4060 Laptop): 17 to 19 fps in interiors, 6 to 10 in dense streets; freezes while streaming | — |
+| 42 | 59.8 | [victory-modest-pc](https://github.com/Hall7556/victory-modest-pc) | NVIDIA | 20-23 fps indoors, 4-10 open world, RTX 5060 Laptop | — |
+| 43 | 59.8 | [victory-nvidia-optimized](https://github.com/check6960/victory-nvidia-optimized) | NVIDIA | Tuned on an RTX 4070 Ti SUPER: about 20 fps rendered in the open world, 40 to 50 shown with 2x frame generation | — |
+| 44 | 59.8 | [zexulz-port](https://github.com/zexulz/zexulz-port) | NVIDIA | 20.0 fps rendered (~40 shown), RTX 4060 + i5-14400F | — |
+| 45 | 59.6 | [betterVIctory-Nvidia](https://github.com/mazenelnahal11/bettervictory-nvidia) | NVIDIA 8 GB | For 8 GB NVIDIA cards (RTX 4060 Laptop): 17 to 19 fps in interiors, 6 to 10 in dense streets; freezes while streaming | — |
+| 46 | 59.5 | [victory-amd-um](https://github.com/mtrv0/victory-amd-um) | AMD | On an RX 9070 XT and 32 GB at Series X 4K output: 19 to 21 fps walking the open world, about 25 standing | — |
 | 47 | 59.5 | [VIctory-Hydra](https://github.com/tolimanl/victory-hydra) | NVIDIA | ~18-20 fps at 1080p, RTX 3060 | — |
 | 48 | 59.3 | [foxhound](https://github.com/readmet3xt-lab/foxhound) | NVIDIA | DLSS and frame generation: 30 fps cap on a 4070 SUPER, 16-21 in heavier scenes | — |
 | 49 | 59.3 | [VIctory RDNA4](https://github.com/ihlamur123/victory-rdna4-9070xt) | AMD | Tuned on an RX 9070 XT at Series X: 16.8 to 20 fps, about 14 in the densest scenes; Series S 27 fps | — |

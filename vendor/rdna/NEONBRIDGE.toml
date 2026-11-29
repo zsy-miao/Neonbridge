@@ -3,7 +3,7 @@
 name = "rdna"
 fork = "VIctory"
 gpu = "AMD"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 4   # i95 rank: score 68.1 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 5   # i95 rank: score 68.1 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "VIctory-RDNA 3fcc41e (GPL-3.0): 19.1 to 23.1 fps medians at Series X 4K in one capture under 10 minutes, RX 7900 XT; about 40 minutes by hand on earlier builds; not yet run here"
 upstream = "https://github.com/XaviFortes/VIctory-RDNA"
 updated = "2026-11-28 19:30"   # the pinned upstream commit's date (scripts/runtime-info.py)
