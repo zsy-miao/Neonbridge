@@ -45,6 +45,7 @@
   "Ray tracing on (-RayTracing) | about 88 ms (11 fps), not measured again since the changes below | the same",
   "Menus, loading screens | 33 ms (30 fps)",
   "It was 70-73 ms a frame (14 fps) on this PC with the settings of the fork it",
+  "SeriesS (or --console series-s to victory run) | The Series S profile: the title draws at about 1280x720 for a 1080p output (a softer picture) and asks for less memory. It is for cards short of memory: it lightens the card's work, not the p",
   "VICTORYFRAMEINTERVALMS=16.667 | Lets the title go above 30 fps (menus and videos reach 60; the game's clock stays right)"
  ],
  "anyxboxx": [
