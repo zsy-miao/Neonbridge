@@ -111,7 +111,42 @@ article.post ul{padding-left:20px}article.post li{margin:6px 0}
 <h1>News</h1>
 <p class="lead">What every GTA VI PC runtime's authors shipped, read from their commits. A new post every couple of updates. Numbers are the authors' own unless they say "on our RTX 4060".</p>
 </header>
-<!--toc:start--><ul class="toc"><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<!--toc:start--><ul class="toc"><li><a href="#runtimes-that-tell-you-what-holds-the-frame-rate-back"><time>Start of December 2026</time><span>Runtimes that tell you what holds the frame rate back</span></a></li><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<article class="post" id="runtimes-that-tell-you-what-holds-the-frame-rate-back">
+<p class="meta"><time>Start of December 2026</time><span>·</span><span>3 min read</span><span class="chip">12 runtimes moved</span></p>
+<h2>Runtimes that tell you what holds the frame rate back</h2>
+<p class="byline"><img src="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/i95.png" alt="">i95</p>
+
+<h3>Explaining the frame rate</h3>
+<ul>
+<li><b>VIctory-NVIDIA</b> added a "What limits fps" box to its F1 menu: it says what is holding the frame rate back and what to try. Its LDS last-resort path is now off by default, and frame generation opens correctly on upscaled 3D scenes.</li>
+<li><b>Vilocity</b> v0.2.0 logs the PC, memory and stutter every five seconds and memory at a crash, and its panel shows frame generation's fps beside the game's own. Releases now come only on version tags.</li>
+</ul>
+
+<h3>Memory and stability</h3>
+<ul>
+<li><b>ScarlettPort</b> 0.5.8 retries a list or buffer once when Direct3D 12 runs out of memory, sets a damaged settings file aside instead of stopping, never builds the same pipeline twice from two threads, and builds the remaining pipelines while the launcher is idle.</li>
+<li><b>victory-amd-um</b> uses less video memory: dead texture copies are released and small textures packed tighter. Its flicker and long frames are still open, by its own README.</li>
+<li><b>El1xr</b> grew the heap that 4K output runs out of, and caches texture detiling per mip, after Vice-Tay.</li>
+<li><b>MiniVI</b> fixed a texture-streaming cliff on AMD cards by caching the adapter check.</li>
+</ul>
+
+<h3>Speed</h3>
+<ul>
+<li><b>victory-amd-4k</b> Stages 26 and 27: denser list views and the lock convoys around buffer sweeps and textures removed.</li>
+<li><b>xcl</b> now sends every shader stage straight to DXIL by default, and recycles released textures by description.</li>
+</ul>
+
+<h3>Picture</h3>
+<ul>
+<li><b>Mandy</b> fixed glowing eyes and oily floors by tying the reflections' guard to the right dispatch, and holds reflections to half resolution from its launcher.</li>
+<li><b>VIctory-NVIDIA</b> fixed quad reads in divergent code and gave tree culling its wave-wide form.</li>
+</ul>
+
+<h3>Releases</h3>
+<p><b>KLBF Lab</b> shipped v26.11.7 and v26.11.8 (its launcher window now fits laptop screens). <b>VI-BR-PORT</b> added a bug report form that asks for logs. In i95, <b>v0.4.12</b> runs VIctory-NVIDIA with DLSS and scores every runtime on the same inputs, so the standings order is fairer.</p>
+<a class="top" href="#">Back to top &uarr;</a></article>
+
 <article class="post" id="twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-">
 <p class="meta"><time>End of November 2026</time><span>·</span><span>2 min read</span><span class="chip">13 runtimes moved since the last report, 12 added</span></p>
 <h2>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</h2>
