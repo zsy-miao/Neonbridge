@@ -3,20 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>News: i95, every GTA VI PC runtime</title>
-<meta name="description" content="i95 is a free, open-source Windows launcher that builds and runs every GTA VI Xbox Series runtime from source, ranked with PortWatch VI's scoring. Not playable yet. No game files included.">
+<title>GTA 6 PC news: what every GTA VI PC port shipped | i95</title>
 <meta name="keywords" content="GTA 6 PC, GTA VI PC, GTA 6 PC launcher, GTA 6 emulator, Xbox Series emulator, VIctory, Kelvaroq, Vice-Tay, VItoriaBr, GTA 6 on PC">
 <link rel="canonical" href="https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html">
 <link rel="icon" href="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/i95.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="i95: GTA 6 PC Launcher">
-<meta property="og:description" content="Every GTA VI Xbox Series runtime on PC, built from source and ranked, in one window.">
-<meta property="og:url" content="https://designwithtommy.github.io/i95-GTA6-PC-Launcher/">
-<meta property="og:image" content="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"i95","alternateName":"i95 GTA 6 PC Launcher","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/","downloadUrl":"https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher/releases","codeRepository":"https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher"}
-</script>
 <style>
 :root{color-scheme:dark;--bg:#0b0b10;--card:#14141c;--line:#24242f;--txt:#e9e9f0;--dim:#9a9aab;--acc:#ff5fa2;--acc2:#ffb65c}
 *{box-sizing:border-box}
@@ -102,6 +92,21 @@ article.post ul{padding-left:20px}article.post li{margin:6px 0}
 .post .top{float:right;font-size:.85rem;color:var(--dim)}
 @media (max-width:640px){article.post{padding:24px 20px}}
 </style>
+<!--seo:start-->
+<meta name="description" content="Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.">
+<meta name="theme-color" content="#0b0b10">
+<meta property="og:type" content="blog">
+<meta property="og:site_name" content="i95">
+<meta property="og:title" content="GTA 6 PC news: what every GTA VI PC port shipped | i95">
+<meta property="og:description" content="Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.">
+<meta property="og:url" content="https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GTA 6 PC news: what every GTA VI PC port shipped | i95">
+<meta name="twitter:description" content="Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.">
+<link rel="alternate" type="application/rss+xml" title="i95 News" href="https://designwithtommy.github.io/i95-GTA6-PC-Launcher/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"i95 News","url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html","blogPost":[{"@type":"BlogPosting","headline":"Wave-wide shaders as a last resort, and an RX 9070 crash fixed","url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#wave-wide-shaders-as-a-last-resort-and-an-rx-9070-crash-fixe","author":{"@type":"Organization","name":"i95"},"image":"https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png","description":"i95\n\nThe 64-lane problem, handled more carefully\nThe console's GPU runs shader programs 64 lanes wide; NVIDIA cards run 32. The \"wave-wide\" fallback that bridges the gap is now being reined in. cool_f"},{"@type":"BlogPosting","headline":"Mouse and keyboard, player menus, and no more motion-blur smears","url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#mouse-and-keyboard-player-menus-and-no-more-motion-blur-smea","author":{"@type":"Organization","name":"i95"},"image":"https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png","description":"i95\n\nPlaying it like a PC game\n\nKitty6 ported VIctory-NVIDIA's window, input, and mouse-and-keyboard patches, with mouse and keyboard on by default. Its new all-in-one launcher (setup checklist, setti"},{"@type":"BlogPosting","headline":"Smaller buffers, fewer white specks, and ports between rivals","url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#smaller-buffers-fewer-white-specks-and-ports-between-rivals","author":{"@type":"Organization","name":"i95"},"image":"https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png","description":"i95\n\nMandy pools its small buffers\nMandy measured how many upload and shared buffers it makes each second, then put the small ones (up to 4 MiB) into blocks that are made once and reused after their w"},{"@type":"BlogPosting","headline":"Runtimes that tell you what holds the frame rate back","url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#runtimes-that-tell-you-what-holds-the-frame-rate-back","author":{"@type":"Organization","name":"i95"},"image":"https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png","description":"i95\n\nExplaining the frame rate\n\nVIctory-NVIDIA added a \"What limits fps\" box to its F1 menu: it says what is holding the frame rate back and what to try. Its LDS last-resort path is now off by default"},{"@type":"BlogPosting","headline":"Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt","url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-","author":{"@type":"Organization","name":"i95"},"image":"https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png","description":"i95\n\nTwelve new runtimes in i95\nAll source-only, all GPL-3.0, all VIctory forks tuned for one card. The best by its author's own report is victory-nvidia-hybrid: 30.5 to 33 fps on an RTX 5070 at Serie"},{"@type":"BlogPosting","headline":"The memory wall, ray tracing by default, and launchers that explain themselves","url":"https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex","author":{"@type":"Organization","name":"i95"},"image":"https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/picker.png","description":"i95\n\nThe big picture\nThree themes ran through almost every fork. First, memory: 16 GB PCs and 8 GB cards are where most runs die, and half the forks shipped fixes for out-of-memory crashes, idle-pool "}]}</script>
+<!--seo:end-->
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="./"><span>i95</span></a><div class="links"><a href="./#standings">Standings</a><a href="./#analysis">How they differ</a><a href="news.html">News</a><a href="./#faq">FAQ</a><a href="https://github.com/DesignWithTommy/i95-GTA6-PC-Launcher" rel="noopener">GitHub</a></div></div></nav>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>Wave-wide shaders as a last resort, and an RX 9070 crash fixed</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#wave-wide-shaders-as-a-last-resort-and-an-rx-9070-crash-fixe</link><guid isPermaLink="false">wave-wide-shaders-as-a-last-resort-and-an-rx-9070-crash-fixe</guid><description>i95
+
+The 64-lane problem, handled more carefully
+The console&#x27;s GPU runs shader programs 64 lanes wide; NVIDIA cards run 32. The &quot;wave-wide&quot; fallback that bridges the gap is now being reined in. cool_fox&#x27;s translator (version 6) uses it only as a last resort, after the per-lane split and a threading retry have both failed. VIctory-NVIDIA now keeps the reflection shaders out of the fallback by defau</description></item><item><title>Mouse and keyboard, player menus, and no more motion-blur smears</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#mouse-and-keyboard-player-menus-and-no-more-motion-blur-smea</link><guid isPermaLink="false">mouse-and-keyboard-player-menus-and-no-more-motion-blur-smea</guid><description>i95
+
+Playing it like a PC game
+
+Kitty6 ported VIctory-NVIDIA&#x27;s window, input, and mouse-and-keyboard patches, with mouse and keyboard on by default. Its new all-in-one launcher (setup checklist, settings, controls, play and logs) shares one settings file with the in-game F1 menu.
+El1xr added a player menu on F9 (skip intro, sound, trainer, screenshots) and a live windowed or borderless switch. It </description></item><item><title>Smaller buffers, fewer white specks, and ports between rivals</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#smaller-buffers-fewer-white-specks-and-ports-between-rivals</link><guid isPermaLink="false">smaller-buffers-fewer-white-specks-and-ports-between-rivals</guid><description>i95
+
+Mandy pools its small buffers
+Mandy measured how many upload and shared buffers it makes each second, then put the small ones (up to 4 MiB) into blocks that are made once and reused after their work is submitted. That is now on by default; LEONIDA_SMALL_BUFFER_POOL=0 restores the old behaviour. It also fixed the white specks indoors by keeping the light of particles and dust within four times</description></item><item><title>Runtimes that tell you what holds the frame rate back</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#runtimes-that-tell-you-what-holds-the-frame-rate-back</link><guid isPermaLink="false">runtimes-that-tell-you-what-holds-the-frame-rate-back</guid><description>i95
+
+Explaining the frame rate
+
+VIctory-NVIDIA added a &quot;What limits fps&quot; box to its F1 menu: it says what is holding the frame rate back and what to try. Its LDS last-resort path is now off by default, and frame generation opens correctly on upscaled 3D scenes.
+Vilocity v0.2.0 logs the PC, memory and stutter every five seconds and memory at a crash, and its panel shows frame generation&#x27;s fps besid</description></item><item><title>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-</link><guid isPermaLink="false">twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-</guid><description>i95
+
+Twelve new runtimes in i95
+All source-only, all GPL-3.0, all VIctory forks tuned for one card. The best by its author&#x27;s own report is victory-nvidia-hybrid: 30.5 to 33 fps on an RTX 5070 at Series S with half render scale. kport reports 22 fps at native 1080p on an RTX 5070 Ti, and victory-rtx3070-8gb 21.6 to 26.5 fps on an 8 GB card with DLSS. At the low end, VIctory-GTX1060-ES gets 6 to 8 f</description></item><item><title>The memory wall, ray tracing by default, and launchers that explain themselves</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex</link><guid isPermaLink="false">the-memory-wall-ray-tracing-by-default-and-launchers-that-ex</guid><description>i95
+
+The big picture
+Three themes ran through almost every fork. First, memory: 16 GB PCs and 8 GB cards are where most runs die, and half the forks shipped fixes for out-of-memory crashes, idle-pool reclaim and texture caps. Second, moving work onto the GPU: texture detiling, readback and compares keep migrating off the CPU copy loop. Third, launchers that say what went wrong instead of closing s</description></item></channel></rss>

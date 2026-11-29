@@ -144,3 +144,7 @@ if nw.exists():
     b = re.sub(r"<!--toc:start-->.*?<!--toc:end-->", lambda m: f'<!--toc:start--><ul class="toc">{toc}</ul><!--toc:end-->', b, count=1, flags=re.S)
     nw.write_text(b, encoding="utf-8", newline="\n")
 print(f"sync-docs: {len(add)} credits added, {len(rows)} runtimes on the site")
+
+# Search-engine tags, feed and sitemap (scripts/seo.py).
+import runpy
+runpy.run_path(str(root / "scripts/seo.py"))

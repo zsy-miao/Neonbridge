@@ -12,6 +12,7 @@ __pycache__/
 !/docs/CREDITS.md
 !/docs/index.html
 !/docs/news.html
+!/docs/feed.xml
 !/docs/robots.txt
 !/docs/sitemap.xml
 !/docs/.nojekyll
