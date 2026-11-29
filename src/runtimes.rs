@@ -247,6 +247,9 @@ fn prerequisite(root: &Path, spec: &Spec) -> Result<(), String> {
                     println!("[launch] cargo check failed: {why}");
                     return Err("needs Rust (cargo was not found)".into());
                 }
+                if !crate::tools::has_msvc() {
+                    return Err("needs Visual Studio Build Tools with the x64 C++ tools".into());
+                }
             }
             _ => {}
         }
@@ -280,9 +283,9 @@ pub fn missing(name: &str) -> Option<(String, Vec<&'static str>)> {
         let major = fs::read_to_string(root.join("global.json")).ok()
             .and_then(|j| j.split("\"version\"").nth(1).and_then(|v| v.split('"').nth(1)).and_then(|v| v.split('.').next().map(str::to_owned)));
         pages.push(match major.as_deref() {
-            Some("8") => "https://dotnet.microsoft.com/download/dotnet/8.0",
-            Some("9") => "https://dotnet.microsoft.com/download/dotnet/9.0",
-            _ => "https://dotnet.microsoft.com/download/dotnet/10.0",
+            Some("8") => crate::tools::DOTNET8,
+            Some("9") => crate::tools::DOTNET9,
+            _ => crate::tools::DOTNET10,
         });
         // Five Star's build also links the PC GDK (its toml's build step says so).
         if fs::read_to_string(root.join("NEONBRIDGE.toml")).is_ok_and(|t| t.contains("GDK")) {
@@ -290,10 +293,15 @@ pub fn missing(name: &str) -> Option<(String, Vec<&'static str>)> {
         }
     }
     if tools.iter().any(|t| matches!(t.as_str(), "python" | "python3" | "py")) {
-        pages.push("https://www.python.org/downloads/windows/");
+        pages.push(crate::tools::PYTHON);
     }
     if tools.iter().any(|t| t == "cargo") {
-        pages.push("https://rustup.rs/");
+        if reason.contains("Rust") {
+            pages.push(crate::tools::RUST);
+        }
+        if !crate::tools::has_msvc() {
+            pages.push(crate::tools::MSVC);
+        }
     }
     Some((reason, pages))
 }

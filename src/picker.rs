@@ -310,6 +310,7 @@ enum Hit {
     Filter,
     Change,
     Advanced,
+    Storage,
     Play,
     Install,
 }
@@ -747,6 +748,11 @@ fn draw(dc: HDC, w: i32, h: i32, s: &mut State, f: &Fonts) {
     let ar = rect(play.left - 24 - aw, mid - 12, play.left - 24, mid + 12);
     text(dc, adv, ar, if s.hover == Hit::Advanced { TEXT } else { SUB }, f.body, DT_LEFT | DT_VCENTER);
     s.targets.push((ar, Hit::Advanced));
+    let st = "Storage\u{2026}";
+    let sw = width_of(dc, st, f.body);
+    let sr = rect(ar.left - 24 - sw, mid - 12, ar.left - 24, mid + 12);
+    text(dc, st, sr, if s.hover == Hit::Storage { TEXT } else { SUB }, f.body, DT_LEFT | DT_VCENTER);
+    s.targets.push((sr, Hit::Storage));
 }
 
 /// The list's scroll bar (track, thumb) when the rows overflow.
@@ -879,6 +885,48 @@ fn install_gdk(hwnd: HWND) {
             Err(e) => message(hwnd, &format!("The PC GDK was not installed: {e}"), MB_ICONWARNING),
         }
         // Back on the window's thread: rows are rebuilt by the next refresh.
+        if alive {
+            unsafe { PostMessageW(hwnd, WM_APP + 7, 0, 0) };
+        }
+    });
+}
+
+/// Install... for build tools (Rust, VS Build Tools, .NET, Python): asks once,
+/// then installs each with winget on a thread of its own. Without winget the
+/// tools' own download pages open instead.
+fn install_tools(hwnd: HWND, ids: Vec<String>) {
+    if !crate::tools::has_winget() {
+        for id in &ids {
+            let _ = crate::runtimes::command("explorer").arg(crate::tools::describe(id).1).spawn();
+        }
+        return;
+    }
+    let list: Vec<&str> = ids.iter().map(|i| crate::tools::describe(i).0).collect();
+    let text = wide(&format!("Install with winget (Microsoft's package manager)?
+
+- {}
+
+Windows will ask you to allow each installer. This can take a while; i95 tells you when it is done.", list.join("
+- ")));
+    let title = wide("i95");
+    // SAFETY: both strings are NUL-terminated and live across the call.
+    if unsafe { MessageBoxW(hwnd, text.as_ptr(), title.as_ptr(), MB_YESNO | MB_ICONQUESTION) } != IDYES {
+        return;
+    }
+    let h = hwnd as isize;
+    std::thread::spawn(move || {
+        let errs: Vec<String> = ids.iter().filter_map(|id| crate::tools::install(id).err()).collect();
+        let hwnd = h as HWND;
+        let alive = unsafe { IsWindow(hwnd) } != 0;
+        let owner = if alive { hwnd } else { null_mut() };
+        if errs.is_empty() {
+            message(owner, "Installed. If a runtime still says a tool is missing, restart i95.", MB_ICONINFORMATION);
+        } else {
+            message(owner, &format!("Not everything was installed:
+
+{}", errs.join("
+")), MB_ICONWARNING);
+        }
         if alive {
             unsafe { PostMessageW(hwnd, WM_APP + 7, 0, 0) };
         }
@@ -1054,6 +1102,7 @@ fn click(hwnd: HWND, h: Hit) {
         Hit::Change => change_game(hwnd),
         Hit::Output => change_output(hwnd),
         Hit::Advanced => show_advanced(),
+        Hit::Storage => storage_window(hwnd),
         Hit::Play => {
             if with_state(|s| s.rows.get(s.sel).is_some_and(|r| r.missing.is_some())) != Some(true) {
                 play(hwnd);
@@ -1061,7 +1110,12 @@ fn click(hwnd: HWND, h: Hit) {
         }
         Hit::Install => {
             // Only opens the pages: nothing is downloaded or installed here.
-            for page in with_state(|s| s.rows.get(s.sel).and_then(|r| r.missing.as_ref().map(|m| m.1.clone()))).flatten().unwrap_or_default() {
+            let pages = with_state(|s| s.rows.get(s.sel).and_then(|r| r.missing.as_ref().map(|m| m.1.clone()))).flatten().unwrap_or_default();
+            let ids: Vec<String> = pages.iter().filter_map(|p| crate::tools::winget_id(p)).map(str::to_owned).collect();
+            if !ids.is_empty() {
+                install_tools(hwnd, ids);
+            }
+            for page in pages.into_iter().filter(|p| crate::tools::winget_id(p).is_none()) {
                 if page == crate::runtimes::GDK_DOWNLOAD {
                     install_gdk(hwnd);
                 } else {
@@ -1360,6 +1414,150 @@ fn options_window(owner: HWND, title: &str, body: &str) {
     let mut c: RECT = unsafe { std::mem::zeroed() };
     unsafe { GetClientRect(win, &mut c) };
     unsafe { SetWindowPos(edit, null_mut(), 16, 16, c.right - 32, c.bottom - 32, SWP_NOZORDER) };
+}
+
+const ST_LIST: usize = 1;
+const ST_DELETE: usize = 2;
+const ST_OPEN: usize = 3;
+const ST_TOTAL: usize = 4;
+const WM_SIZES: u32 = WM_APP + 21;
+
+thread_local! {
+    static STORAGE: RefCell<Vec<crate::storage::Entry>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Which listing the size posts belong to (a delete starts a new one).
+static STORAGE_GEN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+fn storage_line(e: &crate::storage::Entry, done: bool) -> Vec<u16> {
+    let size = if done { crate::storage::human(e.bytes) } else { "\u{2026}".into() };
+    wide(&format!("{size:>9}    {}", e.label))
+}
+
+/// The folders show at once; their sizes are walked on a thread (caches run to
+/// hundreds of thousands of files) and fill in one by one.
+fn storage_refresh(win: HWND) {
+    let list = unsafe { GetDlgItem(win, ST_LIST as i32) };
+    unsafe { SendMessageW(list, LB_RESETCONTENT, 0, 0) };
+    let v = crate::storage::entries();
+    for e in &v {
+        let w = storage_line(e, false);
+        unsafe { SendMessageW(list, LB_ADDSTRING, 0, w.as_ptr() as LPARAM) };
+    }
+    let t = wide("Measuring\u{2026}");
+    unsafe { SetWindowTextW(GetDlgItem(win, ST_TOTAL as i32), t.as_ptr()) };
+    let paths: Vec<PathBuf> = v.iter().map(|e| e.path.clone()).collect();
+    STORAGE.with(|s| *s.borrow_mut() = v);
+    let listing = STORAGE_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
+    let h = win as isize;
+    std::thread::spawn(move || {
+        for (i, p) in paths.iter().enumerate() {
+            let bytes = crate::storage::size(p);
+            let win = h as HWND;
+            if STORAGE_GEN.load(std::sync::atomic::Ordering::SeqCst) != listing || unsafe { IsWindow(win) } == 0 {
+                return;
+            }
+            unsafe { PostMessageW(win, WM_SIZES, (listing << 16) | i, bytes as LPARAM) };
+        }
+    });
+}
+
+/// Storage...: every folder i95 keeps (sizes, biggest first), opened or deleted one at a time.
+fn storage_window(owner: HWND) {
+    unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+        match msg {
+            WM_SIZES => unsafe {
+                let (listing, i) = (wparam >> 16, wparam & 0xffff);
+                if listing != STORAGE_GEN.load(std::sync::atomic::Ordering::SeqCst) {
+                    return 0;
+                }
+                let list = GetDlgItem(hwnd, ST_LIST as i32);
+                let total = STORAGE.with(|s| {
+                    let mut s = s.borrow_mut();
+                    if let Some(e) = s.get_mut(i) {
+                        e.bytes = lparam as u64;
+                        let sel = SendMessageW(list, LB_GETCURSEL, 0, 0);
+                        let w = storage_line(e, true);
+                        SendMessageW(list, LB_DELETESTRING, i, 0);
+                        SendMessageW(list, LB_INSERTSTRING, i, w.as_ptr() as LPARAM);
+                        if sel >= 0 {
+                            SendMessageW(list, LB_SETCURSEL, sel as usize, 0);
+                        }
+                    }
+                    (i + 1 == s.len()).then(|| s.iter().map(|e| e.bytes).sum::<u64>())
+                });
+                if let Some(total) = total {
+                    let t = wide(&format!("{} in all. A deleted build is rebuilt, and a cache refilled, the next time it is needed.", crate::storage::human(total)));
+                    SetWindowTextW(GetDlgItem(hwnd, ST_TOTAL as i32), t.as_ptr());
+                }
+                0
+            },
+            WM_CTLCOLORSTATIC | WM_CTLCOLORLISTBOX => unsafe {
+                let st = msg == WM_CTLCOLORSTATIC;
+                SetTextColor(wparam as HDC, if st { SUB } else { TEXT });
+                SetBkColor(wparam as HDC, if st { BACKGROUND } else { PANEL });
+                (if st { brushes().0 } else { brushes().1 }) as LRESULT
+            },
+            WM_DRAWITEM => {
+                draw_button(unsafe { &*(lparam as *const DRAWITEMSTRUCT) });
+                1
+            }
+            WM_COMMAND => {
+                let id = wparam & 0xffff;
+                let sel = unsafe { SendMessageW(GetDlgItem(hwnd, ST_LIST as i32), LB_GETCURSEL, 0, 0) };
+                let picked = STORAGE.with(|s| if sel >= 0 { s.borrow().get(sel as usize).map(|e| (e.label.clone(), e.path.clone(), e.bytes)) } else { None });
+                match (id, picked) {
+                    (ST_OPEN, Some((_, p, _))) => {
+                        let _ = crate::runtimes::command("explorer").arg(&p).spawn();
+                    }
+                    (ST_DELETE, Some((label, p, b))) => {
+                        let q = wide(&format!("Delete {label} ({})?\n\n{}\n\nThis cannot be undone. A deleted build is rebuilt, and a cache refilled, the next time it is needed.", crate::storage::human(b), p.display()));
+                        let t = wide("i95");
+                        if unsafe { MessageBoxW(hwnd, q.as_ptr(), t.as_ptr(), MB_YESNO | MB_ICONWARNING) } == IDYES {
+                            if let Err(e) = crate::storage::delete(&p) {
+                                message(hwnd, &format!("Not all of it was deleted (a running game may hold files): {e}"), MB_ICONWARNING);
+                            }
+                            storage_refresh(hwnd);
+                        }
+                    }
+                    (ST_OPEN | ST_DELETE, None) => message(hwnd, "Pick a folder in the list first.", MB_ICONINFORMATION),
+                    _ => {}
+                }
+                0
+            }
+            WM_CLOSE => unsafe {
+                DestroyWindow(hwnd);
+                0
+            },
+            _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+        }
+    }
+    let class = wide("NeonbridgeStorage");
+    let instance = unsafe { GetModuleHandleW(null()) };
+    let mut wc: WNDCLASSW = unsafe { std::mem::zeroed() };
+    wc.lpfnWndProc = Some(proc);
+    wc.hInstance = instance;
+    wc.lpszClassName = class.as_ptr();
+    wc.hIcon = app_icon();
+    wc.hbrBackground = brushes().0;
+    wc.hCursor = unsafe { LoadCursorW(null_mut(), IDC_ARROW) };
+    unsafe { RegisterClassW(&wc) };
+    let t = wide("i95: storage");
+    let mut r: RECT = unsafe { std::mem::zeroed() };
+    unsafe { GetWindowRect(owner, &mut r) };
+    let win = unsafe { CreateWindowExW(0, class.as_ptr(), t.as_ptr(), WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_VISIBLE, r.left + 60, r.top + 60, 760, 520, owner, null_mut(), instance, null()) };
+    if win.is_null() {
+        return;
+    }
+    dark_window(win);
+    let mut c: RECT = unsafe { std::mem::zeroed() };
+    unsafe { GetClientRect(win, &mut c) };
+    let (w, h) = (c.right, c.bottom);
+    child(win, "STATIC", "", 0, (16, 14, w - 32, 22), ST_TOTAL);
+    child(win, "LISTBOX", "", WS_VSCROLL | WS_TABSTOP | (LBS_NOTIFY | LBS_NOINTEGRALHEIGHT) as u32, (16, 44, w - 32, h - 44 - 64), ST_LIST);
+    button(win, "Open folder", (w - 16 - 120 - 12 - 120, h - 52, 120, 36), ST_OPEN);
+    button(win, "Delete\u{2026}", (w - 16 - 120, h - 52, 120, 36), ST_DELETE);
+    storage_refresh(win);
 }
 
 fn show_advanced() {

@@ -27,6 +27,8 @@ mod hang_watch;
 mod dxil_upgrade;
 mod game_settings;
 mod picker;
+mod tools;
+mod storage;
 mod xshader_lib;
 mod progress;
 mod replay;
