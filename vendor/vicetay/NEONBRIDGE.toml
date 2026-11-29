@@ -3,7 +3,7 @@
 name = "vicetay"
 fork = "VIctory"
 gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 3   # i95 rank: score 73.0 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 1   # i95 rank: score 73.0 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "Vice-Tay fe7c6e5 (GPL-3.0): The tracker's leader: a 21.1 fps median over 30 minutes played by hand, Series S profile, RTX 4090 (70 minutes on an earlier build); not yet run here"
 upstream = "https://github.com/TaynanGT/Vice-Tay"
 updated = "2026-11-27 17:56"   # the pinned upstream commit's date (scripts/runtime-info.py)

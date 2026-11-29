@@ -4,7 +4,7 @@
 name = "rdna4-9070xt"
 fork = "VIctory"
 gpu = "AMD RX 9070 XT"   # the card it is tuned for (README.md:1, 21; the picker's filter)
-rank = 44   # i95 rank: score 59.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 42   # i95 rank: score 59.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctory RDNA4 2588e41 (GPL-3.0): a cool_fox/CGBJ VIctory fork for the RX 9070 XT 16 GB with Belobug's RDNA4 compiler fixes, Series X: 19-20 fps at 6k draws, 16.8-18.5 fps median in heavier scenes, about 14 at the densest; Series S 27.1 median, 30.5 peak, warm cache (author); not yet run here"
 upstream = "https://github.com/ihlamur123/victory-rdna4-9070xt"
 updated = "2026-11-27 10:04"   # the pinned upstream commit's date (scripts/runtime-info.py)

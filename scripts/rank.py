@@ -32,7 +32,11 @@ for f in glob.glob('vendor/*/NEONBRIDGE.toml'):
     n=f.replace('\\','/').split('/')[-2]; t=open(f,encoding='utf-8').read()
     if re.search(r'^pin = true',t,re.M) and n not in OURS: continue   # pinned local runtimes rank only with i95's own data (cta)
     u=re.search(r'^upstream = "https://github.com/([^"]+)"',t,re.M).group(1)
-    e=pw.get(u.lower()); g=e['gta'] if e else OURS.get(n)
+    e=pw.get(u.lower()); g=dict(e['gta']) if e else OURS.get(n)
+    # Same inputs for every runtime: story and picture are PortWatch's own judgment, which
+    # i95-assessed runtimes lack (story 0, render .25), so a tracked 3 fps runtime outranked
+    # a 29 fps one. Both are held at i95's defaults; stage, fps and stability decide.
+    if e and g: g['story']=0; g['render']=.25
     if g is None: print('NO DATA',n,file=sys.stderr); continue
     rows.append((score(g),'PortWatch' if e else 'i95',n,u))
 rows.sort(key=lambda r:(-r[0],r[2]))

@@ -1,7 +1,7 @@
 name = "sm86"
 fork = "VIctory"
 gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 21   # i95 rank: score 62.6 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 20   # i95 rank: score 62.6 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "VIctory_sm86 cbd01d5 (GPL-3.0): 27-30 fps in the opening on an RTX 3090 (Series X 1440p, DLSS Quality); not yet run here"
 upstream = "https://github.com/whiteh4cker-tr/VIctory_sm86"
 updated = "2026-11-27 19:48"   # the pinned upstream commit's date (scripts/runtime-info.py)

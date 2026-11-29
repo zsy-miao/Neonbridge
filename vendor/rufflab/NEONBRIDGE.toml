@@ -2,7 +2,7 @@
 name = "rufflab"
 fork = "klbf-lab"
 gpu = "AMD 8 GB"   # the card it is tuned for (README "Tuned for"; the picker's filter)
-rank = 16   # i95 rank: score 63.3 by PortWatch VI's formula (from the author's report; scripts/rank.py)
+rank = 15   # i95 rank: score 63.3 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "ruff-lab 92c5eb2 (GPL-3.0): Built for 8 GB cards and 16 GB RAM: 6 to 7 fps by scene at 720p upscaled, 30 to 39 min runs without a crash, RX 6600 XT; not yet run here"
 upstream = "https://github.com/LoverCatys/ruff-lab"
 updated = "2026-11-28 15:14"   # the pinned upstream commit's date (scripts/runtime-info.py)

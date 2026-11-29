@@ -4,7 +4,7 @@
 name = "gtx1060es"
 fork = "VIctory"
 gpu = "NVIDIA GTX 1060 6 GB"   # the card it is tuned for (README.md:4, 9; the picker's filter)
-rank = 69   # i95 rank: score 55.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
+rank = 68   # i95 rank: score 55.5 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctory-GTX1060-ES a847142 (GPL-3.0): a GabeGTA6/VIctory fork for a GTX 1060 6 GB (no mesh shaders) and 16 GB RAM at Series S 720p, render scale 0.4: 6-8.4 fps in the prison, peaks of 10, VRAM 3.9-4.5 GB, no crashes (author); not yet run here"
 upstream = "https://github.com/Lanza17/VIctory-GTX1060-ES"
 updated = "2026-11-28 07:12"   # the pinned upstream commit's date (scripts/runtime-info.py)
