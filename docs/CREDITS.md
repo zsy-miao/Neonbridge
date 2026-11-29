@@ -1,6 +1,6 @@
 # Credits
 
-i95 is a launcher around other people's work. Each runtime under `vendor/` is built unchanged from its upstream at the commit in its `UPSTREAM` file. A regular update (every 15 minutes) moves that commit to the author's newest, so [catalog.txt](catalog.txt) has the current one. Each keeps its own licence, and all credit for it goes to its authors. Authors are listed as their upstream history names them.
+i95 is a launcher around other people's work. Each runtime under `vendor/` is built unchanged from its upstream at the commit in its `UPSTREAM` file. A regular update (every 15 minutes) moves that commit to the author's newest, so [catalog.txt](../catalog.txt) has the current one. Each keeps its own licence, and all credit for it goes to its authors. Authors are listed as their upstream history names them.
 
 All of the VIctory forks build on [VIctory](https://github.com/Marvisak/VIctory) by Marvisak and its contributors.
 
