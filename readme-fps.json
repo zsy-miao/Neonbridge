@@ -853,6 +853,7 @@
   "card a frame. They are left out there: no blocks and 30 fps instead of 25"
  ],
  "victorious": [
+  "Can play around 30fps with some drops without frame gen. results are constantly changing",
   "Console series-s -Ports (THIN on, the default) | ~33.6 ms on average while driving, at the 30 fps cap much of the time; slowest tenth ~35 ms | lamps can flicker, trees can pop",
   "Console series-s (THIN on, no -Ports) | ~43 ms (~23 fps) | lights stable",
   "Series X -Fsr4K quality -Ports | ~60 ms (15-17 fps) | sharper picture, heavier",
@@ -915,9 +916,9 @@
   "Not playable yet. The game boots, runs its menus at a steady 30 fps,",
   "1 | Boot and first-boot screens (accessibility, language, settings, legal) | ✅ works, 30 fps | ██████████",
   "8 | Playable frame rate (30 fps) | 🟡 33 fps at the median through the opening, 28-29 fps at 5,000 draws a frame and 25 fps at 9,000 in the open world (Ryzen 9 9950X3D, RTX 5080, as a Series S, medians over twelve minutes each); not 30 where",
-  "Frame rate while playing (typical) | 31.5 fps, 32 ms a frame",
-  "Best while playing | 36.0 fps",
-  "Last frame | 35.8 fps, 28 ms, 3781 draws, 172 dropped without a pipeline",
+  "Frame rate while playing (typical) | 30.7 fps, 33 ms a frame",
+  "Best while playing | 35.7 fps",
+  "Last frame | 35.7 fps, 28 ms, 4393 draws, 164 dropped without a pipeline",
   "texture's colours, the 4-7 fps drops explained and shown on the overlay, and what the",
   "too (from VIctory-NVIDIA, credited): on a six-core i5-12400F it measured 8.6 against 9.6 fps",
   "credit) measured 39.4 to 47.0 fps with it on an RTX 4090; textures can show a frame or more",
