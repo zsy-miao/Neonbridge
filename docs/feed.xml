@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>El1xr reaches about 24 fps at 1440p, and Soldier16 lifts the 30 Hz cap</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#el1xr-reaches-about-24-fps-at-1440p-and-soldier16-lifts-the-</link><guid isPermaLink="false">el1xr-reaches-about-24-fps-at-1440p-and-soldier16-lifts-the-</guid><description>i95
+<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>FoxHound 0.8.1, mouse and keyboard in Neo, and ray tracing traced on the card</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#foxhound-0-8-1-mouse-and-keyboard-in-neo-and-ray-tracing-tra</link><guid isPermaLink="false">foxhound-0-8-1-mouse-and-keyboard-in-neo-and-ray-tracing-tra</guid><description>i95
+
+Numbers from the authors
+
+VIctory-NVIDIA RT builds and traces the game&#x27;s ray tracing structures on the card. It runs at 14 to 17 fps in the world, still below emulated ray tracing (13.8 against 17.7 fps over six minutes on an RTX 5090).
+VIctory-NVIDIA reports about 14 fps with DLSS frame generation on its first run.
+victory-amd-um reports 13 fps with ray tracing on.
+
+
+Releases and features
+
+F</description></item><item><title>El1xr reaches about 24 fps at 1440p, and Soldier16 lifts the 30 Hz cap</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#el1xr-reaches-about-24-fps-at-1440p-and-soldier16-lifts-the-</link><guid isPermaLink="false">el1xr-reaches-about-24-fps-at-1440p-and-soldier16-lifts-the-</guid><description>i95
 
 Authors&#x27; own numbers
 i95 now reads every author&#x27;s README each hour for new frame rates, and the rankings use them. El1xr reports about 24 fps at 1440p across a 30-minute open-world session with no crashes, on an RTX 5090. VI-BR-Port reports 27 to 30 fps on its Series S profile. Vilocity reports 30.7 fps in typical play. After the re-rank, VIctorious rose from 8th to 3rd.
