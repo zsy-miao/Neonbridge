@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>FoxHound 0.8.1, mouse and keyboard in Neo, and ray tracing traced on the card</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#foxhound-0-8-1-mouse-and-keyboard-in-neo-and-ray-tracing-tra</link><guid isPermaLink="false">foxhound-0-8-1-mouse-and-keyboard-in-neo-and-ray-tracing-tra</guid><description>i95
+<rss version="2.0"><channel><title>i95 News</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html</link><description>Regular reports on the GTA VI (GTA 6) PC ports: fps gains, crash fixes, DLSS and frame generation, new runtimes, read from every author&#x27;s commits.</description><language>en</language><item><title>Vilocity reports 40.8 fps, and 8 GB cards get a smarter budget</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#vilocity-reports-40-8-fps-and-8-gb-cards-get-a-smarter-budge</link><guid isPermaLink="false">vilocity-reports-40-8-fps-and-8-gb-cards-get-a-smarter-budge</guid><description>i95
+
+A new high
+Vilocity&#x27;s README now reports 40.8 fps in typical play (25 ms a frame), up from 30.7. That is the highest figure any author has published so far. It also passes its sharpening setting through to DLSS.
+
+Speed
+
+victory-amd4k landed stages 28 to 30: reservation caches, direct copies and more parallel submission.
+Mandy ported submission-thread work from VIctory-lap and moved list scrat</description></item><item><title>FoxHound 0.8.1, mouse and keyboard in Neo, and ray tracing traced on the card</title><link>https://designwithtommy.github.io/i95-GTA6-PC-Launcher/news.html#foxhound-0-8-1-mouse-and-keyboard-in-neo-and-ray-tracing-tra</link><guid isPermaLink="false">foxhound-0-8-1-mouse-and-keyboard-in-neo-and-ray-tracing-tra</guid><description>i95
 
 Numbers from the authors
 
