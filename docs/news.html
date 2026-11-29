@@ -111,7 +111,32 @@ article.post ul{padding-left:20px}article.post li{margin:6px 0}
 <h1>News</h1>
 <p class="lead">What every GTA VI PC runtime's authors shipped, read from their commits. A new post every couple of updates. Numbers are the authors' own unless they say "on our RTX 4060".</p>
 </header>
-<!--toc:start--><ul class="toc"><li><a href="#smaller-buffers-fewer-white-specks-and-ports-between-rivals"><time>Early December 2026</time><span>Smaller buffers, fewer white specks, and ports between rivals</span></a></li><li><a href="#runtimes-that-tell-you-what-holds-the-frame-rate-back"><time>Start of December 2026</time><span>Runtimes that tell you what holds the frame rate back</span></a></li><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<!--toc:start--><ul class="toc"><li><a href="#mouse-and-keyboard-player-menus-and-no-more-motion-blur-smea"><time>Early December 2026</time><span>Mouse and keyboard, player menus, and no more motion-blur smears</span></a></li><li><a href="#smaller-buffers-fewer-white-specks-and-ports-between-rivals"><time>Early December 2026</time><span>Smaller buffers, fewer white specks, and ports between rivals</span></a></li><li><a href="#runtimes-that-tell-you-what-holds-the-frame-rate-back"><time>Start of December 2026</time><span>Runtimes that tell you what holds the frame rate back</span></a></li><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<article class="post" id="mouse-and-keyboard-player-menus-and-no-more-motion-blur-smea">
+<p class="meta"><time>Early December 2026</time><span>·</span><span>2 min read</span><span class="chip">8 runtimes moved</span></p>
+<h2>Mouse and keyboard, player menus, and no more motion-blur smears</h2>
+<p class="byline"><img src="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/i95.png" alt="">i95</p>
+
+<h3>Playing it like a PC game</h3>
+<ul>
+<li><b>Kitty6</b> ported VIctory-NVIDIA's window, input, and mouse-and-keyboard patches, with mouse and keyboard on by default. Its new all-in-one launcher (setup checklist, settings, controls, play and logs) shares one settings file with the in-game F1 menu.</li>
+<li><b>El1xr</b> added a player menu on F9 (skip intro, sound, trainer, screenshots) and a live windowed or borderless switch. It also enlarged the pool that 4K render targets overflowed.</li>
+</ul>
+
+<h3>Picture</h3>
+<ul>
+<li><b>Mandy</b> now leaves the game's motion blur out by default; it caused ghosting and blocky smears on camera turns (-MotionBlur brings it back). On cards under 6 GB its launcher no longer puts copy windows in video memory.</li>
+<li><b>VIctory-NVIDIA</b> turned its reflection estimate off by default. It added a wave-wide form for 64-lane programs on 32-lane NVIDIA cards, but reverted another quad-read change within the same update. Its "What limits fps" box now opens with F2 and shows for a minute on each build's first start.</li>
+</ul>
+
+<h3>Tools for finding bugs</h3>
+<ul>
+<li><b>ApexVI</b> added switches that trace, dump and fully recheck the game's texture bakes, aimed at the black-face bug.</li>
+<li><b>Vilocity</b>'s crash reports now name the pipeline being compiled, and a RAM override lets it test as if on a smaller PC.</li>
+<li><b>MiniVI</b> counts the texture blocks in its pool (VICTORY_POOL_STATS).</li>
+</ul>
+<a class="top" href="#">Back to top &uarr;</a></article>
+
 <article class="post" id="smaller-buffers-fewer-white-specks-and-ports-between-rivals">
 <p class="meta"><time>Early December 2026</time><span>·</span><span>2 min read</span><span class="chip">6 runtimes moved</span></p>
 <h2>Smaller buffers, fewer white specks, and ports between rivals</h2>
