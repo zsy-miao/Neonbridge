@@ -42,7 +42,7 @@
   "2. Then the frame rate: 30 fps or more, then as high a frame rate and as low",
   "Ray tracing off, walking (7,000-9,000 draws) | 50-55 ms (18-20 fps), 9 frames in 10 under 63 ms | 23-25 GB private in one run of 7 minutes with the settings of the evening of 2026-11-28 (25-27 GB that afternoon, 28-30 GB before)",
   "Ray tracing off, standing still | about 40 ms (25 fps) | the same",
-  "Ray tracing on (-RayTracing) | about 88 ms (11 fps), not measured again since the changes below | the same",
+  "Ray tracing on (-RayTracing), walking (9,000 draws) | about 77 ms (13 fps) in one run of 7 minutes on the night of 2026-11-28; it was 92 ms on the same route without that night's fix | 27 GB private at the start of that run, 31.8 GB at its ",
   "Menus, loading screens | 33 ms (30 fps)",
   "It was 70-73 ms a frame (14 fps) on this PC with the settings of the fork it",
   "SeriesS (or --console series-s to victory run) | The Series S profile: the title draws at about 1280x720 for a 1080p output (a softer picture) and asks for less memory. It is for cards short of memory: it lightens the card's work, not the p",
