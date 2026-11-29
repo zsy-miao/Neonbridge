@@ -111,7 +111,29 @@ article.post ul{padding-left:20px}article.post li{margin:6px 0}
 <h1>News</h1>
 <p class="lead">What every GTA VI PC runtime's authors shipped, read from their commits. A new post every couple of updates. Numbers are the authors' own unless they say "on our RTX 4060".</p>
 </header>
-<!--toc:start--><ul class="toc"><li><a href="#mouse-and-keyboard-player-menus-and-no-more-motion-blur-smea"><time>Early December 2026</time><span>Mouse and keyboard, player menus, and no more motion-blur smears</span></a></li><li><a href="#smaller-buffers-fewer-white-specks-and-ports-between-rivals"><time>Early December 2026</time><span>Smaller buffers, fewer white specks, and ports between rivals</span></a></li><li><a href="#runtimes-that-tell-you-what-holds-the-frame-rate-back"><time>Start of December 2026</time><span>Runtimes that tell you what holds the frame rate back</span></a></li><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<!--toc:start--><ul class="toc"><li><a href="#wave-wide-shaders-as-a-last-resort-and-an-rx-9070-crash-fixe"><time>Early December 2026</time><span>Wave-wide shaders as a last resort, and an RX 9070 crash fixed</span></a></li><li><a href="#mouse-and-keyboard-player-menus-and-no-more-motion-blur-smea"><time>Early December 2026</time><span>Mouse and keyboard, player menus, and no more motion-blur smears</span></a></li><li><a href="#smaller-buffers-fewer-white-specks-and-ports-between-rivals"><time>Early December 2026</time><span>Smaller buffers, fewer white specks, and ports between rivals</span></a></li><li><a href="#runtimes-that-tell-you-what-holds-the-frame-rate-back"><time>Start of December 2026</time><span>Runtimes that tell you what holds the frame rate back</span></a></li><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<article class="post" id="wave-wide-shaders-as-a-last-resort-and-an-rx-9070-crash-fixe">
+<p class="meta"><time>Early December 2026</time><span>·</span><span>2 min read</span><span class="chip">9 runtimes moved</span></p>
+<h2>Wave-wide shaders as a last resort, and an RX 9070 crash fixed</h2>
+<p class="byline"><img src="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/i95.png" alt="">i95</p>
+
+<h3>The 64-lane problem, handled more carefully</h3>
+<p>The console's GPU runs shader programs 64 lanes wide; NVIDIA cards run 32. The "wave-wide" fallback that bridges the gap is now being reined in. <b>cool_fox</b>'s translator (version 6) uses it only as a last resort, after the per-lane split and a threading retry have both failed. <b>VIctory-NVIDIA</b> now keeps the reflection shaders out of the fallback by default. cool_fox also fixed division, swizzles and image queries, and brought in RDNA2 permute fixes from other forks.</p>
+
+<h3>Fixes</h3>
+<ul>
+<li><b>Vilocity</b> fixed a crash two seconds into a start on AMD RDNA 4 cards (RX 9070). An audit of its settings means launcher changes now reach a game that is already running, and its game logs are plain UTF-8 without colour codes.</li>
+<li><b>Mandy</b> imports saves under the name the game asks for, and its tile classification for decals now runs on the paired path as well, a cost of 2.3 to 2.9 ms a frame.</li>
+</ul>
+
+<h3>Launchers and housekeeping</h3>
+<ul>
+<li><b>Kitty6</b>'s launcher got a new look that fits any window, with its own hand-drawn logo.</li>
+<li><b>Flamingo</b> published a progress self-assessment, an audit summary and its reference machine.</li>
+<li><b>VIctory-LITE</b> and <b>Kelvaroq</b> made small updates.</li>
+</ul>
+<a class="top" href="#">Back to top &uarr;</a></article>
+
 <article class="post" id="mouse-and-keyboard-player-menus-and-no-more-motion-blur-smea">
 <p class="meta"><time>Early December 2026</time><span>·</span><span>2 min read</span><span class="chip">8 runtimes moved</span></p>
 <h2>Mouse and keyboard, player menus, and no more motion-blur smears</h2>
