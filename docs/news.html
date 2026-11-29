@@ -111,7 +111,29 @@ article.post ul{padding-left:20px}article.post li{margin:6px 0}
 <h1>News</h1>
 <p class="lead">What every GTA VI PC runtime's authors shipped, read from their commits. A new post every couple of updates. Numbers are the authors' own unless they say "on our RTX 4060".</p>
 </header>
-<!--toc:start--><ul class="toc"><li><a href="#runtimes-that-tell-you-what-holds-the-frame-rate-back"><time>Start of December 2026</time><span>Runtimes that tell you what holds the frame rate back</span></a></li><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<!--toc:start--><ul class="toc"><li><a href="#smaller-buffers-fewer-white-specks-and-ports-between-rivals"><time>Early December 2026</time><span>Smaller buffers, fewer white specks, and ports between rivals</span></a></li><li><a href="#runtimes-that-tell-you-what-holds-the-frame-rate-back"><time>Start of December 2026</time><span>Runtimes that tell you what holds the frame rate back</span></a></li><li><a href="#twelve-new-runtimes-dlss-for-the-leader-and-the-16-gb-crash-"><time>End of November 2026</time><span>Twelve new runtimes, DLSS for the leader, and the 16 GB crash hunt</span></a></li><li><a href="#the-memory-wall-ray-tracing-by-default-and-launchers-that-ex"><time>Late November 2026</time><span>The memory wall, ray tracing by default, and launchers that explain themselves</span></a></li></ul><!--toc:end-->
+<article class="post" id="smaller-buffers-fewer-white-specks-and-ports-between-rivals">
+<p class="meta"><time>Early December 2026</time><span>·</span><span>2 min read</span><span class="chip">6 runtimes moved</span></p>
+<h2>Smaller buffers, fewer white specks, and ports between rivals</h2>
+<p class="byline"><img src="https://raw.githubusercontent.com/DesignWithTommy/i95-GTA6-PC-Launcher/main/assets/i95.png" alt="">i95</p>
+
+<h3>Mandy pools its small buffers</h3>
+<p>Mandy measured how many upload and shared buffers it makes each second, then put the small ones (up to 4 MiB) into blocks that are made once and reused after their work is submitted. That is now on by default; LEONIDA_SMALL_BUFFER_POOL=0 restores the old behaviour. It also fixed the white specks indoors by keeping the light of particles and dust within four times the light around them.</p>
+
+<h3>VIctory-RDNA keeps optimizing</h3>
+<p>Faster indirect execution, ReBAR staging uploads, more DXIL code optimizations (reused loads, vector loads, cheaper high multiplies) and a shader dumper. Its F3 HUD now counts idle time and pipeline builds.</p>
+
+<h3>ScarlettPort borrows from VIctory-NVIDIA</h3>
+<p>ScarlettPort merged a second set of ports from VIctory-NVIDIA, a sign the forks are converging on the same fixes. With FidelityFX as the upscaler it now holds the output to 1920x1080.</p>
+
+<h3>Smaller notes</h3>
+<ul>
+<li><b>KLBF Lab</b> v26.11.9 ships as a zip whose launcher updates itself.</li>
+<li><b>Vilocity</b> rewrote its recent history, and its README now notes that DLSS frame generation pauses while the game is not the front window.</li>
+<li><b>Victory-United</b> warns that its README's fps numbers are out of date and will be refreshed.</li>
+</ul>
+<a class="top" href="#">Back to top &uarr;</a></article>
+
 <article class="post" id="runtimes-that-tell-you-what-holds-the-frame-rate-back">
 <p class="meta"><time>Start of December 2026</time><span>·</span><span>3 min read</span><span class="chip">12 runtimes moved</span></p>
 <h2>Runtimes that tell you what holds the frame rate back</h2>
