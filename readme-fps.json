@@ -263,6 +263,7 @@
   "VICTORYFRAMEINTERVALMS | off | experimental: the title's own 30 fps setting patched to a higher rate"
  ],
  "klbf": [
+  "A pre-release tested by you, the community: we don't test pre-releases ourselves, you do, and every stable becomes stable thanks to your reports. This one is a candidate for the next stable: shaders kept from one version to the next (only w",
   "40 FPS with FG",
   "Console S (default) | Profile S, the title's own upscaler, AMD FSR x2 frame generation, 16:9 output at your screen's height | most PCs: the 40 FPS above",
   "Console S by default: the 40 FPS preset on a new install; Console X and Low spec one click away.",
@@ -752,11 +753,8 @@
   "The earlier ShakiraRED V1 tree measured 17.8 fps / 56 ms at ~6,679 draws, but"
  ],
  "slaktarn": [
-  "Opening cutscene | 15-19 fps",
-  "Gameplay and later cutscenes | about 19-25 fps",
-  "Scene cuts (streaming a new place) | a few seconds at 3-8 fps",
-  "squares, textures picked by index left with old or empty bytes, the 3 fps heist (dynamic",
-  "views of one compressed texture not mirrored, ray tracing (off until 30 fps)."
+  "of real rendering (20 to 22 fps, frame generation not counted). Scene cuts still drop to a few",
+  "characters stretched to a point, textures picked by index left with old or empty bytes, a 3 fps"
  ],
  "sleyfork": [
   "Frame rate, median | 20.6 fps at about 6,000 draws a frame; 19-24 fps once the area has loaded",
@@ -923,9 +921,9 @@
   "Not playable yet. The game boots, runs its menus at a steady 30 fps,",
   "1 | Boot and first-boot screens (accessibility, language, settings, legal) | ✅ works, 30 fps | ██████████",
   "8 | Playable frame rate (30 fps) | 🟡 33 fps at the median through the opening, 28-29 fps at 5,000 draws a frame and 25 fps at 9,000 in the open world (Ryzen 9 9950X3D, RTX 5080, as a Series S, medians over twelve minutes each); not 30 where",
-  "Frame rate while playing (typical) | 40.8 fps, 25 ms a frame",
-  "Best while playing | 40.8 fps",
-  "Last frame | 40.8 fps, 25 ms, 1181 draws, 69 dropped without a pipeline",
+  "Frame rate while playing (typical) | 2.4 fps, 423 ms a frame",
+  "Best while playing | 2.7 fps",
+  "Last frame | 2.3 fps, 430 ms, 2843 draws, 619 dropped without a pipeline",
   "texture's colours, the 4-7 fps drops explained and shown on the overlay, and what the",
   "too (from VIctory-NVIDIA, credited): on a six-core i5-12400F it measured 8.6 against 9.6 fps",
   "credit) measured 39.4 to 47.0 fps with it on an RTX 4090; textures can show a frame or more",
@@ -962,7 +960,9 @@
   "trustno1-coder/VIctory-NVIDIA reports 27-32 fps with): copying back 20-29 ms to",
   "prologue cutscenes all show, at the same 11 fps.",
   "Before that: about half the launches used to fall into a slow mode (3-5 fps,",
-  "layer cannot run: about 11 fps instead of 3, rooms lit, the inmate with hair"
+  "layer cannot run: about 11 fps instead of 3, rooms lit, the inmate with hair",
+  "RDNA 1 | RX 5700, 5600, 5500 | mesh shaders, SVBarycentrics (and ray tracing, unused) | mesh programs run as compute passes into scratch buffers, then plain draws; pixel shaders get their barycentrics from a geometry stage of ours; int8 dot",
+  "RDNA 2 | RX 6000, Ryzen 6000-9000 graphics | nothing | the AMD fixes below | this PC's Ryzen graphics reports shader model 6.6, waves of 32 and 64, mesh shaders, barycentrics, 64-bit heap atomics and enhanced barriers, and reached the world"
  ],
  "vinividivici": [
   "Frame rate in the world | 6.2 to 6.7 fps (median frame 141 to 155 ms) in the first room over the scripted sessions measured, with switches on that are off by default; the code of main as it is now measured 6.59 fps (median frame 144 ms), an",
