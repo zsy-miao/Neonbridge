@@ -447,7 +447,7 @@ rank = 95   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment f
 about = "victory-amd def4380 (GPL-3.0): eikkapine's VIctory fork for AMD Radeon RDNA2/3/4, tuned on an RX 9070 XT: residency-wait skips, background mip upgrades, FSR 4 upscaling and frame generation, keyboard and mouse; no fps reported (author); not yet run here"
 upstream = "https://github.com/eikkapine/victory-amd"
 updated = "2026-11-27 12:35"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 44   # GitHub stars when last checked
+stars = 45   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:38
 exe = "target/release/victory.exe"   # setup.ps1:23, 93 (its release payload's victory.exe)
 cwd = "."   # scripts/play.ps1:44: victory.toml is looked for in the repository root
@@ -589,14 +589,14 @@ VICTORY_HEAP_WORKER = "1"
 VICTORY_PARALLEL_REFRESH = "1"
 VICTORY_SETTLE_ROOM = "1"
 VICTORY_LOOKUP_CACHE = "1"
-=== amdum d9e733f8dfdaae7eb871973b62a0fddf3bf754dc
+=== amdum 3bc02aa82accc90c3141482d533ba341bacd5d38
 # Neonbridge launcher spec for vendor/amdum: mtrv0's victory-amd-um, an avatarmanz/VIctory-7900XTX fork worked on an RX 9070 XT and 32 GB of RAM.
 # Build and env are its scripts/play.ps1 with no switches (README.md:169-170).
 name = "amdum"
 fork = "VIctory"
 gpu = "AMD RX 9070 XT"   # the card it is tuned for (README.md:1, 35-36; the picker's filter)
 rank = 42   # i95 rank: score 59.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
-about = "victory-amd-um d9e733f (GPL-3.0): an avatarmanz/VIctory-7900XTX fork on an RX 9070 XT 16 GB + Ryzen 7 7800X3D + 32 GB, Series X 4K output, ray tracing off: 19-21 fps walking the open world (7-9k draws), about 25 standing, 11 with ray tracing (author; was 14 before); not yet run here"
+about = "victory-amd-um 3bc02aa (GPL-3.0): an avatarmanz/VIctory-7900XTX fork on an RX 9070 XT 16 GB + Ryzen 7 7800X3D + 32 GB, Series X 4K output, ray tracing off: 19-21 fps walking the open world (7-9k draws), about 25 standing, 11 with ray tracing (author; was 14 before); not yet run here"
 upstream = "https://github.com/mtrv0/victory-amd-um"
 updated = "2026-11-28 21:45"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 13   # GitHub stars when last checked
@@ -1082,7 +1082,7 @@ rank = 30   # i95 rank: score 61.5 by PortWatch VI's formula (from the author's 
 about = "CGBJ 53070ae (cool_fox, GPL-3.0): 25 fps average in gameplay on an NVIDIA card, relayed by PortWatch and unconfirmed; an outside build reports a 22.4 fps median on the boat, also unverified; zero-copy buffers now on by default; the original repo is no longer on GitHub; not yet run here"
 upstream = "https://github.com/DoubleGhosty/cool_fox"
 updated = "2026-11-28 22:00"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 1129   # GitHub stars when last checked
+stars = 1133   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # README.md:34
 watch = ["apps", "crates", "Cargo.toml", "Cargo.lock"]
 exe = "target/release/victory.exe"   # Play-VIctory.cmd runner fallback
@@ -1342,7 +1342,7 @@ rank = 32   # i95 rank: score 77.4 by PortWatch VI's formula (its own assessment
 about = "DexNom RayTime 4ad8692 (GPL-3.0): 1 fps with ray tracing on, 3.5 to 4 without, RX 7900 XTX; not yet run here"
 upstream = "https://github.com/DexNom/VIctory"
 updated = "2026-11-27 14:44"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 1589   # GitHub stars when last checked
+stars = 1593   # GitHub stars when last checked
 # README.md:36: the BCPack format tables first (the sources include_bytes! them; hash-checked, kept once fetched).
 prebuild = ["powershell -NoProfile -ExecutionPolicy Bypass -File Initialize-FormatTables.ps1"]
 build = ["cargo", "build", "--locked", "--release", "-p", "victory", "--features", "diagnostics", "--bins"]   # README.md:36
@@ -1381,7 +1381,7 @@ rs = "H"
 dpad = "Arrows"
 view = "Tab"
 menu = "Esc"
-=== el1xr f88e62c247bf1fe9076d2d3081826903d64ddf21
+=== el1xr ee91999a40132776dc1e9547cf8d0fa73979a972
 # Neonbridge launcher spec for vendor/el1xr: kylepelham's El1xr (Bone/Nevaa).
 # Build is tools/dev.py; env is the tuned set of tools/lancer_victory.ps1.
 
@@ -1389,9 +1389,9 @@ name = "el1xr"
 fork = "VIctory"
 gpu = "NVIDIA"   # the card it is tuned for (README; the picker's filter)
 rank = 9   # i95 rank: score 66.8 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
-about = "El1xr f88e62c (GPL-3.0): VIctory tuned by Bone/Nevaa: 23.1-25.7 fps at 4K on an RTX 5090, playable in the open world (author); not yet run here"
+about = "El1xr ee91999 (GPL-3.0): VIctory tuned by Bone/Nevaa: 23.1-25.7 fps at 4K on an RTX 5090, playable in the open world (author); not yet run here"
 upstream = "https://github.com/kylepelham/El1xr"
-updated = "2026-11-28 21:50"   # the pinned upstream commit's date (scripts/runtime-info.py)
+updated = "2026-11-28 23:28"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 29   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "-p", "victory", "--manifest-path", "third_party/victory/Cargo.toml"]   # tools/dev.py:531
 exe = "third_party/victory/target/release/victory.exe"
@@ -1519,7 +1519,7 @@ gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's fi
 rank = 31   # i95 rank: score 61.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "Flamingo a2e0de8 (GPL-3.0): 8.6 fps average over a 24-minute session, RTX 4070, unconfirmed; not yet run here"
 upstream = "https://github.com/realblastex/flamingo"
-updated = "2026-11-28 22:17"   # the pinned upstream commit's date (scripts/runtime-info.py)
+updated = "2026-11-28 23:32"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 54   # GitHub stars when last checked
 build = ["cargo", "build", "--profile", "diag", "-p", "victory", "--locked"]
 watch = ["apps", "crates", "Cargo.toml", "Cargo.lock"]
@@ -2231,7 +2231,7 @@ rank = 12   # i95 rank: score 68.8 by PortWatch VI's formula (its own assessment
 about = "Kelvaroq 6fdf85a (GPL-3.0): ~10 fps in typical views (7 to 8 in the heaviest) at 4K on an RTX 5080; a tester's 36 min session without a crash; its unreleased direct memory path needs 22 ms of GPU work an open-world frame and holds 30 fps on loading screens; not yet run here"
 upstream = "https://github.com/stellarr-studio/kelvaroq"
 updated = "2026-11-28 20:52"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 585   # GitHub stars when last checked
+stars = 587   # GitHub stars when last checked
 build = ["python", "scripts/build_native.py"]   # README.md "Build from source" (fetches victory-fork f85101b)
 build_env = ["CARGO_FEATURE_PURE=1"]   # i95: blake3 in pure Rust; its MASM and C objects fail on the long target path under the 6ixpack source folder (A1009, C1083)
 watch = ["native", "scripts/build_native.py"]
@@ -2277,7 +2277,7 @@ gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's fi
 rank = 25   # i95 rank: score 62.5 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "Kitty6 a3d1818 (GPL-3.0): 20.5 fps median in the opening scene (Series S) on an RTX 4070, ~5 min runs; not on the tracker; not yet run here"
 upstream = "https://github.com/kitty-core/Kitty6"
-updated = "2026-11-28 21:59"   # the pinned upstream commit's date (scripts/runtime-info.py)
+updated = "2026-11-28 23:00"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 6   # GitHub stars when last checked
 build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # README.md:86
 watch = ["apps", "crates", "Cargo.toml", "Cargo.lock"]
@@ -2348,7 +2348,7 @@ rank = 6   # i95 rank: score 67.5 by PortWatch VI's formula (from the author's r
 about = "KLBF Lab b851717 (GPL-3.0): 14.0 fps average over 37 minutes of play, player in control through the prologue (77 min on an earlier build), RX 9070 XT; not yet run here"
 upstream = "https://github.com/PastiiJay/klbf-lab"
 updated = "2026-11-28 19:49"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 346   # GitHub stars when last checked
+stars = 353   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "--locked"]   # README.md:127
 watch = ["apps", "crates", "Cargo.toml", "Cargo.lock"]
 exe = "target/release/victory.exe"
@@ -2496,7 +2496,7 @@ rank = 71   # i95 rank: score 56.5 by PortWatch VI's formula (from the author's 
 about = "Leonida 0996bc3 (GPL-3.0): static recompilation; about 10 fps in the first rooms with its newer switches; not yet run here"
 upstream = "https://github.com/ProjectLeonidaL/leonida"
 updated = "2026-11-28 22:24"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 581   # GitHub stars when last checked
+stars = 583   # GitHub stars when last checked
 build = ["cargo", "build", "--locked", "--release", "-p", "leonida"]   # run-gta6.ps1:33, README.md:86
 watch = ["apps", "crates", "Cargo.toml", "Cargo.lock"]
 exe = "target/release/leonida.exe"   # run-gta6.ps1:35
@@ -2616,7 +2616,7 @@ rank = 56   # i95 rank: score 58.5 by PortWatch VI's formula (i95's assessment f
 about = "VIctory-LITE e6ec6e8 (GPL-3.0): a VIctory fork for 4 GB cards: prologue 13-20 fps, first boat mission 19-22 fps (author); not yet run here"
 upstream = "https://github.com/vix0e0e/VIctory-LITE"
 updated = "2026-11-28 18:25"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 224   # GitHub stars when last checked
+stars = 225   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "--locked", "-p", "victory"]
 exe = "target/release/victory.exe"
 run = ["run", "{game_exe}", "--execute", "--console", "series-s"]   # Play-VIctory.cmd
@@ -2866,8 +2866,8 @@ gpu = "NVIDIA"   # d3d12/README.md: tuned to run fastest on NVIDIA
 rank = 52
 about = "Mandy ef32995 (GPL-3.0): Leonida's continuation; its D3D12 runtime is playable in the world at 12 to 13 fps with the HUD, map and pause menu; its default here: Series X at 1440p, the title's own upscaler, no DLSS; not yet run here"
 upstream = "https://github.com/projectleonida/mandy"
-updated = "2026-11-28 21:22"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 3318   # GitHub stars when last checked
+updated = "2026-11-28 23:15"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 3324   # GitHub stars when last checked
 build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "leonida", "--features", "diagnostics,mimalloc", "--manifest-path", "d3d12/Cargo.toml"]   # d3d12/scripts/build-nvidia.ps1:25 (no DLSS files: diagnostics,mimalloc, :20)
 watch = ["d3d12/apps", "d3d12/crates", "d3d12/Cargo.toml", "d3d12/Cargo.lock"]
 exe = "d3d12/target/diag/leonida.exe"   # scripts/play-d3d12.ps1:62 (its play build is the diag profile)
@@ -2998,7 +2998,7 @@ rank = 90   # i95 rank: score 50.3 by PortWatch VI's formula (its own assessment
 about = "VIctory 63bcca4 (GPL-3.0): The opening mission at about 1 fps on an RX 6700 XT, 'not playable'"
 upstream = "https://github.com/Marvisak/VIctory"
 updated = "2026-11-25 18:27"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 14192   # GitHub stars when last checked
+stars = 14194   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "-p", "victory", "--locked"]   # README.md:92
 exe = "target/release/victory.exe"
 run = ["run", "{game_exe}", "--execute"]   # README.md:94
@@ -3109,16 +3109,16 @@ rs = "H"
 dpad = "Arrows"
 view = "Tab"
 menu = "Esc"
-=== minivi 1ab5d84049a1676a575a31ca4fbbb9c9c5576cf1
+=== minivi 8d89ba67110716e63dbad7897f4489c27aa28eb3
 # Launcher spec for vendor/minivi: Androtim's MiniVI (8 GB VRAM, 16-32 GB RAM; RTX 4060 Ti 8 GB reference, README.md:3,54).
 # Build, run and env are its README and Play-VIctory.cmd (default: Series X); Play-VIctory-4GB.cmd and Play-VIctory-AMD.cmd are presets.
 name = "minivi"
 fork = "cool_fox"   # README.md:3 (built on DoubleGhosty/cool_fox)
 gpu = "Any 8 GB"   # the card it is tuned for (README "Tuned for"; the picker's filter)
 rank = 92   # i95 rank: score 53.1 by PortWatch VI's formula (from the author's report; scripts/rank.py)
-about = "MiniVI 1ab5d84 (GPL-3.0): 5-7 fps in its own notes (Play-VIctory.cmd:40), tuned for 8 GB VRAM GPUs; not yet run here"
+about = "MiniVI 8d89ba6 (GPL-3.0): 5-7 fps in its own notes (Play-VIctory.cmd:40), tuned for 8 GB VRAM GPUs; not yet run here"
 upstream = "https://github.com/Androtim/MiniVI"
-updated = "2026-11-28 22:03"   # the pinned upstream commit's date (scripts/runtime-info.py)
+updated = "2026-11-28 23:14"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 10   # GitHub stars when last checked
 build = ["cargo", "build", "--locked", "--release", "-p", "victory"]   # README.md:66; Play-VIctory.cmd:18
 watch = ["apps", "crates", "Cargo.toml", "Cargo.lock"]
@@ -3673,8 +3673,8 @@ gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's fi
 rank = 2   # i95 rank: score 90.0 by PortWatch VI's formula (its own assessment; scripts/rank.py)
 about = "VIctory-NVIDIA e1f2eb6 (GPL-3.0): CGBJ renderer with DLSS: 26 to 30 fps in the opening rooms and the first boat ride, RTX 5070, generated frames off and not counted; here with DLSS Quality as its author runs it (NVIDIA Streamline fetched on first launch)"
 upstream = "https://github.com/trustno1-coder/VIctory-NVIDIA"
-updated = "2026-11-28 20:56"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 7284   # GitHub stars when last checked
+updated = "2026-11-28 23:21"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 7323   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # play-foxhound.ps1:133 (-Build release, its default)
 watch = ["apps", "crates", "Cargo.toml", "Cargo.lock"]
 exe = "target/release/victory.exe"
@@ -4912,8 +4912,8 @@ gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's fi
 rank = 78   # i95 rank: score 55.6 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "ScarlettPort 76a62c9 (GPL-3.0): about 7 to 8 fps in the world with a warm cache on 0.5.2, Series S, RTX 3060; not yet run here"
 upstream = "https://github.com/ZigZagBoi1/ScarlettPort"
-updated = "2026-11-28 21:11"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 1604   # GitHub stars when last checked
+updated = "2026-11-28 23:11"   # the pinned upstream commit's date (scripts/runtime-info.py)
+stars = 1606   # GitHub stars when last checked
 # scripts/setup-scarlett.ps1:18,21 (run in engine; --manifest-path keeps that workspace's own target dir)
 build = ["cargo", "rustc", "--manifest-path", "engine/Cargo.toml", "--release", "-p", "scarlett", "--bin", "scarlett", "--features", "diagnostics", "--locked", "--", "-C", "link-arg=/EXPORT:D3D12SDKVersion,DATA", "-C", "link-arg=/EXPORT:D3D12SDKPath,DATA"]
 watch = ["engine/apps", "engine/crates", "engine/Cargo.toml", "engine/Cargo.lock"]
@@ -5353,7 +5353,7 @@ rank = 37   # i95 rank: score 60.5 by PortWatch VI's formula (from the author's 
 about = "SlaktarnVI (Valhalla) e5b0dc8 (GPL-3.0): Linux/Proton build tuned for an AMD RX 9070 XT, about 19-25 fps in gameplay (S70 preset, frame gen not counted); Windows path is its scripts/play.ps1; not yet run here"
 upstream = "https://github.com/Slaktarn700/SlaktarnVI"
 updated = "2026-11-27 11:02"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 225   # GitHub stars when last checked
+stars = 227   # GitHub stars when last checked
 # Its README builds with cargo xwin for Proton (README.md:69-76); natively on Windows the same profile/feature set is used.
 # scripts/play.ps1 defaults to -Build diag (play.ps1:12), the build all its measurements are of.
 build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics", "--bins"]   # README.md:75 (minus xwin/--target)
@@ -5500,7 +5500,7 @@ VICTORY_UPLOAD_AHEAD = "1"
 VICTORY_LEVELS_ON_DEMAND = "1"
 VICTORY_CARD_BUFFERS_MIN_KB = "64"
 VICTORY_LOG = "warn"
-=== soldier16 da349e196fad6ac25d21d4ce4289501e7d7bf793
+=== soldier16 241228af88d7d06863f30b1b18e2e6ff0654c172
 # Neonbridge launcher spec for vendor/soldier16: soldier162's Victory-nvidia-soldier16, a VIctory-NVIDIA fork with rendering, VRAM, hybrid-CPU and present changes for 12 GB RTX 50 cards, i5-13600K and 21:9 screens (README.md:3-11).
 # Its README's quick start is upstream's (double-click victory.exe = `victory.exe play <exe>`; README.md:12+ (upstream's README below its own section)): Series X, 1440, DLSS Quality when NVIDIA Streamline is found (play.rs reads VICTORY_STREAMLINE_DIR; the setup step fills it).
 # It reports no frame rates of its own: the README's numbers are upstream's.
@@ -5508,9 +5508,9 @@ name = "soldier16"
 fork = "VIctory"
 gpu = "NVIDIA RTX 5070 12 GB"   # README.md:3 (its own section; the picker's filter)
 rank = 97   # i95 rank: score 40.0 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
-about = "Victory-nvidia-soldier16 da349e1 (GPL-3.0): a VIctory-NVIDIA fork for 12 GB RTX 50 cards, Intel hybrid CPUs and ultrawide screens (black bindless textures fixed, Streamline swap chain skipped with frame generation off, P-core threads); no fps of its own, its README's numbers are upstream's (author); not yet run here"
+about = "Victory-nvidia-soldier16 241228a (GPL-3.0): a VIctory-NVIDIA fork for 12 GB RTX 50 cards, Intel hybrid CPUs and ultrawide screens (black bindless textures fixed, Streamline swap chain skipped with frame generation off, P-core threads); no fps of its own, its README's numbers are upstream's (author); not yet run here"
 upstream = "https://github.com/soldier162/Victory-nvidia-soldier16"
-updated = "2026-11-28 22:24"   # the pinned upstream commit's date (scripts/runtime-info.py)
+updated = "2026-11-28 23:29"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 2   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "--locked", "-p", "victory"]   # scripts/play-foxhound.ps1 (the release build it makes when none is there)
 exe = "target/release/victory.exe"
@@ -5914,7 +5914,7 @@ rank = 1   # i95 rank: score 73.0 by PortWatch VI's formula (from the author's r
 about = "Vice-Tay fe7c6e5 (GPL-3.0): The tracker's leader: a 21.1 fps median over 30 minutes played by hand, Series S profile, RTX 4090 (70 minutes on an earlier build); not yet run here"
 upstream = "https://github.com/TaynanGT/Vice-Tay"
 updated = "2026-11-27 17:56"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 429   # GitHub stars when last checked
+stars = 430   # GitHub stars when last checked
 build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]   # README.md:117
 exe = "target/diag/victory.exe"   # play.ps1:87 ($Build = diag)
 diag_build = []   # its default build is already the diagnostics one
@@ -6036,7 +6036,7 @@ gpu = "AMD"   # the card it is tuned for (README; the picker's filter)
 rank = 8   # i95 rank: score 67.3 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
 about = "VIctorious 8e1f0b5 (GPL-3.0): a VIctory fork by way of VIctory-7900XTX for AMD RDNA 4: driving in the world at about 38 ms a frame (~26 fps), Series S, RX 9070 XT; not yet run here"
 upstream = "https://github.com/randomguy12000/VIctorious"
-updated = "2026-11-28 22:05"   # the pinned upstream commit's date (scripts/runtime-info.py)
+updated = "2026-11-28 23:15"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 4   # GitHub stars when last checked
 build = ["cargo", "build", "--locked", "--profile", "diag", "-p", "victory", "--features", "diagnostics"]
 exe = "target/diag/victory.exe"
@@ -6095,7 +6095,7 @@ rank = 87   # i95 rank: score 59.8 by PortWatch VI's formula (its own assessment
 about = "VIctory-fxceless 368967f (GPL-3.0): its ray-tracing builder is now its default: 0.2 to 3 fps with ray-traced shadows and light, 5 to 9 min runs ending in a crash in the game's script code, RTX 4070; without it about 11 fps at the first boat mission"
 upstream = "https://github.com/fxceless/victory-fork"
 updated = "2026-11-28 08:25"   # the pinned upstream commit's date (scripts/runtime-info.py)
-stars = 3386   # GitHub stars when last checked
+stars = 3387   # GitHub stars when last checked
 # fxceless's victory has no Agility opt-in (no D3D12SDKVersion/D3D12SDKPath
 # exports, unlike ScarlettPort's copy): it runs on the system's D3D12.
 build = ["cargo", "build", "--release", "-p", "victory", "--locked"]   # README.md:346 (+--locked)
@@ -6509,7 +6509,7 @@ VICTORY_DLSS_MODE = "quality"
 VICTORY_OUTPUT = "1280x720"
 VICTORY_LOG = "info"   # Play-Lite.cmd:118-119
 VICTORY_D3D12_DRED = "light"
-=== victyx a40b6960373d91aae6676f704d24d1b3e0aa4224
+=== victyx 1d937ecfdfdbca1ac707b33379670855fb987e37
 # Neonbridge launcher spec for vendor/victyx: advantyx's VIctyx.
 # Build and env are its scripts/play.ps1 with no switches (README.md:103-104).
 
@@ -6517,7 +6517,7 @@ name = "victyx"
 fork = "VIctory"
 gpu = "AMD RX 7900 XTX"   # the card it is tuned for (README.md:1-5; the picker's filter)
 rank = 20   # i95 rank: score 63.1 by PortWatch VI's formula (i95's assessment from its author's report; scripts/rank.py)
-about = "VIctyx a40b696 (GPL-3.0): a VIctory fork for the Series X profile on an RX 7900 XTX: first mission's boat 27-32 fps, open world just over 30 with the 30 fps cap lifted (author; no longer maintained); not yet run here"
+about = "VIctyx 1d937ec (GPL-3.0): a VIctory fork for the Series X profile on an RX 7900 XTX: first mission's boat 27-32 fps, open world just over 30 with the 30 fps cap lifted (author; no longer maintained); not yet run here"
 upstream = "https://github.com/advantyx/victyx"
 updated = "2026-11-28 03:48"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 30   # GitHub stars when last checked
@@ -6594,7 +6594,7 @@ gpu = "NVIDIA"   # the card it is tuned for (README "Tuned for"; the picker's fi
 rank = 3   # i95 rank: score 68.3 by PortWatch VI's formula (from the author's report; scripts/rank.py)
 about = "Vilocity 873f7ab (GPL-3.0): 33 fps median through the opening and 25 to 29 in the open world, 12 minutes of each unattended without a crash or driver timeout, Series S, RTX 5080; 'not playable yet'; not yet run here"
 upstream = "https://github.com/voidopcode/vilocity"
-updated = "2026-11-28 21:56"   # the pinned upstream commit's date (scripts/runtime-info.py)
+updated = "2026-11-28 23:09"   # the pinned upstream commit's date (scripts/runtime-info.py)
 stars = 67   # GitHub stars when last checked
 build = ["cargo", "build", "--release", "-p", "vilocity", "--locked"]   # README.md:149
 exe = "target/release/vilocity.exe"
