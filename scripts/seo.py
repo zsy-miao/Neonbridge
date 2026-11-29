@@ -43,8 +43,21 @@ h = ix.read_text(encoding="utf-8")
 n = re.search(r'<span id="count">(\d+)</span>', h)
 n = n.group(1) if n else "100"
 title = f"GTA 6 PC: all {n} GTA VI PC ports ranked, in one free launcher | i95"
+# Builds whose author or tracker reports 20 fps or more (the highest fps figure
+# in STANDINGS.md's report column), best ranked first: named in the description,
+# keywords and an ItemList, so searches for a build's name find the page.
+fast = []
+for l in (root / "STANDINGS.md").read_text(encoding="utf-8").splitlines():
+    m = re.match(r"^\| (\d+) \| [\d.]+ \| \[([^\]]+)\]\((https://github\.com/[^)]+)\) \| [^|]* \| ([^|]*)\|", l)
+    if not m:
+        continue
+    nums = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)(?=(?:\s*(?:to|-|–)\s*\d+(?:\.\d+)?)*\s*fps)", re.sub(r"menus at \d+(?:\.\d+)? fps|\d+(?:\.\d+)? fps in the menus", "", m.group(4)))]  # menu frame rates are not play
+    if nums and max(nums) >= 20:
+        fast.append((int(m.group(1)), m.group(2), m.group(3), max(nums)))
+fast.sort()
 desc = (f"Every GTA VI (GTA 6) PC port in one free, open-source Windows launcher: {n} Xbox Series runtimes such as "
-        "VIctory-NVIDIA, Vilocity and Vice-Tay, built from source, ranked by fps, with author reports. No game files, not playable yet.")
+        "VIctory-NVIDIA, Vilocity and Vice-Tay, built from source, ranked by fps, with author reports. No game files, not playable yet."
+        + (f" At 20 fps or more: {', '.join(f[1] for f in fast)}." if fast else ""))
 h = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(title)}</title>", h, count=1)
 h = strip_meta(h, SOCIAL)
 faq = [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}}
@@ -61,6 +74,9 @@ h = head_set(h, [
     f'<meta name="twitter:description" content="{html.escape(desc)}">', f'<meta name="twitter:image" content="{img}">',
     f'<link rel="alternate" type="application/rss+xml" title="i95 News" href="{site}feed.xml">',
     ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}) if faq else "",
+    f'<meta name="keywords" content="{html.escape(", ".join(["GTA 6 PC", "GTA VI PC port", "GTA 6 PC fps"] + [f[1] for f in fast]))}">',
+    ld({"@context": "https://schema.org", "@type": "ItemList", "name": "GTA VI PC ports at 20 fps or more",
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"{f[1]} ({f[3]:g} fps reported)", "url": f[2]} for i, f in enumerate(fast)]}) if fast else "",
 ])
 ix.write_text(h, encoding="utf-8", newline="\n")
 
@@ -114,4 +130,4 @@ for u, p, f, pr in urls:
     lm = lastmod(p)
     sm += f"<url><loc>{u}</loc>" + (f"<lastmod>{lm}</lastmod>" if lm else "") + f"<changefreq>{f}</changefreq><priority>{pr}</priority></url>\n"
 (docs / "sitemap.xml").write_text(sm + "</urlset>\n", encoding="utf-8", newline="\n")
-print(f"seo: {len(faq)} FAQ entries, {len(posts)} posts in the feed")
+print(f"seo: {len(fast)} builds at 20+ fps named; {len(faq)} FAQ entries, {len(posts)} posts in the feed")
